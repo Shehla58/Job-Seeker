@@ -1,0 +1,90 @@
+<!-- src/app/component/sign-in/sign-in.html -->
+<div class="signin-container">
+  <header class="header">
+    <div class="brand">CareerPilot</div>
+    <div class="header-actions">
+      <button type="button" class="join-btn">Join Now</button>
+      <button type="button" class="signin-btn">Sign In</button>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <!-- Form Section -->
+    <section class="form-section">
+      <div class="form-content">
+        <h1 class="main-title">Welcome back</h1>
+        <p class="subtitle">Sign in to continue your job search journey.</p>
+
+        <form class="signin-form" (ngSubmit)="onSubmit()" #signinForm="ngForm">
+          <div class="form-group">
+            <div class="input-wrapper">
+              <span class="input-icon">📧</span>
+              <input
+                type="email"
+                name="email"
+                [(ngModel)]="credentials.email"
+                placeholder="Email address"
+                required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="input-wrapper">
+              <span class="input-icon">🔒</span>
+              <input
+                type="password"
+                name="password"
+                [(ngModel)]="credentials.password"
+                placeholder="Password"
+                required />
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" name="remember" />
+              Remember me
+            </label>
+            <a class="forgot-password" routerLink="/forgot">Forgot password?</a>
+          </div>
+
+          <button class="signin-button" type="submit">Sign In</button>
+        </form>
+
+        <div class="signup-link">
+          Don't have an account?
+          <a routerLink="/sign-up">Create one</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Illustration Section -->
+    <section class="illustration-section">
+      <div class="career-illustration">
+        <div class="success-icons">
+          <div class="icon-item">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="#3f9cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="22,4 12,14.01 9,11.01" stroke="#3f9cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Job Matches</span>
+          </div>
+
+          <div class="icon-item">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#3f9cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Smart Applications</span>
+          </div>
+
+          <div class="icon-item">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#3f9cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Career Growth</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

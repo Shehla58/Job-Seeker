@@ -1,9 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Request } from './request';
+import { RequestComponent } from './request';
 
 describe('Request', () => {
-  let component: Request;
+  let component: RequestComponent;
   let fixture: ComponentFixture<Request>;
 
   beforeEach(async () => {

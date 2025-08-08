@@ -1,0 +1,242 @@
+.preview-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+  padding: 2rem;
+  font-family: 'Montserrat', sans-serif;
+  color: white;
+}
+
+.preview-card {
+  background: rgba(26, 26, 46, 0.8);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 800px;
+  overflow: hidden;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(99, 102, 241, 0.1);
+
+  .preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    background: rgba(15, 15, 35, 0.8);
+    border-bottom: 1px solid rgba(161, 161, 170, 0.1);
+
+    h2 {
+      margin: 0;
+      color: #333;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .preview-actions {
+      display: flex;
+      gap: 1rem;
+
+      button {
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.875rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        font-family: 'Montserrat', sans-serif;
+
+        &.edit-btn {
+          background: #6c757d;
+          color: white;
+
+          &:hover {
+            background: #5a6268;
+          }
+        }
+
+        &.publish-btn {
+          background: #28a745;
+          color: white;
+
+          &:hover {
+            background: #218838;
+          }
+        }
+      }
+    }
+  }
+
+  .job-preview {
+    padding: 2rem;
+
+    .job-header {
+      margin-bottom: 2rem;
+
+      h1 {
+        color: white;
+        margin-bottom: 0.5rem;
+        font-size: 2rem;
+        font-weight: 700;
+      }
+
+      .company-info {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+
+        .company {
+          font-weight: 600;
+          color: #6366f1;
+        }
+
+        .location {
+          color: #a1a1aa;
+        }
+      }
+
+      .job-meta {
+        display: flex;
+        gap: 1rem;
+
+        .job-type, .salary {
+          background: rgba(99, 102, 241, 0.1);
+          padding: 0.25rem 0.75rem;
+          border-radius: 12px;
+          font-size: 0.875rem;
+          color: #6366f1;
+          border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+      }
+    }
+
+    .job-description, .job-requirements, .job-skills, .job-benefits {
+      margin-bottom: 2rem;
+
+      h3 {
+        color: white;
+        margin-bottom: 1rem;
+        font-size: 1.25rem;
+        font-weight: 600;
+        border-bottom: 2px solid #6366f1;
+        padding-bottom: 0.5rem;
+      }
+
+      p {
+        color: #a1a1aa;
+        line-height: 1.6;
+        font-size: 0.875rem;
+      }
+
+      ul {
+        color: #a1a1aa;
+        line-height: 1.6;
+        font-size: 0.875rem;
+
+        li {
+          margin-bottom: 0.5rem;
+        }
+      }
+
+      .skills-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+
+        .skill-tag {
+          background: rgba(99, 102, 241, 0.1);
+          color: #6366f1;
+          padding: 0.25rem 0.75rem;
+          border-radius: 12px;
+          font-size: 0.75rem;
+          font-weight: 500;
+          border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+      }
+    }
+
+    .job-footer {
+      border-top: 1px solid rgba(161, 161, 170, 0.1);
+      padding-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .posted-date, .experience-level {
+        color: #71717a;
+        font-size: 0.875rem;
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .preview-container {
+    padding: 1rem;
+  }
+
+  .preview-card {
+    .preview-header {
+      padding: 1rem 1.5rem;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+
+      h2 {
+        font-size: 1.25rem;
+      }
+    }
+
+    .job-preview {
+      padding: 1.5rem;
+
+      .job-header {
+        h1 {
+          font-size: 1.5rem;
+        }
+
+        .company-info {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        .job-meta {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+      }
+
+      .job-footer {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .preview-card {
+    .preview-header {
+      padding: 1rem;
+
+      .preview-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    .job-preview {
+      padding: 1rem;
+
+      .job-header {
+        h1 {
+          font-size: 1.25rem;
+        }
+      }
+    }
+  }
+}

@@ -1,100 +1,439 @@
-<div class="smart-applications-container">
-  <!-- Header -->
-  <div class="header">
-    <div class="breadcrumb">Jobseeker / Smart Applications</div>
-    <div class="header-actions">
-      <button class="theme-toggle">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
+
+
+<!-- Google Fonts: Montserrat -->
+<!-- <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+
+<div class="smart-application-container">
+  <div class="content-wrapper"> -->
+    <!-- Navigation Breadcrumbs -->
+    <!-- <div class="breadcrumbs">
+      <span>Jobseeker</span>
+      <span class="separator">/</span>
+      <span>Let's Get Hired</span>
+      <span class="separator">/</span>
+      <span>Create Smart Application</span>
+    </div> -->
+
+    <!-- Dark Mode Toggle -->
+    <!-- <div class="dark-mode-toggle" (click)="onToggleDarkMode()">
+      <i class="moon-icon">🌙</i>
+    </div> -->
+
+    <!-- <div class="header">
+      <h1>Smart Application — Your Shortcut to the Right Job</h1>
+      <p>Set your preferences and we'll match you with the right jobs automatically.</p>
+    </div> -->
+
+    <!-- <div class="application-form"> -->
+      <!-- Job Title Section -->
+      <!-- <div class="form-section">
+        <label for="job-title">Job Title</label>
+        <p class="instruction">Enter or select the desired job title.</p>
+        <input type="text" id="job-title" [(ngModel)]="formData.jobTitle" />
+      </div> -->
+
+      <!-- Industry Section -->
+      <!-- <div class="form-section">
+        <label for="industry">Industry</label>
+        <p class="instruction">Choose industries relevant to your desired job.</p>
+        <input type="text" id="industry" placeholder="e.g. Information Technology" (keyup.enter)="addIndustry($event)" />
+        <div class="selected-tags">
+          <div class="tag" *ngFor="let industry of selectedIndustries">
+            {{ industry }}
+            <span class="remove-btn" (click)="removeIndustry(industry)">×</span>
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Skills Section -->
+      <!-- <div class="form-section">
+        <label for="skills">Skills</label>
+        <p class="instruction">List skills that you possess.</p>
+        <input type="text" id="skills" placeholder="e.g. React" (keyup.enter)="addSkill($event)" />
+        <div class="selected-tags">
+          <div class="tag" *ngFor="let skill of selectedSkills">
+            {{ skill }}
+            <span class="remove-btn" (click)="removeSkill(skill)">×</span>
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Education Level Section -->
+      <!-- <div class="form-section">
+        <label for="education-level">Education Level</label>
+        <p class="instruction">Select your educational level.</p>
+        <select id="education-level" [(ngModel)]="formData.educationLevel">
+          <option>Bachelor's Degree</option>
+          <option>Master's Degree</option>
+          <option>PhD</option>
+          <option>High School</option>
+        </select>
+      </div> -->
+
+      <!-- Experience Level Section -->
+      <!-- <div class="form-section">
+        <label for="experience-level">Experience Level</label>
+        <p class="instruction">Select your professional experience.</p>
+        <select id="experience-level" [(ngModel)]="formData.experienceLevel">
+          <option>1+ years</option>
+          <option>2+ years</option>
+          <option>3+ years</option>
+          <option>4+ years</option>
+          <option>5+ years</option>
+        </select>
+      </div> -->
+
+      <!-- Location Section -->
+      <!-- <div class="form-section">
+        <label for="location">Location</label>
+        <p class="instruction">Specify desired location or city.</p>
+        <input type="text" id="location" placeholder="e.g. Karachi, Pakistan" (keyup.enter)="addLocation($event)" />
+        <div class="selected-tags">
+          <div class="tag" *ngFor="let location of selectedLocations">
+            {{ location }}
+            <span class="remove-btn" (click)="removeLocation(location)">×</span>
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Timings Section -->
+      <!-- <div class="form-section">
+        <label for="timings">Timings</label>
+        <p class="instruction">Indicate the working hours or shift timings.</p>
+        <div class="timings-container">
+          <div class="time-input">
+            <label>From</label>
+            <input type="time" id="from-time" [(ngModel)]="formData.fromTime" />
+          </div>
+          <div class="time-input">
+            <label>To</label>
+            <input type="time" id="to-time" [(ngModel)]="formData.toTime" />
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Salary Section -->
+      <!-- <div class="form-section">
+        <label for="salary">Salary</label>
+        <p class="instruction">Select your salary range.</p>
+        <div class="salary-container">
+          <div class="salary-input">
+            <span class="currency">$</span>
+            <input type="number" id="from-salary" [(ngModel)]="formData.fromSalary" />
+          </div>
+          <div class="salary-input">
+            <span class="currency">$</span>
+            <input type="number" id="to-salary" [(ngModel)]="formData.toSalary" />
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Job Type Section -->
+      <!-- <div class="form-section">
+        <label>Job Type</label>
+        <p class="instruction">Select job types: full-time, part-time, etc.</p>
+        <div class="checkbox-group">
+          <div class="checkbox-item">
+            <input type="checkbox" id="full-time" [(ngModel)]="formData.jobTypes.fullTime" />
+            <label for="full-time">Full-time</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="part-time" [(ngModel)]="formData.jobTypes.partTime" />
+            <label for="part-time">Part-time</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="contract" [(ngModel)]="formData.jobTypes.contract" />
+            <label for="contract">Contract</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="internship" [(ngModel)]="formData.jobTypes.internship" />
+            <label for="internship">Internship</label>
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Workplace Type Section -->
+      <!-- <div class="form-section">
+        <label>Workplace Type</label>
+        <p class="instruction">Choose from remote, on-site, and hybrid.</p>
+        <div class="checkbox-group">
+          <div class="checkbox-item">
+            <input type="checkbox" id="onsite" [(ngModel)]="formData.workplaceTypes.onsite" />
+            <label for="onsite">On-site</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="remote" [(ngModel)]="formData.workplaceTypes.remote" />
+            <label for="remote">Remote</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="hybrid" [(ngModel)]="formData.workplaceTypes.hybrid" />
+            <label for="hybrid">Hybrid</label>
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Activate Smart Application Section -->
+      <!-- <div class="form-section">
+        <label for="activate-smart">Activate Smart Application</label>
+        <p class="instruction">Send your CV to companies as soon as submission.</p>
+        <div class="toggle-switch">
+          <input type="checkbox" id="activate-smart" [(ngModel)]="formData.activateSmart" />
+          <label for="activate-smart" class="toggle-label"></label>
+        </div>
+      </div> -->
+
+      <!-- Cover Letter Section -->
+      <!-- <div class="form-section">
+        <label for="cover-letter">Cover Letter</label>
+        <p class="instruction">Write why a company should hire you.</p>
+        <textarea id="cover-letter" [(ngModel)]="formData.coverLetter"></textarea>
+      </div> -->
+
+      <!-- Resume Upload Section -->
+      <!-- <div class="form-section">
+        <label for="upload-resume">Select Resume</label>
+        <p class="instruction">Select from existing resumes that you have created before.</p>
+        <div class="resume-display">
+          <div class="resume-file">
+            <div class="file-icon">📄</div>
+            <div class="file-info">
+              <div class="file-name">resume-13.pdf</div>
+              <div class="file-date">Made on 28-05-2025</div>
+            </div>
+            <button class="view-btn" (click)="onViewResume()">View</button>
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Action Buttons -->
+      <!-- <div class="action-buttons">
+        <button type="button" class="upload-btn" (click)="onUploadResume()">
+          <span class="btn-icon">☁️</span>
+          Upload Resume
+        </button>
+        <button type="button" class="create-btn" (click)="onCreateResume()">Create Resume</button>
+      </div>
     </div>
   </div>
+</div> -->
 
-  <!-- Control Bar -->
-  <div class="control-bar">
-    <div class="tab">Smart Applications</div>
-    <div class="status-indicator">1 activated of 1 capacity</div>
-    <button class="create-btn">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      Create Smart App +
-    </button>
+<!-- Google Fonts: Montserrat -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+
+<div class="smart-application-container">
+  <div class="content-wrapper">
+    <!-- Navigation Breadcrumbs -->
+    <div class="breadcrumbs">
+      <span>Jobseeker</span>
+      <span class="separator">/</span>
+      <span>Let's Get Hired</span>
+      <span class="separator">/</span>
+      <span>Create Smart Application</span>
+    </div>
+
+    <!-- Dark Mode Toggle -->
+    <div class="dark-mode-toggle" (click)="onToggleDarkMode()">
+      <i class="moon-icon">🌙</i>
+    </div>
+
+    <div class="header">
+      <h1>Smart Application — Your Shortcut to the Right Job</h1>
+      <p>Set your preferences and we'll match you with the right jobs automatically.</p>
+    </div>
+
+    <div class="application-form">
+      <!-- Job Title Section -->
+      <div class="form-section">
+        <label for="job-title">Job Title</label>
+        <p class="instruction">Enter or select the desired job title.</p>
+        <input type="text" id="job-title" [(ngModel)]="formData.jobTitle" />
+      </div>
+
+      <!-- Industry Section -->
+      <div class="form-section">
+        <label for="industry">Industry</label>
+        <p class="instruction">Choose industries relevant to your desired job.</p>
+        <input type="text" id="industry" placeholder="e.g. Information Technology" (keyup.enter)="addIndustry($event)" />
+        <div class="selected-tags">
+          <div class="tag" *ngFor="let industry of selectedIndustries">
+            {{ industry }}
+            <span class="remove-btn" (click)="removeIndustry(industry)">×</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills Section -->
+      <div class="form-section">
+        <label for="skills">Skills</label>
+        <p class="instruction">List skills that you possess.</p>
+        <input type="text" id="skills" placeholder="e.g. React" (keyup.enter)="addSkill($event)" />
+        <div class="selected-tags">
+          <div class="tag" *ngFor="let skill of selectedSkills">
+            {{ skill }}
+            <span class="remove-btn" (click)="removeSkill(skill)">×</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education Level Section -->
+      <div class="form-section">
+        <label for="education-level">Education Level</label>
+        <p class="instruction">Select your educational level.</p>
+        <select id="education-level" [(ngModel)]="formData.educationLevel">
+          <option>Bachelor's Degree</option>
+          <option>Master's Degree</option>
+          <option>PhD</option>
+          <option>High School</option>
+        </select>
+      </div>
+
+      <!-- Experience Level Section -->
+      <div class="form-section">
+        <label for="experience-level">Experience Level</label>
+        <p class="instruction">Select your professional experience.</p>
+        <select id="experience-level" [(ngModel)]="formData.experienceLevel">
+          <option>1+ years</option>
+          <option>2+ years</option>
+          <option>3+ years</option>
+          <option>4+ years</option>
+          <option>5+ years</option>
+        </select>
+      </div>
+
+      <!-- Location Section -->
+      <div class="form-section">
+        <label for="location">Location</label>
+        <p class="instruction">Specify desired location or city.</p>
+        <input type="text" id="location" placeholder="e.g. Karachi, Pakistan" (keyup.enter)="addLocation($event)" />
+        <div class="selected-tags">
+          <div class="tag" *ngFor="let location of selectedLocations">
+            {{ location }}
+            <span class="remove-btn" (click)="removeLocation(location)">×</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timings Section -->
+      <div class="form-section">
+        <label for="timings">Timings</label>
+        <p class="instruction">Indicate the working hours or shift timings.</p>
+        <div class="timings-container">
+          <div class="time-input">
+            <label>From</label>
+            <input type="time" id="from-time" [(ngModel)]="formData.fromTime" />
+          </div>
+          <div class="time-input">
+            <label>To</label>
+            <input type="time" id="to-time" [(ngModel)]="formData.toTime" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Salary Section -->
+      <div class="form-section">
+        <label for="salary">Salary</label>
+        <p class="instruction">Select your salary range.</p>
+        <div class="salary-container">
+          <div class="salary-input">
+            <span class="currency">$</span>
+            <input type="number" id="from-salary" [(ngModel)]="formData.fromSalary" />
+          </div>
+          <div class="salary-input">
+            <span class="currency">$</span>
+            <input type="number" id="to-salary" [(ngModel)]="formData.toSalary" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Job Type Section -->
+      <div class="form-section">
+        <label>Job Type</label>
+        <p class="instruction">Select job types: full-time, part-time, etc.</p>
+        <div class="checkbox-group">
+          <div class="checkbox-item">
+            <input type="checkbox" id="full-time" [(ngModel)]="formData.jobTypes.fullTime" />
+            <label for="full-time">Full-time</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="part-time" [(ngModel)]="formData.jobTypes.partTime" />
+            <label for="part-time">Part-time</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="contract" [(ngModel)]="formData.jobTypes.contract" />
+            <label for="contract">Contract</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="internship" [(ngModel)]="formData.jobTypes.internship" />
+            <label for="internship">Internship</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workplace Type Section -->
+      <div class="form-section">
+        <label>Workplace Type</label>
+        <p class="instruction">Choose from remote, on-site, and hybrid.</p>
+        <div class="checkbox-group">
+          <div class="checkbox-item">
+            <input type="checkbox" id="onsite" [(ngModel)]="formData.workplaceTypes.onsite" />
+            <label for="onsite">On-site</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="remote" [(ngModel)]="formData.workplaceTypes.remote" />
+            <label for="remote">Remote</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="hybrid" [(ngModel)]="formData.workplaceTypes.hybrid" />
+            <label for="hybrid">Hybrid</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activate Smart Application Section -->
+      <div class="form-section">
+        <label for="activate-smart">Activate Smart Application</label>
+        <p class="instruction">Send your CV to companies as soon as submission.</p>
+        <div class="toggle-switch">
+          <input type="checkbox" id="activate-smart" [(ngModel)]="formData.activateSmart" />
+          <label for="activate-smart" class="toggle-label"></label>
+        </div>
+      </div>
+
+      <!-- Cover Letter Section -->
+      <div class="form-section">
+        <label for="cover-letter">Cover Letter</label>
+        <p class="instruction">Write why a company should hire you.</p>
+        <textarea id="cover-letter" [(ngModel)]="formData.coverLetter"></textarea>
+      </div>
+
+      <!-- Resume Upload Section -->
+      <div class="form-section">
+        <label for="upload-resume">Select Resume</label>
+        <p class="instruction">Select from existing resumes that you have created before.</p>
+        <div class="resume-display">
+          <div class="resume-file">
+            <div class="file-icon">📄</div>
+            <div class="file-info">
+              <div class="file-name">resume-13.pdf</div>
+              <div class="file-date">Made on 28-05-2025</div>
+            </div>
+            <button class="view-btn" (click)="onViewResume()">View</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button type="button" class="upload-btn" (click)="onUploadResume()">
+          <span class="btn-icon">☁️</span>
+          Upload Resume
+        </button>
+        <button type="button" class="create-btn" (click)="onCreateResume()">Create Resume</button>
+      </div>
+    </div>
   </div>
-
-  <!-- Main Content -->
-  <div class="main-content">
-    <!-- Left Panel -->
-    <div class="left-panel">
-      <div class="application-item active">
-        <div class="application-info">
-          <div class="application-title">Smart Application</div>
-          <div class="application-details">
-            <div class="job-title">.NET Developer</div>
-            <div class="date">28/05/2025</div>
-          </div>
-        </div>
-        <div class="checkmark">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-      </div>
-    </div>
-
-    <!-- Right Panel -->
-    <div class="right-panel">
-      <div class="application-header">
-        <h1 class="application-title">.NET Developer</h1>
-        <div class="action-buttons">
-          <div class="toggle-switch" [class.active]="selectedApplication.isActive" (click)="toggleApplication()">
-            <div class="toggle-slider"></div>
-          </div>
-          <button class="delete-btn" (click)="deleteApplication()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="application-content">
-        <div class="description">
-          {{ selectedApplication.description }}
-        </div>
-
-        <div class="resume-section">
-          <div class="resume-info">
-            <div class="resume-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <polyline points="14,2 14,8 20,8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <polyline points="10,9 9,9 8,9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="resume-details">
-              <div class="resume-name">{{ selectedApplication.resume.name }}</div>
-              <div class="resume-date">Made on {{ selectedApplication.resume.madeOn }}</div>
-            </div>
-          </div>
-          <button class="view-btn" (click)="viewResume()">View</button>
-        </div>
-
-        <div class="info-section">
-          <div class="info-item">
-            <label>Timings</label>
-            <span>{{ selectedApplication.timings }}</span>
-          </div>
-          <div class="info-item">
-            <label>Industry</label>
-            <div class="industry-tags">
-              <span class="tag" *ngFor="let industry of selectedApplication.industries">{{ industry }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
- 
+</div>

@@ -1,0 +1,54 @@
+<div class="preview-container">
+  <div class="preview-card">
+    <div class="preview-header">
+      <h2>Job Preview</h2>
+      <div class="preview-actions">
+        <button class="edit-btn" (click)="editJob()">Edit</button>
+        <button class="publish-btn" (click)="publishJob()">Publish</button>
+      </div>
+    </div>
+    
+    <div class="job-preview">
+      <div class="job-header">
+        <h1>{{ jobPreview.title }}</h1>
+        <div class="company-info">
+          <span class="company">{{ jobPreview.company }}</span>
+          <span class="location">{{ jobPreview.location }}</span>
+        </div>
+        <div class="job-meta">
+          <span class="job-type">{{ jobPreview.type }}</span>
+          <span class="salary">{{ jobPreview.salary }}</span>
+        </div>
+      </div>
+
+      <div class="job-description">
+        <h3>Job Description</h3>
+        <p>{{ jobPreview.description }}</p>
+      </div>
+
+      <div class="job-requirements">
+        <h3>Requirements</h3>
+        <ul>
+          <li *ngFor="let requirement of jobPreview.requirements">{{ requirement }}</li>
+        </ul>
+      </div>
+
+      <div class="job-skills">
+        <h3>Required Skills</h3>
+        <div class="skills-tags">
+          <span class="skill-tag" *ngFor="let skill of jobPreview.skills">{{ skill }}</span>
+        </div>
+      </div>
+
+      <div class="job-benefits">
+        <h3>Benefits</h3>
+        <p>{{ jobPreview.benefits }}</p>
+      </div>
+
+      <div class="job-footer">
+        <span class="posted-date">Posted: {{ jobPreview.postedDate }}</span>
+        <span class="experience-level">Experience: {{ jobPreview.experience }}</span>
+      </div>
+    </div>
+  </div>
+</div>

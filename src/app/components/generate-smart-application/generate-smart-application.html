@@ -1,0 +1,142 @@
+Google Fonts: Montserrat (move to index.html in production)
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+
+<div class="smart-applications-container">
+  <!-- Header Bar -->
+  <header class="header-bar">
+    <div class="breadcrumb">
+      <span>Jobseeker</span>
+      <span class="separator">/</span>
+      <span class="current-page">Smart Applications</span>
+    </div>
+    <div class="header-actions">
+      <button class="theme-toggle" (click)="onThemeToggle()">
+        <span class="moon-icon">🌙</span>
+      </button>
+      <div class="toggle-switch">
+        <input type="checkbox" id="theme-toggle" />
+        <label for="theme-toggle"></label>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Progress Section -->
+    <div class="progress-section">
+      <div class="progress-info">
+        <span class="progress-text">1 activated of 1 capacity</span>
+      </div>
+      <button class="create-app-btn" (click)="onCreateAppClick()">
+        <span class="plus-icon">+</span>
+        Create Smart App
+      </button>
+    </div>
+
+    <!-- Content Panels -->
+    <div class="panels-container">
+      <!-- Left Panel - Smart Applications List -->
+      <div class="left-panel">
+        <div class="panel-header">
+          <h3>Smart Applications</h3>
+        </div>
+          <div class="applications-list">
+          <div class="application-card selected">
+            <div class="card-content">
+              <div class="job-title">.NET Developer</div>
+              <div class="date">28/05/2025</div>
+            </div>
+            <div class="selection-indicator">
+              <span class="checkmark">✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel - Application Details -->
+      <div class="right-panel">
+        <div class="details-header">
+          <h2 class="job-title">.NET Developer</h2>
+          <div class="header-actions">
+            <div class="toggle-switch active">
+              <input type="checkbox" id="app-toggle" checked />
+              <label for="app-toggle"></label>
+            </div>
+            <button class="delete-btn" (click)="onDeleteClick()" aria-label="Delete">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 6h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6 6h12v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Personal Statement -->
+        <div class="description-section">
+          <p class="personal-statement">
+            Driven and results-oriented .NET Developer with 3+ years of experience at TechCorp Solutions, developing REST APIs, managing databases, and leading junior developers. Proven ability to deliver impactful solutions, as demonstrated by the Smart Resume Builder project using React and ASP.NET Core. Holds a Bachelor of Science in Computer Science from the University of Illinois with a 3.8 GPA and Microsoft Certified Azure Developer Associate certification.
+          </p>
+          <p class="personal-statement">
+            Eager to leverage expertise in .NET Framework, .NET Core, C#, ASP.NET, MVC, Web API, and Azure to contribute to your organization's success. Adept at collaborating with cross-functional teams and working independently to achieve project goals. Ready to hit the ground running and make a significant impact on your team.
+          </p>
+        </div>
+
+        <!-- Resume Attachment -->
+        <div class="attachment-section">
+          <div class="attachment-item">
+            <div class="attachment-icon">📄</div>
+            <div class="attachment-info">
+              <div class="attachment-name">Midnight Elegance - Resume</div>
+              <div class="attachment-date">Made on 19/05/2025</div>
+            </div>
+            <button class="view-btn" (click)="onViewResumeClick()">View</button>
+          </div>
+        </div>
+
+        <!-- Details Sections -->
+        <div class="details-sections">
+          <!-- Timings -->
+          <div class="detail-section">
+            <h4 class="section-title">Timings</h4>
+            <div class="timing-value">09:00 - 18:00</div>
+          </div>
+
+          <!-- Industry -->
+          <div class="detail-section">
+            <h4 class="section-title">Industry</h4>
+            <div class="tags-container">
+              <span class="tag">Software Development</span>
+              <span class="tag">Information Technology</span>
+              <span class="tag">E-commerce</span>
+              <span class="tag">Telecommunications</span>
+              <span class="tag">Financial Services</span>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="detail-section">
+            <h4 class="section-title">Skills</h4>
+            <div class="tags-container">
+              <span class="tag">DevOps</span>
+              <span class="tag">Software Architecture</span>
+              <span class="tag">Microservices</span>
+              <span class="tag">Cloud Computing</span>
+              <span class="tag">Database Management</span>
+              <span class="tag">Code Review</span>
+              <span class="tag">Project Management</span>
+              <span class="tag">Technical Documentation</span>
+              <span class="tag">Risk Management</span>
+              <span class="tag">Strategic Planning</span>
+              <span class="tag">Communication</span>
+              <span class="tag">Problem-Solving</span>
+              <span class="tag">Software Development Life Cycle (SDLC)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
