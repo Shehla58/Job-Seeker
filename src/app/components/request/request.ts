@@ -13,20 +13,27 @@ import { Router } from '@angular/router';
 export class RequestComponent {
   jobSearch = '';
   isDarkMode = true;
+  profileImg: string | null = null; // set to 'assets/images/profile.jpg' if you have it
 
   constructor(private router: Router) {}
 
   onJobSearch() {
-    if (this.jobSearch.trim()) {
-      console.log('Searching for job:', this.jobSearch);
-    }
+    const query = this.jobSearch.trim();
+    if (!query) return;
+    console.log('Searching for job:', query);
   }
 
-  toggleTheme() {
+  onThemeToggle() {
     this.isDarkMode = !this.isDarkMode;
+    document.body.classList.toggle('dark', this.isDarkMode);
   }
 
   navigateTo(path: string) {
     this.router.navigate([path]);
   }
+
+  onCreateAppClick() { console.log('Create Smart App clicked'); }
+  onAppToggle() { console.log('App toggle changed'); }
+  onDeleteClick() { console.log('Delete clicked'); }
+  onViewResumeClick() { console.log('View resume clicked'); }
 }

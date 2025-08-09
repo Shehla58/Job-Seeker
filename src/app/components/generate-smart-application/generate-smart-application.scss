@@ -1,910 +1,6 @@
-// // .smart-applications-container {
-// //   min-height: 100vh;
-// //   background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
-// //   font-family: 'Montserrat', sans-serif;
-// //   color: white;
-// //   overflow: hidden;
-// //   position: relative;
-
-// //   &::before {
-// //     content: '';
-// //     position: absolute;
-// //     top: 0;
-// //     left: 0;
-// //     right: 0;
-// //     bottom: 0;
-// //     background: 
-// //       radial-gradient(circle at 25% 75%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
-// //       radial-gradient(circle at 75% 25%, rgba(168, 85, 247, 0.06) 0%, transparent 50%);
-// //     pointer-events: none;
-// //   }
-// // }
-
-// // // Header Styles
-// // .header {
-// //   display: flex;
-// //   justify-content: space-between;
-// //   align-items: center;
-// //   padding: 1.25rem 2.5rem;
-// //   background: rgba(15, 15, 35, 0.95);
-// //   backdrop-filter: blur(15px);
-// //   border-bottom: 1px solid rgba(99, 102, 241, 0.1);
-// //   position: relative;
-// //   z-index: 10;
-
-// //   .breadcrumb {
-// //     font-size: 0.875rem;
-// //     font-weight: 500;
-// //     color: #a1a1aa;
-// //   }
-
-// //   .header-actions {
-// //     .theme-toggle {
-// //       background: transparent;
-// //       border: 1px solid rgba(161, 161, 170, 0.2);
-// //       border-radius: 8px;
-// //       padding: 0.5rem;
-// //       color: #71717a;
-// //       cursor: pointer;
-// //       transition: all 0.2s ease;
-
-// //       &:hover {
-// //         background: rgba(161, 161, 170, 0.1);
-// //         color: white;
-// //       }
-// //     }
-// //   }
-// // }
-
-// // // Control Bar
-// // .control-bar {
-// //   display: flex;
-// //   justify-content: space-between;
-// //   align-items: center;
-// //   padding: 1rem 2.5rem;
-// //   background: rgba(26, 26, 46, 0.8);
-// //   border-bottom: 1px solid rgba(161, 161, 170, 0.1);
-// //   position: relative;
-// //   z-index: 5;
-
-// //   .tab {
-// //     font-size: 1.125rem;
-// //     font-weight: 600;
-// //     color: white;
-// //   }
-
-// //   .status-indicator {
-// //     font-size: 0.875rem;
-// //     color: #a1a1aa;
-// //   }
-
-// //   .create-btn {
-// //     display: flex;
-// //     align-items: center;
-// //     gap: 0.5rem;
-// //     background: #6366f1;
-// //     color: white;
-// //     border: none;
-// //     border-radius: 8px;
-// //     padding: 0.75rem 1.25rem;
-// //     font-size: 0.875rem;
-// //     font-weight: 600;
-// //     cursor: pointer;
-// //     transition: all 0.2s ease;
-// //     font-family: 'Montserrat', sans-serif;
-
-// //     &:hover {
-// //       background: #4f46e5;
-// //       transform: translateY(-1px);
-// //     }
-// //   }
-// // }
-
-// // // Main Content
-// // .main-content {
-// //   display: flex;
-// //   height: calc(100vh - 140px);
-// //   position: relative;
-// //   z-index: 5;
-// // }
-
-// // // Left Panel
-// // .left-panel {
-// //   width: 300px;
-// //   background: rgba(26, 26, 46, 0.8);
-// //   border-right: 1px solid rgba(161, 161, 170, 0.1);
-// //   padding: 1.5rem;
-
-// //   .application-item {
-// //     display: flex;
-// //     align-items: center;
-// //     justify-content: space-between;
-// //     padding: 1rem;
-// //     background: rgba(15, 15, 35, 0.8);
-// //     border-radius: 12px;
-// //     margin-bottom: 1rem;
-// //     cursor: pointer;
-// //     transition: all 0.2s ease;
-// //     border: 1px solid transparent;
-
-// //     &:hover {
-// //       background: rgba(15, 15, 35, 0.9);
-// //       border-color: rgba(99, 102, 241, 0.2);
-// //     }
-
-// //     &.active {
-// //       background: rgba(99, 102, 241, 0.1);
-// //       border-color: rgba(99, 102, 241, 0.3);
-
-// //       .application-title {
-// //         color: #6366f1;
-// //       }
-// //     }
-
-// //     .application-info {
-// //       flex: 1;
-
-// //       .application-title {
-// //         font-size: 0.875rem;
-// //         font-weight: 600;
-// //         color: white;
-// //         margin-bottom: 0.25rem;
-// //       }
-
-// //       .application-details {
-// //         .job-title {
-// //           font-size: 0.75rem;
-// //           color: #a1a1aa;
-// //           margin-bottom: 0.125rem;
-// //         }
-
-// //         .date {
-// //           font-size: 0.625rem;
-// //           color: #71717a;
-// //         }
-// //       }
-// //     }
-
-// //     .checkmark {
-// //       color: #6366f1;
-// //     }
-// //   }
-// // }
-
-// // // Right Panel
-// // .right-panel {
-// //   flex: 1;
-// //   padding: 2rem;
-// //   overflow-y: auto;
-
-// //   .application-header {
-// //     display: flex;
-// //     justify-content: space-between;
-// //     align-items: center;
-// //     margin-bottom: 2rem;
-
-// //     .application-title {
-// //       font-size: 2rem;
-// //       font-weight: 700;
-// //       color: white;
-// //       margin: 0;
-// //     }
-
-// //     .action-buttons {
-// //       display: flex;
-// //       align-items: center;
-// //       gap: 1rem;
-
-// //       .toggle-switch {
-// //         position: relative;
-// //         width: 48px;
-// //         height: 24px;
-// //         background: rgba(161, 161, 170, 0.3);
-// //         border-radius: 12px;
-// //         cursor: pointer;
-// //         transition: all 0.2s ease;
-
-// //         &.active {
-// //           background: #6366f1;
-
-// //           .toggle-slider {
-// //             transform: translateX(24px);
-// //           }
-// //         }
-
-// //         .toggle-slider {
-// //           position: absolute;
-// //           top: 2px;
-// //           left: 2px;
-// //           width: 20px;
-// //           height: 20px;
-// //           background: white;
-// //           border-radius: 50%;
-// //           transition: transform 0.2s ease;
-// //         }
-// //       }
-
-// //       .delete-btn {
-// //         background: transparent;
-// //         border: 1px solid rgba(239, 68, 68, 0.3);
-// //         border-radius: 6px;
-// //         padding: 0.5rem;
-// //         color: #ef4444;
-// //         cursor: pointer;
-// //         transition: all 0.2s ease;
-
-// //         &:hover {
-// //           background: rgba(239, 68, 68, 0.1);
-// //           border-color: #ef4444;
-// //         }
-// //       }
-// //     }
-// //   }
-
-// //   .application-content {
-// //     .description {
-// //       font-size: 0.875rem;
-// //       color: #a1a1aa;
-// //       line-height: 1.6;
-// //       margin-bottom: 2rem;
-// //       padding: 1.5rem;
-// //       background: rgba(15, 15, 35, 0.8);
-// //       border-radius: 12px;
-// //       border: 1px solid rgba(161, 161, 170, 0.1);
-// //     }
-
-// //     .resume-section {
-// //       display: flex;
-// //       align-items: center;
-// //       justify-content: space-between;
-// //       padding: 1.5rem;
-// //       background: rgba(15, 15, 35, 0.8);
-// //       border-radius: 12px;
-// //       margin-bottom: 2rem;
-// //       border: 1px solid rgba(161, 161, 170, 0.1);
-
-// //       .resume-info {
-// //         display: flex;
-// //         align-items: center;
-// //         gap: 1rem;
-
-// //         .resume-icon {
-// //           color: #6366f1;
-// //         }
-
-// //         .resume-details {
-// //           .resume-name {
-// //             font-size: 0.875rem;
-// //             font-weight: 600;
-// //             color: white;
-// //             margin-bottom: 0.25rem;
-// //           }
-
-// //           .resume-date {
-// //             font-size: 0.75rem;
-// //             color: #a1a1aa;
-// //           }
-// //         }
-// //       }
-
-// //       .view-btn {
-// //         background: #6366f1;
-// //         color: white;
-// //         border: none;
-// //         border-radius: 6px;
-// //         padding: 0.5rem 1rem;
-// //         font-size: 0.75rem;
-// //         font-weight: 600;
-// //         cursor: pointer;
-// //         transition: all 0.2s ease;
-// //         font-family: 'Montserrat', sans-serif;
-
-// //         &:hover {
-// //           background: #4f46e5;
-// //         }
-// //       }
-// //     }
-
-// //     .info-section {
-// //       display: grid;
-// //       grid-template-columns: 1fr 1fr;
-// //       gap: 2rem;
-
-// //       .info-item {
-// //         label {
-// //           display: block;
-// //           font-size: 0.75rem;
-// //           font-weight: 600;
-// //           color: #71717a;
-// //           margin-bottom: 0.75rem;
-// //           text-transform: uppercase;
-// //           letter-spacing: 0.05em;
-// //         }
-
-// //         span {
-// //           font-size: 0.875rem;
-// //           color: white;
-// //           font-weight: 500;
-// //         }
-
-// //         .industry-tags {
-// //           display: flex;
-// //           flex-wrap: wrap;
-// //           gap: 0.5rem;
-
-// //           .tag {
-// //             background: rgba(99, 102, 241, 0.1);
-// //             color: #6366f1;
-// //             padding: 0.25rem 0.75rem;
-// //             border-radius: 12px;
-// //             font-size: 0.75rem;
-// //             font-weight: 500;
-// //             border: 1px solid rgba(99, 102, 241, 0.2);
-// //           }
-// //         }
-// //       }
-// //     }
-// //   }
-// // }
-
-// // // Responsive Design
-// // @media (max-width: 1200px) {
-// //   .left-panel {
-// //     width: 250px;
-// //   }
-// // }
-
-// // @media (max-width: 1024px) {
-// //   .main-content {
-// //     flex-direction: column;
-// //     height: auto;
-// //   }
-
-// //   .left-panel {
-// //     width: 100%;
-// //     border-right: none;
-// //     border-bottom: 1px solid rgba(161, 161, 170, 0.1);
-// //   }
-
-// //   .right-panel {
-// //     padding: 1.5rem;
-// //   }
-// // }
-
-// // @media (max-width: 768px) {
-// //   .header {
-// //     padding: 1rem 2rem;
-// //   }
-
-// //   .control-bar {
-// //     padding: 1rem 2rem;
-// //     flex-direction: column;
-// //     gap: 1rem;
-// //     align-items: flex-start;
-// //   }
-
-// //   .right-panel {
-// //     .application-header {
-// //       flex-direction: column;
-// //       gap: 1rem;
-// //       align-items: flex-start;
-
-// //       .application-title {
-// //         font-size: 1.5rem;
-// //       }
-// //     }
-
-// //     .info-section {
-// //       grid-template-columns: 1fr;
-// //       gap: 1.5rem;
-// //     }
-// //   }
-// // }
-
-// // @media (max-width: 480px) {
-// //   .header {
-// //     flex-direction: column;
-// //     gap: 0.75rem;
-// //     padding: 0.75rem;
-// //   }
-
-// //   .control-bar {
-// //     padding: 0.75rem;
-// //   }
-
-// //   .left-panel {
-// //     padding: 1rem;
-// //   }
-
-// //   .right-panel {
-// //     padding: 1rem;
-// //   }
-// // }
-
-// @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
-
-// // Variables - Exact colors from the image
-// $primary-blue: #4895ef;
-// $dark-bg: #0a0c13;
-// $panel-bg: #10131a;
-// $border-color: #23264a;
-// $text-white: #ffffff;
-// $text-muted: #bdbdbd;
-// $success-green: #22c55e;
-// $danger-red: #ff5370;
-// $input-bg: #181b2a;
-
-// // Global styles
-// * {
-//   margin: 0;
-//   padding: 0;
-//   box-sizing: border-box;
-// }
-
-// body {
-//   font-family: 'Montserrat', sans-serif;
-//   background: radial-gradient(ellipse at 40% 40%, #23264a 0%, #0a0c13 80%);
-//   color: $text-white;
-//   overflow: hidden;
-//   overscroll-behavior: none;
-//   -webkit-font-smoothing: antialiased;
-//   -moz-osx-font-smoothing: grayscale;
-// }
-
-// .smart-applications-container {
-//   height: 100vh;
-//   width: 100vw;
-//   display: flex;
-//   flex-direction: column;
-//   background: radial-gradient(ellipse at 40% 40%, #23264a 0%, #0a0c13 80%);
-//   position: relative;
-// }
-
-// // Header Bar - Exact styling from image
-// .header-bar {
-//   height: 56px;
-//   background: $panel-bg;
-//   border-bottom: 1.5px solid $border-color;
-//   display: flex;
-//   align-items: center;
-//   justify-content: space-between;
-//   padding: 0 20px;
-//   position: fixed;
-//   top: 0;
-//   left: 0;
-//   right: 0;
-//   z-index: 100;
-
-//   .breadcrumb {
-//     display: flex;
-//     align-items: center;
-//     font-size: 16px;
-//     font-weight: 600;
-//     color: $text-muted;
-
-//     .separator {
-//       margin: 0 8px;
-//       color: $primary-blue;
-//     }
-
-//     .current-page {
-//       color: $primary-blue;
-//       font-weight: 700;
-//     }
-//   }
-
-//   .header-actions {
-//     display: flex;
-//     align-items: center;
-//     gap: 12px;
-
-//     .theme-toggle {
-//       background: $input-bg;
-//       border: none;
-//       border-radius: 50%;
-//       width: 36px;
-//       height: 36px;
-//       display: flex;
-//       align-items: center;
-//       justify-content: center;
-//       cursor: pointer;
-//       transition: all 0.2s ease;
-
-//       &:hover {
-//         background: $primary-blue;
-//       }
-
-//       .moon-icon {
-//         font-size: 18px;
-//         color: $primary-blue;
-//       }
-//     }
-
-//     .toggle-switch {
-//       position: relative;
-//       width: 44px;
-//       height: 24px;
-//       background: $input-bg;
-//       border-radius: 12px;
-//       cursor: pointer;
-//       transition: all 0.3s ease;
-
-//       input {
-//         opacity: 0;
-//         width: 0;
-//         height: 0;
-//       }
-
-//       label {
-//         position: absolute;
-//         top: 2px;
-//         left: 2px;
-//         width: 20px;
-//         height: 20px;
-//         background: $text-muted;
-//         border-radius: 50%;
-//         transition: all 0.3s ease;
-//       }
-
-//       input:checked + label {
-//         background: $success-green;
-//         transform: translateX(20px);
-//       }
-//     }
-//   }
-// }
-
-// // Main Content - Exact spacing from image
-// .main-content {
-//   flex: 1;
-//   padding: 72px 24px 16px;
-//   display: flex;
-//   flex-direction: column;
-//   gap: 16px;
-//   overflow: hidden;
-// }
-
-// // Progress Section - Exact layout from image
-// .progress-section {
-//   display: flex;
-//   align-items: center;
-//   justify-content: space-between;
-//   padding: 8px 0;
-
-//   .progress-info {
-//     .progress-text {
-//       font-size: 14px;
-//       color: $text-muted;
-//       font-weight: 500;
-//     }
-//   }
-
-//   .create-app-btn {
-//     background: $primary-blue;
-//     color: $text-white;
-//     border: none;
-//     border-radius: 8px;
-//     padding: 12px 20px;
-//     font-size: 14px;
-//     font-weight: 600;
-//     cursor: pointer;
-//     display: flex;
-//     align-items: center;
-//     gap: 8px;
-//     transition: all 0.2s ease;
-
-//     &:hover {
-//       background: darken($primary-blue, 10%);
-//       transform: translateY(-1px);
-//     }
-
-//     .plus-icon {
-//       font-size: 16px;
-//       font-weight: 700;
-//     }
-//   }
-// }
-
-// // Panels Container - Exact layout from image
-// .panels-container {
-//   display: flex;
-//   gap: 20px;
-//   flex: 1;
-//   overflow: hidden;
-// }
-
-// // Left Panel - Exact styling from image
-// .left-panel {
-//   width: 300px;
-//   background: $panel-bg;
-//   border-radius: 12px;
-//   border: 1.5px solid $border-color;
-//   display: flex;
-//   flex-direction: column;
-//   overflow: hidden;
-
-//   .panel-header {
-//     padding: 16px 18px 12px;
-//     border-bottom: 1px solid $border-color;
-
-//     h3 {
-//       font-size: 18px;
-//       font-weight: 700;
-//       color: $text-white;
-//     }
-//   }
-
-//   .applications-list {
-//     flex: 1;
-//     padding: 16px;
-//     overflow: hidden;
-
-//     .application-card {
-//       background: $input-bg;
-//       border-radius: 8px;
-//       padding: 16px;
-//       margin-bottom: 12px;
-//       cursor: pointer;
-//       transition: all 0.2s ease;
-//       border: 1px solid transparent;
-
-//       &:hover {
-//         background: lighten($input-bg, 5%);
-//       }
-
-//       &.selected {
-//         background: $primary-blue;
-//         border-color: $primary-blue;
-
-//         .card-content {
-//           .job-title {
-//             color: $text-white;
-//           }
-//           .date {
-//             color: rgba(255, 255, 255, 0.8);
-//           }
-//         }
-
-//         .selection-indicator {
-//           .checkmark {
-//             color: $text-white;
-//           }
-//         }
-//       }
-
-//       .card-content {
-//         .job-title {
-//           font-size: 16px;
-//           font-weight: 600;
-//           color: $text-white;
-//           margin-bottom: 4px;
-//         }
-
-//         .date {
-//           font-size: 12px;
-//           color: $text-muted;
-//         }
-//       }
-
-//       .selection-indicator {
-//         display: flex;
-//         justify-content: flex-end;
-//         margin-top: 8px;
-
-//         .checkmark {
-//           color: $primary-blue;
-//           font-size: 14px;
-//           font-weight: 700;
-//         }
-//       }
-//     }
-//   }
-// }
-
-// // Right Panel - Exact styling from image
-// .right-panel {
-//   flex: 1;
-//   background: $panel-bg;
-//   border-radius: 12px;
-//   border: 1.5px solid $border-color;
-//   padding: 20px;
-//   overflow: hidden;
-
-// .details-header {
-//     display: flex;
-//     align-items: center;
-//     justify-content: space-between;
-//     margin-bottom: 18px;
-//     border-bottom: 1px solid rgba(35,38,74,0.6);
-//     padding-bottom: 10px;
-
-//     .job-title {
-//       font-size: 24px;
-//       font-weight: 700;
-//       color: $text-white;
-//     }
-
-//     .header-actions {
-//       display: flex;
-//       align-items: center;
-//       gap: 16px;
-
-//       .toggle-switch {
-//         &.active {
-//           background: $success-green;
-
-//           label {
-//             background: $text-white;
-//           }
-//         }
-//       }
-
-//       .delete-btn {
-//         background: transparent;
-//         border: 1px solid rgba(255, 83, 112, 0.35);
-//         cursor: pointer;
-//         padding: 6px;
-//         border-radius: 6px;
-//         color: $danger-red;
-//         transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-//         display: inline-flex;
-//         align-items: center;
-//         justify-content: center;
-
-//         &:hover {
-//           background: rgba(255, 83, 112, 0.12);
-//           transform: translateY(-1px);
-//           border-color: $danger-red;
-//         }
-//       }
-//     }
-//   }
-
-// .description-section {
-//     margin-bottom: 18px;
-//     margin-top: 6px;
-
-//     .personal-statement {
-//       font-size: 13.5px;
-//       line-height: 1.65;
-//       color: $text-white;
-//       margin-bottom: 12px;
-//       opacity: 0.9;
-//     }
-//   }
-
-//   .attachment-section {
-//     margin-bottom: 16px;
-
-//     .attachment-item {
-//       display: flex;
-//       align-items: center;
-//       gap: 16px;
-//       padding: 16px;
-//       background: $input-bg;
-//       border-radius: 8px;
-//       border: 1px solid $border-color;
-
-//       .attachment-icon {
-//         font-size: 20px;
-//         color: $primary-blue;
-//       }
-
-//       .attachment-info {
-//         flex: 1;
-
-//         .attachment-name {
-//           font-size: 14px;
-//           font-weight: 600;
-//           color: $text-white;
-//           margin-bottom: 4px;
-//         }
-
-//         .attachment-date {
-//           font-size: 12px;
-//           color: $text-muted;
-//         }
-//       }
-
-//       .view-btn {
-//         background: $primary-blue;
-//         color: $text-white;
-//         border: none;
-//         border-radius: 6px;
-//         padding: 8px 16px;
-//         font-size: 12px;
-//         font-weight: 600;
-//         cursor: pointer;
-//         transition: all 0.2s ease;
-
-//         &:hover {
-//           background: darken($primary-blue, 10%);
-//         }
-//       }
-//     }
-//   }
-
-//   .details-sections {
-//     .detail-section {
-//       margin-bottom: 20px;
-
-//       .section-title {
-//         font-size: 14px;
-//         font-weight: 700;
-//         color: $text-white;
-//         margin-bottom: 12px;
-//         text-transform: uppercase;
-//         letter-spacing: 0.5px;
-//       }
-
-//       .timing-value {
-//         font-size: 14px;
-//         color: $text-white;
-//         font-weight: 500;
-//       }
-
-//       .tags-container {
-//         display: flex;
-//         flex-wrap: wrap;
-//         gap: 6px;
-
-//         .tag {
-//           background: $input-bg;
-//           color: $text-white;
-//           border: 1px solid $border-color;
-//           border-radius: 6px;
-//           padding: 6px 12px;
-//           font-size: 12px;
-//           font-weight: 500;
-//           cursor: pointer;
-//           transition: all 0.2s ease;
-
-//           &:hover {
-//             background: $primary-blue;
-//             border-color: $primary-blue;
-//           }
-//         }
-//       }
-//     }
-//   }
-// }
-
-// // Video Player removed as per UI specification
-
-// // Scrollbar styling - Exact from image
-// ::-webkit-scrollbar {
-//   width: 6px;
-// }
-
-// ::-webkit-scrollbar-track {
-//   background: $input-bg;
-// }
-
-// ::-webkit-scrollbar-thumb {
-//   background: $border-color;
-//   border-radius: 3px;
-// }
-
-// ::-webkit-scrollbar-thumb:hover {
-//   background: lighten($border-color, 10%);
-// }
-
-// // Responsive adjustments
-// @media (max-width: 1200px) {
-//   .panels-container {
-//     flex-direction: column;
-//   }
-
-//   .left-panel {
-//     width: 100%;
-//     height: 200px;
-//   }
-// }
-
-
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
 
-// Variables - Exact colors from the image
+// Palette
 $primary-blue: #3f9cff;
 $dark-bg: #0b0e14;
 $panel-bg: #0f1420;
@@ -915,503 +11,202 @@ $success-green: #22c55e;
 $danger-red: #ff5370;
 $input-bg: #171c2a;
 
-// Global styles
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
+// Baseline
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:host, body { font-family: 'Montserrat', sans-serif; color: $text-white; }
 body {
-  font-family: 'Montserrat', sans-serif;
-  background: radial-gradient(ellipse at 40% 40%, #23264a 0%, #0b0e14 80%);
-  color: $text-white;
-  overflow: hidden;
-  overscroll-behavior: none;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%);
+  overflow: hidden; overscroll-behavior: none; /* lock page scroll as in mock */
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
 
 .smart-applications-container {
-  height: 100vh;
-  width: 100vw;
-  display: flex;
-  flex-direction: column;
-  background: radial-gradient(ellipse at 40% 40%, #23264a 0%, #0b0e14 80%);
+  height: 100vh; width: 100vw; display: flex; flex-direction: column;
+  background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%);
   position: relative;
 }
 
-// Header Bar - Exact styling from image
+// Header bar
 .header-bar {
-  height: 56px;
-  background: $panel-bg;
-  border-bottom: 1.5px solid $border-color;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 20px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
+  height: 54px; background: $panel-bg; border-bottom: 1px solid $border-color;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 18px; position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   box-shadow: 0 1px 0 rgba(0,0,0,0.25);
 
   .breadcrumb {
-    display: flex;
-    align-items: center;
-    font-size: 14px;
-    font-weight: 600;
-    color: $text-muted;
-
-    .separator {
-      margin: 0 8px;
-      color: $primary-blue;
-    }
-
-    .current-page {
-      color: $primary-blue;
-      font-weight: 700;
-    }
+    display: flex; align-items: center; font-size: 13px; font-weight: 600; color: $text-muted;
+    .separator { margin: 0 8px; color: $primary-blue; transition: color .18s ease; }
+    .current-page { color: $primary-blue; font-weight: 700; }
+    span:not(.separator):hover { color: lighten($text-muted, 10%); }
   }
 
   .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    .theme-toggle {
-      background: $input-bg;
-      border: none;
-      border-radius: 50%;
-      width: 36px;
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-
-      &:hover {
-        background: $primary-blue;
-      }
-
-      .moon-icon {
-        font-size: 18px;
-        color: $primary-blue;
-      }
-    }
+    display: flex; align-items: center; gap: 10px;
 
     .toggle-switch {
-      position: relative;
-      width: 44px;
-      height: 24px;
-      background: $input-bg;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-
-      input {
-        opacity: 0;
-        width: 0;
-        height: 0;
-      }
-
+      position: relative; width: 44px; height: 24px;
+      background: $input-bg; border-radius: 12px; cursor: pointer;
+      input { opacity: 0; width: 0; height: 0; }
       label {
-        position: absolute;
-        top: 2px;
-        left: 2px;
-        width: 20px;
-        height: 20px;
-        background: $text-muted;
-        border-radius: 50%;
-        transition: all 0.3s ease;
+        position: absolute; top: 2px; left: 2px; width: 20px; height: 20px;
+        background: $text-muted; border-radius: 50%; transition: all .3s ease;
       }
-
-      input:checked + label {
-        background: $success-green;
-        transform: translateX(20px);
-      }
+      input:checked + label { background: $success-green; transform: translateX(20px); }
     }
   }
 }
 
-// Main Content - Exact spacing from image
-.main-content {
-  flex: 1;
-  padding: 72px 20px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  overflow: hidden;
+// Corner moon toggle (top-right)
+.corner-toggle {
+  position: fixed; top: 10px; right: 12px; width: 40px; height: 40px;
+  border-radius: 50%; border: 1px solid rgba(255,255,255,.06);
+  background: #0a1020; display: grid; place-items: center; isolation: isolate; cursor: pointer; z-index: 200;
 }
+.corner-moon { font-size: 18px; color: #c7d2fe; position: relative; z-index: 2; }
+.corner-glow { position:absolute; inset:-14px; border-radius:50%; background: radial-gradient(closest-side, rgba(64,127,255,.45), rgba(64,127,255,0)); filter: blur(10px); }
 
-// Progress Section - Exact layout from image
+// Main content
+.main-content { flex: 1; padding: 60px 14px 8px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+
+// Progress section
 .progress-section {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 0;
-
-  .progress-info {
-    .progress-text {
-      font-size: 14px;
-      color: $text-muted;
-      font-weight: 500;
-    }
-  }
-
+  position: relative; padding: 8px 0 10px; text-align: center;
+  &::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(63,156,255,.35); box-shadow: 0 0 10px rgba(63,156,255,.25); }
+  .progress-text { font-size: 14px; color: $text-muted; font-weight: 500; }
+  .progress-bar { width: 180px; height: 4px; margin: 6px auto 0; border-radius: 999px; background: linear-gradient(90deg, rgba(63,156,255,.35), rgba(63,156,255,.65)); box-shadow: 0 0 12px rgba(63,156,255,.35); }
   .create-app-btn {
-    background: $primary-blue;
-    color: $text-white;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 16px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.2s ease;
-
-    &:hover {
-      background: darken($primary-blue, 8%);
-      transform: translateY(-1px);
-    }
-
-    .plus-icon {
-      font-size: 16px;
-      font-weight: 700;
-    }
+    background: $primary-blue; color: $text-white; border: none; border-radius: 8px;
+    padding: 8px 14px; font-size: 14px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; transition: all .2s ease;
+    &:hover { background: darken($primary-blue, 8%); transform: translateY(-1px); }
+    .plus-icon { font-size: 16px; font-weight: 700; }
+    position: absolute; right: 0; top: 4px;
   }
 }
 
-// Panels Container - Exact layout from image
-.panels-container {
-  display: flex;
-  gap: 18px;
-  flex: 1;
-  overflow: hidden;
-}
+// Panels container
+.panels-container { display: flex; gap: 16px; flex: 1; overflow: hidden; }
 
-// Left Panel - Exact styling from image
+// Left panel
 .left-panel {
-  width: 280px;
-  background: $panel-bg;
-  border-radius: 12px;
-  border: 1.5px solid $border-color;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(35,38,74,0.6), 0 10px 30px rgba(0,0,0,0.25) inset;
+  width: 280px; background: $panel-bg; border-radius: 12px;
+  border: 1.5px solid $border-color; display: flex; flex-direction: column;
+  overflow: hidden; box-shadow: 0 0 0 1px rgba(35,38,74,0.6), 0 10px 30px rgba(0,0,0,0.25) inset;
 
-  .panel-header {
-    padding: 14px 16px 10px;
-    border-bottom: 1px solid $border-color;
-
-    h3 {
-      font-size: 18px;
-      font-weight: 700;
-      color: $text-white;
-    }
+  .panel-header { padding: 14px 16px 10px; border-bottom: 1px solid $border-color;
+    h3 { font-size: 16px; font-weight: 700; color: $text-white; letter-spacing: .2px; }
   }
 
   .applications-list {
-    flex: 1;
-    padding: 14px;
-    overflow: hidden;
+    flex: 1; padding: 12px; overflow: hidden;
 
     .application-card {
-      background: $input-bg;
-      border-radius: 8px;
-      padding: 14px;
-      margin-bottom: 10px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      border: 1px solid transparent;
-
-      &:hover {
-        background: lighten($input-bg, 5%);
-      }
-
+      background: $input-bg; border-radius: 8px; padding: 12px; margin-bottom: 8px;
+      cursor: pointer; transition: all .2s ease; border: 1px solid transparent;
+      &:hover { background: lighten($input-bg, 5%); }
       &.selected {
-        background: rgba($primary-blue, 0.16);
-        border-color: $primary-blue;
-
-        .card-content {
-          .job-title {
-            color: $text-white;
-          }
-          .date {
-            color: rgba(255, 255, 255, 0.8);
-          }
-        }
-
-        .selection-indicator {
-          .checkmark {
-            color: $text-white;
-          }
-        }
+        background: rgba($primary-blue, .16); border-color: $primary-blue;
+        .card-content { .job-title { color: $text-white; } .date { color: rgba(255,255,255,.8); } }
+        .selection-indicator .checkmark { color: $text-white; }
       }
-
-      .card-content {
-        .job-title {
-          font-size: 15px;
-          font-weight: 700;
-          color: $text-white;
-          margin-bottom: 4px;
-        }
-
-        .date {
-          font-size: 12px;
-          color: $text-muted;
-        }
-      }
-
-      .selection-indicator {
-        display: flex;
-        justify-content: flex-end;
-        margin-top: 8px;
-
-        .checkmark {
-          color: $primary-blue;
-          font-size: 14px;
-          font-weight: 700;
-        }
-      }
+      .card-content { .job-title { font-size: 15px; font-weight: 700; color: $text-white; margin-bottom: 4px; } .date { font-size: 12px; color: $text-muted; } }
+      .selection-indicator { display: flex; justify-content: flex-end; margin-top: 8px; .checkmark { color: $primary-blue; font-size: 14px; font-weight: 700; } }
     }
   }
 }
 
-// Right Panel - Exact styling from image
+// Right panel
 .right-panel {
-  flex: 1;
-  background: $panel-bg;
-  border-radius: 12px;
-  border: 1.5px solid $border-color;
-  padding: 18px;
-  overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(35,38,74,0.6), 0 10px 30px rgba(0,0,0,0.25) inset;
+  flex: 1; background: $panel-bg; border-radius: 12px; border: 1.5px solid $border-color;
+  padding: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(35,38,74,0.6), 0 10px 30px rgba(0,0,0,0.25) inset;
 
-.details-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-    border-bottom: 1px solid rgba(35,38,74,0.4);
-    padding-bottom: 8px;
+  .details-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px; border-bottom: 1px solid rgba(35,38,74,0.4); padding-bottom: 6px;
+    .job-title { font-size: 21px; font-weight: 700; color: $text-white; }
 
-    .job-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: $text-white;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-
+    .header-actions { display: flex; align-items: center; gap: 12px;
       .toggle-switch {
-        width: 44px;
-        height: 24px;
-        background: rgba($success-green, 0.2);
-        border-radius: 12px;
-        position: relative;
-        cursor: pointer;
-        transition: background 0.2s ease;
-
-        &.active {
-          background: $success-green;
-        }
-
-        input {
-          opacity: 0;
-          width: 0;
-          height: 0;
-        }
-
-        label {
-          position: absolute;
-          top: 2px;
-          left: 2px;
-          width: 20px;
-          height: 20px;
-          background: $text-white;
-          border-radius: 50%;
-          transition: transform 0.2s ease;
-        }
-
-        input:checked + label,
-        &.active label {
-          transform: translateX(20px);
-        }
+        width: 44px; height: 24px; background: rgba($success-green, .2);
+        border-radius: 12px; position: relative; cursor: pointer; transition: background .2s ease;
+        &.active { background: $success-green; }
+        input { opacity: 0; width: 0; height: 0; }
+        label { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background: $text-white; border-radius: 50%; transition: transform .2s ease; }
+        input:checked + label, &.active label { transform: translateX(20px); }
       }
-
       .delete-btn {
-        background: transparent;
-        border: 1px solid rgba(255, 83, 112, 0.3);
-        cursor: pointer;
-        padding: 5px;
-        border-radius: 6px;
-        color: $danger-red;
-        transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 28px;
-        height: 28px;
-
-        &:hover {
-          background: rgba(255, 83, 112, 0.12);
-          transform: translateY(-1px);
-          border-color: $danger-red;
-        }
+        background: transparent; border: 1px solid rgba(255,83,112,.3);
+        cursor: pointer; padding: 5px; border-radius: 6px; color: $danger-red;
+        transition: background .2s ease, transform .2s ease, border-color .2s ease;
+        display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
+        &:hover { background: rgba(255,83,112,.12); transform: translateY(-1px); border-color: $danger-red; }
       }
     }
   }
 
-  .description-section {
-    margin-bottom: 16px;
-    margin-top: 4px;
-
-    .personal-statement {
-      font-size: 13px;
-      line-height: 1.6;
-      color: $text-white;
-      margin-bottom: 10px;
-      opacity: 0.9;
-    }
+  .description-section { margin-bottom: 12px; margin-top: 2px;
+    .personal-statement { font-size: 13px; line-height: 1.55; color: $text-white; margin-bottom: 8px; opacity: .9; }
   }
 
+  // Resume attachment
   .attachment-section {
-    margin-bottom: 18px;
-
+    margin-bottom: 12px;
     .attachment-item {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 14px 16px;
-      background: $input-bg;
-      border-radius: 8px;
-      border: 1px solid $border-color;
-      box-shadow: 0 0 0 1px rgba(35,38,74,0.5);
+      display: flex; align-items: center; gap: 14px; padding: 12px 14px;
+      background: linear-gradient(135deg, rgba(63,156,255,.10), rgba(23,33,52,.85));
+      border-radius: 10px; border: 1px solid rgba(63,156,255,.25);
+      box-shadow: inset 0 0 0 1px rgba(35,38,74,.45), 0 6px 18px rgba(0,0,0,.35);
 
       .attachment-icon {
-        font-size: 20px;
-        color: $primary-blue;
+        width: 36px; height: 36px; border-radius: 8px; background: rgba(63,156,255,.2);
+        display: grid; place-items: center; color: $primary-blue; font-size: 18px;
+        border: 1px solid rgba(63,156,255,.35);
       }
-
-      .attachment-info {
-        flex: 1;
-
-        .attachment-name {
-          font-size: 14px;
-          font-weight: 600;
-          color: $text-white;
-          margin-bottom: 4px;
-        }
-
+      .attachment-info { flex: 1; display: flex; align-items: center; gap: 12px;
+        .attachment-name { font-size: 14px; font-weight: 700; color: $text-white; }
         .attachment-date {
-          font-size: 12px;
-          color: $text-muted;
+          margin-left: auto; font-size: 12px; font-weight: 600; color: $primary-blue;
+          padding: 5px 10px; border-radius: 14px; border: 1px solid rgba(63,156,255,.35);
+          background: rgba(63,156,255,.08);
         }
       }
-
       .view-btn {
-        background: $primary-blue;
-        color: $text-white;
-        border: none;
-        border-radius: 6px;
-        padding: 7px 14px;
-        font-size: 12px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        box-shadow: 0 0 0 1px rgba(35,38,74,0.6);
-
-        &:hover {
-          background: darken($primary-blue, 10%);
-          transform: translateY(-1px);
-        }
+        background: transparent; color: $text-white; border-radius: 16px; border: 1px solid rgba(255,255,255,.28);
+        padding: 6px 14px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .18s ease;
+        &:hover { border-color: $primary-blue; background: rgba(63,156,255,.08); transform: translateY(-1px); }
       }
     }
   }
 
-  .details-sections {
-    .detail-section {
-      margin-bottom: 18px;
-
-      .section-title {
-        font-size: 13px;
-        font-weight: 700;
-        color: $text-white;
-        margin-bottom: 10px;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-      }
-
-      .timing-value {
-        font-size: 13px;
-        color: $text-white;
-        font-weight: 600;
-      }
-
-      .tags-container {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 5px;
-
-        .tag {
-          background: rgba($primary-blue, 0.12);
-          color: $text-white;
-          border: 1px solid rgba($primary-blue, 0.35);
-          border-radius: 6px;
-          padding: 5px 10px;
-          font-size: 11px;
-          font-weight: 600;
-          cursor: pointer;
-          transition: all 0.2s ease;
-
-          &:hover {
-            background: $primary-blue;
-            transform: translateY(-1px);
-          }
-        }
+  // Two-column info table (Timings, Industry, Skills)
+  .info-table {
+    display: grid; grid-template-columns: 1fr; gap: 12px;
+    .info-row {
+      display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 16px;
+      min-height: 30px; border-top: 1px solid rgba(35,38,74,.45);
+      &:first-child { border-top: none; }
+      .info-label { color: $text-white; font-size: 13px; font-weight: 700; letter-spacing: .6px; }
+      .info-value { color: $text-white; font-size: 13px; font-weight: 600; }
+    }
+    .tags-container { display: flex; flex-wrap: wrap; gap: 5px;
+      .tag {
+        background: rgba($primary-blue,.12); color: $text-white;
+        border: 1px solid rgba($primary-blue,.35); border-radius: 6px;
+        padding: 4px 10px; font-size: 11px; font-weight: 700; transition: all .18s ease; cursor: pointer;
+        &:hover { background: $primary-blue; border-color: $primary-blue; transform: translateY(-1px); }
       }
     }
   }
 }
 
-// Video Player removed as per UI specification
+// Scrollbar
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: $input-bg; }
+::-webkit-scrollbar-thumb { background: $border-color; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: lighten($border-color, 10%); }
 
-// Scrollbar styling - Exact from image
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: $input-bg;
-}
-
-::-webkit-scrollbar-thumb {
-  background: $border-color;
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: lighten($border-color, 10%);
-}
-
-// Responsive adjustments
+// Responsive
 @media (max-width: 1200px) {
-  .panels-container {
-    flex-direction: column;
-  }
-
-  .left-panel {
-    width: 100%;
-    height: 200px;
-  }
+  .panels-container { flex-direction: column; }
+  .left-panel { width: 100%; height: 200px; }
 }

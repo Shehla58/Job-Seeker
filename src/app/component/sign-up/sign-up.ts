@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
   styleUrls: ['./sign-up.scss']
 })
 export class SignUpComponent {
-  userData = {
+  model = {
     fullName: '',
     email: '',
     password: '',
@@ -20,16 +20,12 @@ export class SignUpComponent {
 
   constructor(private router: Router) {}
 
-  onSubmit() {
-    if (this.userData.password !== this.userData.confirmPassword) {
-      alert('Passwords do not match!');
+  onSubmit(form: any) {
+    if (form?.invalid || this.model.password !== this.model.confirmPassword) {
+      Object.values(form.controls || {}).forEach((c: any) => c?.markAsTouched?.());
       return;
     }
-
-    // Handle sign up logic
-    console.log('Sign up:', this.userData);
-    
-    // Navigate to sign in after successful sign up
-    this.router.navigate(['/signin']);
+    console.log('Sign up:', this.model);
+    this.router.navigate(['/sign-in']);
   }
 }

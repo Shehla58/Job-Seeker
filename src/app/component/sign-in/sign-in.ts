@@ -18,7 +18,12 @@ export class SignInComponent {
 
   constructor(private router: Router) {}
 
-  onSubmit() {
+  onSubmit(form: any) {
+    if (form?.invalid) {
+      // mark as touched to surface errors
+      Object.values(form.controls).forEach((c: any) => c.markAsTouched());
+      return;
+    }
     // Handle sign in logic
     console.log('Sign in:', this.credentials);
     // Navigate to dashboard after successful sign in

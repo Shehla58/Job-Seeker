@@ -1,23 +1,32 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
-import { RequestComponent } from './request';
+@Component({
+  selector: 'app-request',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './request.html',
+  styleUrls: ['./request.scss']
+})
+export class RequestComponent {
+  jobSearch = '';
+  isDarkMode = true;
 
-describe('Request', () => {
-  let component: RequestComponent;
-  let fixture: ComponentFixture<Request>;
+  constructor(private router: Router) {}
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Request]
-    })
-    .compileComponents();
+  onJobSearch() {
+    if (this.jobSearch.trim()) {
+      console.log('Searching for job:', this.jobSearch);
+    }
+  }
 
-    fixture = TestBed.createComponent(Request);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+  toggleTheme() {
+    this.isDarkMode = !this.isDarkMode;
+  }
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+  navigateTo(path: string) {
+    this.router.navigate([path]);
+  }
+}

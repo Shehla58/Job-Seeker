@@ -1,350 +1,80 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
 
-// Variables - Exact colors from the image
+// Colors
 $primary-blue: #3f9cff;
 $dark-bg: #0b0e14;
-$panel-bg: #0f1420;
 $border-color: #23264a;
 $text-white: #ffffff;
 $text-muted: #93a0b5;
 $input-bg: #171c2a;
 
-// Global styles
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+:host { display: block; height: 100vh; overflow: hidden; }
 
-body {
-  font-family: 'Montserrat', sans-serif;
-  background: radial-gradient(ellipse at 40% 40%, #23264a 0%, #0b0e14 80%);
-  color: $text-white;
-  min-height: 100vh;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Montserrat', sans-serif; color: $text-white; background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%); overflow: hidden; }
 
-.generate-job-container {
-  min-height: 100vh;
-  width: 100%;
-  background: radial-gradient(ellipse at 40% 40%, #23264a 0%, #0b0e14 80%);
-  padding: 20px;
-  position: relative;
-  overflow-x: hidden;
-}
+.generate-job-container { height: 100vh; width: 100vw; overflow: hidden; position: relative; background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%); }
+/* fixed translucent top bar like the screenshot */
+.topbar { position: fixed; inset: 0 0 auto 0; height: 54px; background: rgba(10,16,32,.55); border-bottom: 1px solid rgba(35,38,74,.6); box-shadow: 0 1px 0 rgba(0,0,0,.25); backdrop-filter: blur(6px); z-index: 15; }
 
-// Main content wrapper
-.content-wrapper {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 30px;
-  background-color: $panel-bg;
-  border-radius: 16px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-  border: 1px solid $border-color;
-  position: relative;
-  min-height: 80vh;
-}
+// Breadcrumbs (top-left)
+.breadcrumbs { position: fixed; top: 16px; left: 18px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: $text-muted; z-index: 20; }
+.breadcrumbs .separator { color: $border-color; }
+.breadcrumbs span { cursor: pointer; transition: color .2s ease; }
+.breadcrumbs span:hover { color: $primary-blue; }
+.breadcrumbs span:last-child { color: $primary-blue; font-weight: 700; }
 
-// Breadcrumbs - Exact positioning from image
-.breadcrumbs {
-  display: flex;
-  align-items: center;
-  margin-bottom: 30px;
-  font-size: 13px;
-  color: $text-muted;
-  position: relative;
-  z-index: 10;
-  
-  .separator {
-    margin: 0 10px;
-    color: $border-color;
-  }
-  
-  span {
-    cursor: pointer;
-    transition: color 0.3s ease;
-    
-    &:hover {
-      color: $primary-blue;
-    }
-  }
-}
+// Moon toggle (top-right)
+.dark-mode-toggle { position: fixed; top: 10px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.06); background: #0a1020; display: grid; place-items: center; cursor: pointer; z-index: 20; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.dark-mode-toggle::after { content: ''; position: absolute; inset: -12px; border-radius: 50%; background: radial-gradient(closest-side, rgba(64,127,255,.45), rgba(64,127,255,0)); filter: blur(10px); pointer-events: none; }
+.dark-mode-toggle:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(63,156,255,.35); border-color: rgba(63,156,255,.45); }
+.dark-mode-toggle .moon-icon { font-size: 16px; color: #c7d2fe; }
 
-// Dark mode toggle - Exact positioning from image
-.dark-mode-toggle {
-  position: absolute;
-  top: 30px;
-  right: 30px;
-  cursor: pointer;
-  width: 35px;
-  height: 35px;
-  border: 2px dashed $border-color;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-  z-index: 20;
-  
-  &:hover {
-    border-color: $primary-blue;
-    transform: scale(1.05);
-  }
-  
-  .moon-icon {
-    font-size: 16px;
-    color: $text-muted;
-    transition: color 0.3s ease;
-    
-    &:hover {
-      color: $primary-blue;
-    }
-  }
-}
+// Content wrapper
+.content-wrapper { max-width: 900px; margin: 0 auto; padding: 76px 40px 40px; position: relative; min-height: 100%; }
+.content-wrapper::before { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 900px; height: 900px; background: radial-gradient(closest-side, rgba(34,86,170,.25), rgba(11,14,20,0)); pointer-events: none; z-index: 0; }
 
-// Main content area
-.main-content {
-  text-align: center;
-  padding: 40px 0;
-}
+.main-content { text-align: center; position: relative; z-index: 1; }
 
-// Star icons - Exact styling from image
-.star-icons {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  margin-bottom: 30px;
-  
-  .star-icon {
-    font-size: 32px;
-    color: $primary-blue;
-    filter: drop-shadow(0 0 10px rgba(63, 156, 255, 0.6));
-    animation: glow 2s ease-in-out infinite alternate;
-    
-    &:nth-child(2) {
-      animation-delay: 0.5s;
-    }
-  }
-}
+// Stars
+.star-icons { position: relative; display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 12px; }
+.star-icons .star-icon { width: 24px; height: 24px; background: radial-gradient(circle at 40% 40%, #66b2ff, $primary-blue); border-radius: 6px; transform: rotate(45deg); filter: drop-shadow(0 0 10px rgba(63,156,255,.6)); animation: sparkle 2.2s ease-in-out infinite alternate; }
+.star-icons .star-icon:nth-child(2) { width: 16px; height: 16px; animation-delay: .5s; opacity: .9; }
+@keyframes sparkle { from { transform: rotate(45deg) scale(1); filter: drop-shadow(0 0 8px rgba(63,156,255,.5)); } to { transform: rotate(45deg) scale(1.15); filter: drop-shadow(0 0 16px rgba(63,156,255,.8)); } }
 
-@keyframes glow {
-  from {
-    filter: drop-shadow(0 0 10px rgba(63, 156, 255, 0.6));
-    transform: scale(1);
-  }
-  to {
-    filter: drop-shadow(0 0 20px rgba(63, 156, 255, 0.8));
-    transform: scale(1.1);
-  }
-}
+// Title / description
+.title { font-size: 28px; font-weight: 800; color: $text-white; margin: 0 0 10px; line-height: 1.2; }
+.title .accent { color: $primary-blue; }
+.description { color: $text-muted; font-size: 14px; margin: 0 0 22px; font-weight: 500; }
 
-// Title - Exact styling from image
-.title {
-  font-size: 32px;
-  font-weight: 700;
-  color: $text-white;
-  margin: 0 0 20px 0;
-  line-height: 1.2;
-  font-family: 'Montserrat', sans-serif;
-}
+// Input and buttons
+.input-container { position: relative; margin: 0 auto 18px; max-width: 620px; }
+.job-description-input { width: 100%; min-height: 190px; padding: 18px 18px 66px; border: 1.6px solid rgba(63,156,255,.35); background: rgba(12,17,33,.65); color: $text-white; border-radius: 16px; font-size: 15px; outline: none; transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease, transform .2s ease; resize: none; line-height: 1.55; box-shadow: inset 0 0 0 1px rgba(255,255,255,.04), 0 10px 30px rgba(0,0,0,.35); }
+.job-description-input:focus { border-color: $primary-blue; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 0 0 6px rgba(63,156,255,.12), 0 12px 36px rgba(0,0,0,.45); transform: translateY(-1px); }
+.job-description-input::placeholder { color: #8fa0b8; }
 
-// Description - Exact styling from image
-.description {
-  color: $text-muted;
-  font-size: 16px;
-  margin: 0 0 40px 0;
-  font-weight: 400;
-  line-height: 1.5;
-  font-family: 'Montserrat', sans-serif;
-}
+.generate-btn { position: absolute; bottom: 16px; right: 16px; background: linear-gradient(135deg, rgba(63,156,255,.4), rgba(63,156,255,.2)); color: #cfe2ff; border: 1.6px solid rgba(63,156,255,.55); padding: 12px 20px; border-radius: 999px; cursor: pointer; font-size: 14px; font-weight: 800; transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+.generate-btn:hover:not(:disabled) { transform: translateY(-2px); background: linear-gradient(135deg, rgba(63,156,255,.55), rgba(63,156,255,.25)); border-color: $primary-blue; box-shadow: 0 12px 28px rgba(63,156,255,.35); }
+.generate-btn:active:not(:disabled) { transform: translateY(0); }
+.generate-btn:disabled { opacity: .6; cursor: not-allowed; }
 
-// Input container - Exact styling from image
-.input-container {
-  position: relative;
-  margin-bottom: 30px;
-}
+.create-manually-btn { background: transparent; color: $primary-blue; border: 2px solid $primary-blue; padding: 12px 22px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .3s ease; font-family: 'Montserrat', sans-serif; position: relative; overflow: hidden; }
+.create-manually-btn::after { content: ''; position: absolute; top: 0; left: 0; width: 0; height: 100%; background: $primary-blue; transition: width .3s ease; z-index: -1; }
+.create-manually-btn:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(63,156,255,.3); }
+.create-manually-btn:hover::after { width: 100%; }
+.create-manually-btn:active { transform: translateY(0); box-shadow: 0 4px 12px rgba(63,156,255,.2); }
 
-// Job description input - Exact styling from image
-.job-description-input {
-  width: 100%;
-  min-height: 200px;
-  padding: 20px;
-  border: 1px solid $border-color;
-  background-color: $input-bg;
-  color: $text-white;
-  border-radius: 12px;
-  font-size: 16px;
-  font-family: 'Montserrat', sans-serif;
-  outline: none;
-  transition: all 0.3s ease;
-  resize: vertical;
-  line-height: 1.6;
-  
-  &:focus {
-    border-color: $primary-blue;
-    box-shadow: 0 0 0 3px rgba(63, 156, 255, 0.1);
-    transform: translateY(-1px);
-  }
-  
-  &::placeholder {
-    color: $text-muted;
-  }
-  
-  &:hover {
-    border-color: rgba(63, 156, 255, 0.5);
-  }
-}
-
-// Generate button - Exact styling from image
-.generate-btn {
-  position: absolute;
-  bottom: 20px;
-  right: 20px;
-  background: linear-gradient(135deg, $primary-blue, darken($primary-blue, 10%));
-  color: white;
-  border: none;
-  padding: 12px 24px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  font-family: 'Montserrat', sans-serif;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: 0 4px 12px rgba(63, 156, 255, 0.3);
-  
-  &:hover:not(:disabled) {
-    background: linear-gradient(135deg, darken($primary-blue, 5%), darken($primary-blue, 15%));
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(63, 156, 255, 0.4);
-  }
-  
-  &:active:not(:disabled) {
-    transform: translateY(0);
-    box-shadow: 0 4px 12px rgba(63, 156, 255, 0.3);
-  }
-  
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
-  }
-  
-  .arrow-icon {
-    font-size: 16px;
-    transition: transform 0.3s ease;
-  }
-  
-  &:hover:not(:disabled) .arrow-icon {
-    transform: translateX(3px);
-  }
-}
-
-// Create manually button - Exact styling from image
-.create-manually-btn {
-  background: transparent;
-  color: $primary-blue;
-  border: 2px solid $primary-blue;
-  padding: 14px 28px;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-family: 'Montserrat', sans-serif;
-  position: relative;
-  overflow: hidden;
-  
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 100%;
-    background: $primary-blue;
-    transition: width 0.3s ease;
-    z-index: -1;
-  }
-  
-  &:hover {
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(63, 156, 255, 0.3);
-    
-    &::after {
-      width: 100%;
-    }
-  }
-  
-  &:active {
-    transform: translateY(0);
-    box-shadow: 0 4px 12px rgba(63, 156, 255, 0.2);
-  }
-}
-
-// Responsive design
+// Responsive
 @media (max-width: 768px) {
-  .generate-job-container {
-    padding: 10px;
-  }
-  
-  .content-wrapper {
-    padding: 20px;
-  }
-  
-  .title {
-    font-size: 24px;
-  }
-  
-  .description {
-    font-size: 14px;
-  }
-  
-  .dark-mode-toggle {
-    position: static;
-    margin-bottom: 20px;
-    align-self: flex-end;
-  }
-  
-  .star-icons {
-    gap: 15px;
-    
-    .star-icon {
-      font-size: 24px;
-    }
-  }
-  
-  .generate-btn {
-    position: relative;
-    bottom: auto;
-    right: auto;
-    margin-top: 15px;
-    width: 100%;
-    justify-content: center;
-  }
+  .content-wrapper { padding: 70px 20px 20px; }
+  .title { font-size: 24px; }
+  .description { font-size: 14px; }
+  .generate-btn { position: relative; bottom: auto; right: auto; margin-top: 15px; width: 100%; justify-content: center; }
 }
 
-// Scrollbar styling
-::-webkit-scrollbar {
-  width: 8px;
-}
+// Scrollbar (if any internal area ever scrolls)
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: $input-bg; }
+::-webkit-scrollbar-thumb { background: $border-color; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: $text-muted; }
 
-::-webkit-scrollbar-track {
-  background: $input-bg;
-}
-
-::-webkit-scrollbar-thumb {
-  background: $border-color;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: $text-muted;
-}
