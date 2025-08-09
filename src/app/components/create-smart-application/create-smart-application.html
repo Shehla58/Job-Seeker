@@ -1,10 +1,5 @@
 
-
-<!-- Google Fonts: Montserrat -->
-<!-- <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
-
+<!-- 
 <div class="smart-application-container">
   <div class="content-wrapper"> -->
     <!-- Navigation Breadcrumbs -->
@@ -19,9 +14,9 @@
     <!-- Dark Mode Toggle -->
     <!-- <div class="dark-mode-toggle" (click)="onToggleDarkMode()">
       <i class="moon-icon">🌙</i>
-    </div> -->
+    </div>
 
-    <!-- <div class="header">
+    <div class="header">
       <h1>Smart Application — Your Shortcut to the Right Job</h1>
       <p>Set your preferences and we'll match you with the right jobs automatically.</p>
     </div> -->
@@ -219,6 +214,8 @@
   </div>
 </div> -->
 
+
+
 <!-- Google Fonts: Montserrat -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -235,10 +232,11 @@
       <span>Create Smart Application</span>
     </div>
 
-    <!-- Dark Mode Toggle -->
-    <div class="dark-mode-toggle" (click)="onToggleDarkMode()">
+    <!-- Corner glow / dark mode toggle -->
+    <button type="button" class="dark-mode-toggle" (click)="onToggleDarkMode()" aria-label="Toggle dark mode">
+      <span class="glow"></span>
       <i class="moon-icon">🌙</i>
-    </div>
+    </button>
 
     <div class="header">
       <h1>Smart Application — Your Shortcut to the Right Job</h1>
@@ -246,18 +244,23 @@
     </div>
 
     <div class="application-form">
-      <!-- Job Title Section -->
+      <!-- Job Title -->
       <div class="form-section">
         <label for="job-title">Job Title</label>
         <p class="instruction">Enter or select the desired job title.</p>
         <input type="text" id="job-title" [(ngModel)]="formData.jobTitle" />
       </div>
 
-      <!-- Industry Section -->
+      <!-- Industry -->
       <div class="form-section">
         <label for="industry">Industry</label>
         <p class="instruction">Choose industries relevant to your desired job.</p>
-        <input type="text" id="industry" placeholder="e.g. Information Technology" (keyup.enter)="addIndustry($event)" />
+        <input
+          type="text"
+          id="industry"
+          placeholder="e.g. Information Technology"
+          (keyup.enter)="addIndustry($event)"
+        />
         <div class="selected-tags">
           <div class="tag" *ngFor="let industry of selectedIndustries">
             {{ industry }}
@@ -266,7 +269,7 @@
         </div>
       </div>
 
-      <!-- Skills Section -->
+      <!-- Skills -->
       <div class="form-section">
         <label for="skills">Skills</label>
         <p class="instruction">List skills that you possess.</p>
@@ -279,7 +282,7 @@
         </div>
       </div>
 
-      <!-- Education Level Section -->
+      <!-- Education -->
       <div class="form-section">
         <label for="education-level">Education Level</label>
         <p class="instruction">Select your educational level.</p>
@@ -291,7 +294,7 @@
         </select>
       </div>
 
-      <!-- Experience Level Section -->
+      <!-- Experience -->
       <div class="form-section">
         <label for="experience-level">Experience Level</label>
         <p class="instruction">Select your professional experience.</p>
@@ -304,11 +307,16 @@
         </select>
       </div>
 
-      <!-- Location Section -->
+      <!-- Location -->
       <div class="form-section">
         <label for="location">Location</label>
         <p class="instruction">Specify desired location or city.</p>
-        <input type="text" id="location" placeholder="e.g. Karachi, Pakistan" (keyup.enter)="addLocation($event)" />
+        <input
+          type="text"
+          id="location"
+          placeholder="e.g. Karachi, Pakistan"
+          (keyup.enter)="addLocation($event)"
+        />
         <div class="selected-tags">
           <div class="tag" *ngFor="let location of selectedLocations">
             {{ location }}
@@ -317,23 +325,47 @@
         </div>
       </div>
 
-      <!-- Timings Section -->
+      <!-- Timings -->
       <div class="form-section">
-        <label for="timings">Timings</label>
+        <label>Timings</label>
         <p class="instruction">Indicate the working hours or shift timings.</p>
+
         <div class="timings-container">
           <div class="time-input">
             <label>From</label>
-            <input type="time" id="from-time" [(ngModel)]="formData.fromTime" />
+
+            <div class="time-row">
+              <select [(ngModel)]="fromTime.hour">
+                <option *ngFor="let h of hours" [value]="h">{{ h }}</option>
+              </select>
+              <select [(ngModel)]="fromTime.minute">
+                <option *ngFor="let m of minutes" [value]="m">{{ m }}</option>
+              </select>
+              <select [(ngModel)]="fromTime.meridiem">
+                <option *ngFor="let ap of meridiem" [value]="ap">{{ ap }}</option>
+              </select>
+            </div>
           </div>
+
           <div class="time-input">
             <label>To</label>
-            <input type="time" id="to-time" [(ngModel)]="formData.toTime" />
+
+            <div class="time-row">
+              <select [(ngModel)]="toTime.hour">
+                <option *ngFor="let h of hours" [value]="h">{{ h }}</option>
+              </select>
+              <select [(ngModel)]="toTime.minute">
+                <option *ngFor="let m of minutes" [value]="m">{{ m }}</option>
+              </select>
+              <select [(ngModel)]="toTime.meridiem">
+                <option *ngFor="let ap of meridiem" [value]="ap">{{ ap }}</option>
+              </select>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Salary Section -->
+      <!-- Salary -->
       <div class="form-section">
         <label for="salary">Salary</label>
         <p class="instruction">Select your salary range.</p>
@@ -342,6 +374,7 @@
             <span class="currency">$</span>
             <input type="number" id="from-salary" [(ngModel)]="formData.fromSalary" />
           </div>
+          <span class="to-text">to</span>
           <div class="salary-input">
             <span class="currency">$</span>
             <input type="number" id="to-salary" [(ngModel)]="formData.toSalary" />
@@ -349,51 +382,51 @@
         </div>
       </div>
 
-      <!-- Job Type Section -->
+      <!-- Job Type -->
       <div class="form-section">
         <label>Job Type</label>
         <p class="instruction">Select job types: full-time, part-time, etc.</p>
         <div class="checkbox-group">
-          <div class="checkbox-item">
-            <input type="checkbox" id="full-time" [(ngModel)]="formData.jobTypes.fullTime" />
-            <label for="full-time">Full-time</label>
-          </div>
-          <div class="checkbox-item">
-            <input type="checkbox" id="part-time" [(ngModel)]="formData.jobTypes.partTime" />
-            <label for="part-time">Part-time</label>
-          </div>
-          <div class="checkbox-item">
-            <input type="checkbox" id="contract" [(ngModel)]="formData.jobTypes.contract" />
-            <label for="contract">Contract</label>
-          </div>
-          <div class="checkbox-item">
-            <input type="checkbox" id="internship" [(ngModel)]="formData.jobTypes.internship" />
-            <label for="internship">Internship</label>
-          </div>
+          <label class="checkbox-item">
+            <input type="checkbox" [(ngModel)]="formData.jobTypes.fullTime" />
+            <span>Full-time</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" [(ngModel)]="formData.jobTypes.partTime" />
+            <span>Part-time</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" [(ngModel)]="formData.jobTypes.contract" />
+            <span>Contract</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" [(ngModel)]="formData.jobTypes.internship" />
+            <span>Internship</span>
+          </label>
         </div>
       </div>
 
-      <!-- Workplace Type Section -->
+      <!-- Workplace Type -->
       <div class="form-section">
         <label>Workplace Type</label>
         <p class="instruction">Choose from remote, on-site, and hybrid.</p>
         <div class="checkbox-group">
-          <div class="checkbox-item">
-            <input type="checkbox" id="onsite" [(ngModel)]="formData.workplaceTypes.onsite" />
-            <label for="onsite">On-site</label>
-          </div>
-          <div class="checkbox-item">
-            <input type="checkbox" id="remote" [(ngModel)]="formData.workplaceTypes.remote" />
-            <label for="remote">Remote</label>
-          </div>
-          <div class="checkbox-item">
-            <input type="checkbox" id="hybrid" [(ngModel)]="formData.workplaceTypes.hybrid" />
-            <label for="hybrid">Hybrid</label>
-          </div>
+          <label class="checkbox-item">
+            <input type="checkbox" [(ngModel)]="formData.workplaceTypes.onsite" />
+            <span>On-site</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" [(ngModel)]="formData.workplaceTypes.remote" />
+            <span>Remote</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" [(ngModel)]="formData.workplaceTypes.hybrid" />
+            <span>Hybrid</span>
+          </label>
         </div>
       </div>
 
-      <!-- Activate Smart Application Section -->
+      <!-- Smart Application Toggle -->
       <div class="form-section">
         <label for="activate-smart">Activate Smart Application</label>
         <p class="instruction">Send your CV to companies as soon as submission.</p>
@@ -403,22 +436,23 @@
         </div>
       </div>
 
-      <!-- Cover Letter Section -->
+      <!-- Cover Letter -->
       <div class="form-section">
         <label for="cover-letter">Cover Letter</label>
         <p class="instruction">Write why a company should hire you.</p>
         <textarea id="cover-letter" [(ngModel)]="formData.coverLetter"></textarea>
       </div>
 
-      <!-- Resume Upload Section -->
+      <!-- Resume -->
       <div class="form-section">
         <label for="upload-resume">Select Resume</label>
         <p class="instruction">Select from existing resumes that you have created before.</p>
+
         <div class="resume-display">
           <div class="resume-file">
             <div class="file-icon">📄</div>
             <div class="file-info">
-              <div class="file-name">resume-13.pdf</div>
+              <div class="file-name">{{ formData.selectedResume }}</div>
               <div class="file-date">Made on 28-05-2025</div>
             </div>
             <button class="view-btn" (click)="onViewResume()">View</button>
@@ -426,12 +460,13 @@
         </div>
       </div>
 
-      <!-- Action Buttons -->
+      <!-- Actions -->
       <div class="action-buttons">
         <button type="button" class="upload-btn" (click)="onUploadResume()">
           <span class="btn-icon">☁️</span>
           Upload Resume
         </button>
+
         <button type="button" class="create-btn" (click)="onCreateResume()">Create Resume</button>
       </div>
     </div>
