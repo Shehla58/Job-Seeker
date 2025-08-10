@@ -9,9 +9,8 @@
     <div class="breadcrumb">
       <span>Jobseeker</span>
       <span class="separator">/</span>
-      <span class="current-page">Let's Get Hired</span>
+      <span class="current-page">{{ currentPage }}</span>
     </div>
-
     <div class="header-actions">
       <div class="toggle-switch">
         <input type="checkbox" id="theme-toggle" (change)="onThemeToggle()" />
@@ -36,24 +35,48 @@
       </div>
       <div class="sidebar-scroll">
         <div class="sidebar-section">
-        <div class="section-title">JOBSEEKER <span class="collapse">—</span></div>
+          <div class="section-title">JOBSEEKER <span class="collapse">—</span></div>
           <nav class="menu">
-            <a class="menu-item active"><span class="icon">⚡</span><span class="label">Let's Get Hired</span><span class="pill">FLAGSHIP</span></a>
-            <a class="menu-item"><span class="icon">📁</span><span class="label">My Jobs</span></a>
-            <a class="menu-item"><span class="icon">📄</span><span class="label">Resumes</span></a>
+            <a class="menu-item" [class.active]="currentPage === 'Let\'s Get Hired'" (click)="onMenuClick('Let\'s Get Hired')">
+              <span class="icon">⚡</span>
+              <span class="label">Let's Get Hired</span>
+              <span class="pill">FLAGSHIP</span>
+            </a>
+            <a class="menu-item" [class.active]="currentPage === 'Create Smart Application'" (click)="onMenuClick('Create Smart Application')">
+              <span class="icon">📝</span>
+              <span class="label">Create Smart Application</span>
+            </a>
+            <a class="menu-item">
+              <span class="icon">📁</span>
+              <span class="label">My Jobs</span>
+            </a>
+            <a class="menu-item">
+              <span class="icon">📄</span>
+              <span class="label">Resumes</span>
+            </a>
           </nav>
         </div>
         <div class="sidebar-section">
-        <div class="section-title">COMPANY <span class="collapse">—</span></div>
+          <div class="section-title">COMPANY <span class="collapse">—</span></div>
           <nav class="menu">
-            <a class="menu-item"><span class="icon">🚀</span><span class="label">Launch Hiring</span><span class="pill">FLAGSHIP</span></a>
+            <a class="menu-item">
+              <span class="icon">🚀</span>
+              <span class="label">Launch Hiring</span>
+              <span class="pill">FLAGSHIP</span>
+            </a>
           </nav>
         </div>
         <div class="sidebar-section">
-        <div class="section-title">NETWORK <span class="collapse">—</span></div>
+          <div class="section-title">NETWORK <span class="collapse">—</span></div>
           <nav class="menu">
-            <a class="menu-item"><span class="icon">📰</span><span class="label">Feed</span></a>
-            <a class="menu-item"><span class="icon">💬</span><span class="label">Messages</span></a>
+            <a class="menu-item">
+              <span class="icon">📰</span>
+              <span class="label">Feed</span>
+            </a>
+            <a class="menu-item">
+              <span class="icon">💬</span>
+              <span class="label">Messages</span>
+            </a>
           </nav>
         </div>
       </div>
@@ -62,12 +85,39 @@
           <img *ngIf="profileImg" [src]="profileImg" alt="Profile" />
           <span *ngIf="!profileImg">H</span>
         </div>
-        <div class="info"><div class="name">Hafiz Huzaifa Ahmad</div><div class="status"><span class="dot"></span>Online</div></div>
+        <div class="info">
+          <div class="name">Hafiz Huzaifa Ahmad</div>
+          <div class="status">
+            <span class="dot"></span>Online
+          </div>
+        </div>
         <div class="more">⋯</div>
       </div>
     </aside>
+
     <main class="content">
-      <section class="hero">
+      <!-- Generation Screen -->
+      <div class="generation-screen" *ngIf="isGenerating">
+        <div class="generation-content">
+          <h1 class="generation-title">Generating <span class="accent">{{ currentStep }}</span></h1>
+          <div class="generation-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" [style.width.%]="(currentStepIndex / generationSteps.length) * 100"></div>
+            </div>
+            <div class="progress-text">Processing your request...</div>
+          </div>
+          <div class="generation-dots">
+            <div class="dot" 
+                 *ngFor="let step of generationSteps; let i = index"
+                 [class.active]="i === currentStepIndex"
+                 [class.completed]="i < currentStepIndex">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Section (Let's Get Hired) -->
+      <section class="hero" *ngIf="!isGenerating && currentPage === 'Let\'s Get Hired'">
         <div class="hero-inner">
           <div class="left">
             <h1>I'm Open to Work!</h1>
@@ -85,6 +135,13 @@
           </div>
         </div>
       </section>
+
+      <!-- Create Smart Application Component -->
+      <app-create-smart-application 
+        *ngIf="currentPage === 'Create Smart Application'" 
+        [jobTitle]="jobSearch"
+        (backToHome)="onBackToHome()">
+      </app-create-smart-application>
     </main>
   </div>
 </div>
