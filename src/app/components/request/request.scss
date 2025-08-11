@@ -29,16 +29,16 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
 
 // Header bar - Fixed positioning to match image exactly
 .header-bar {
-  height: 54px; 
+  height: 56px; 
   background: $panel-bg; 
-  border-bottom: 1px solid $border-color;
+  border-bottom: 1.5px solid $border-color;
   display: flex; 
   align-items: center; 
   justify-content: space-between;
-  padding: 0 18px; 
+  padding: 0 20px; 
   position: fixed; 
   top: 0; 
-  left: 260px; 
+  left: 280px; 
   right: 0; 
   z-index: 100;
   box-shadow: 0 1px 0 rgba(0,0,0,0.25);
@@ -46,11 +46,11 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
   .breadcrumb {
     display: flex; 
     align-items: center; 
-    font-size: 13px; 
+    font-size: 14px; 
     font-weight: 600; 
     color: $text-muted; 
     height: 100%; 
-    padding-left: 12px; 
+    padding-left: 0; 
     white-space: nowrap;
     
     .separator { 
@@ -144,26 +144,26 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
   position: absolute; 
   inset: 0 0 0 0; 
   display: grid; 
-  grid-template-columns: 260px 1fr; 
+  grid-template-columns: 280px 1fr; 
 }
 
 // Sidebar - Fixed styling to match image exactly
 .sidebar {
   height: 100vh;
   background: #0c121f;
-  border-right: 1px solid $border-color;
-  padding: 12px 12px 8px;
+  border-right: 1.5px solid $border-color;
+  padding: 16px 16px 12px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   overflow: hidden;
 
   .logo { 
     font-weight: 800; 
     letter-spacing: .6px; 
-    font-size: 22px; 
-    color: #d7e4ff; 
-    padding: 10px 6px 6px; 
+    font-size: 24px; 
+    color: #ffffff; 
+    padding: 12px 8px 8px; 
     white-space: nowrap; 
     line-height: 1; 
     
@@ -174,16 +174,16 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
 
   .sidebar-search { 
     position: relative; 
-    margin: 4px 4px 12px; 
+    margin: 6px 6px 16px; 
     border: 1.5px solid rgba(63,156,255,.35); 
     border-radius: 999px; 
-    padding: 8px 12px 8px 34px; 
+    padding: 10px 14px 10px 38px; 
     color: #cfe2ff; 
     background: rgba(12,17,33,.6);
     
     .search-icon { 
       position: absolute; 
-      left: 12px; 
+      left: 14px; 
       top: 50%; 
       transform: translateY(-50%); 
       color: #8fa0b8; 
@@ -195,7 +195,7 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
       outline: none; 
       background: transparent; 
       color: #e8f1ff; 
-      font-size: 13px; 
+      font-size: 14px; 
       
       &::placeholder { 
         color: #8fa0b8; 
@@ -228,18 +228,18 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
   }
 
   .sidebar-section { 
-    margin: 8px 4px; 
+    margin: 10px 6px; 
   }
   
   .section-title { 
-    font-size: 11px; 
+    font-size: 12px; 
     color: $text-muted; 
     font-weight: 700; 
     letter-spacing: .8px; 
     display: flex; 
     align-items: center; 
     justify-content: space-between; 
-    padding: 10px 8px; 
+    padding: 12px 10px; 
   }
   
   .section-title .collapse { 
@@ -258,10 +258,10 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
   .menu { 
     max-height: 32vh; 
     overflow-y: auto; 
-    padding: 0 4px 0 2px; 
+    padding: 0 6px 0 4px; 
     display: flex; 
     flex-direction: column; 
-    gap: 6px; 
+    gap: 8px; 
   }
   
   .menu::-webkit-scrollbar { 
@@ -285,8 +285,8 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
     position: relative; 
     display: flex; 
     align-items: center; 
-    gap: 10px; 
-    padding: 10px 10px; 
+    gap: 12px; 
+    padding: 12px 12px; 
     border: 1px solid rgba(35,38,74,.6); 
     background: $input-bg; 
     color: $text-white; 
@@ -322,7 +322,7 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
   }
   
   .menu-item .label { 
-    font-size: 13px; 
+    font-size: 14px; 
     font-weight: 700; 
     flex: 1; 
   }
@@ -343,20 +343,20 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
   }
 
   .profile-card { 
-    margin-top: 6px; 
+    margin-top: 8px; 
     margin-bottom: 0; 
     display: flex; 
     align-items: center; 
-    gap: 8px; 
+    gap: 10px; 
     border: 1px solid rgba(35,38,74,.6); 
     border-radius: 10px; 
-    padding: 8px 10px; 
+    padding: 10px 12px; 
     background: #0b1120; 
     box-shadow: inset 0 0 0 1px rgba(35,38,74,.45);
     
     .avatar { 
-      width: 34px; 
-      height: 34px; 
+      width: 36px; 
+      height: 36px; 
       border-radius: 50%; 
       background: rgba(63,156,255,.22); 
       display: grid; 
@@ -378,12 +378,12 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
       flex: 1; 
       
       .name { 
-        font-size: 12px; 
+        font-size: 13px; 
         font-weight: 700; 
       } 
       
       .status { 
-        font-size: 11px; 
+        font-size: 12px; 
         color: $text-muted; 
         
         .dot { 
@@ -407,32 +407,22 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
 .content { 
   height: 100vh; 
   overflow: hidden; 
-  padding: 54px 18px 0; 
+  padding: 56px 20px 0; 
+  position: relative;
 }
 
 // Generation Screen - Updated to match image exactly
 .generation-screen {
   position: absolute;
-  inset: 0;
+  top: -56px;
+  left: -20px;
+  right: -20px;
+  bottom: 0;
   background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(900px 420px at 78% -4%, rgba(63,156,255,.08), transparent 60%),
-                radial-gradient(740px 360px at 14% 26%, rgba(56,119,237,.06), transparent 65%);
-    animation: smartGlow 7s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
-  }
-}
-
-@keyframes smartGlow {
-  0% { transform: translateY(0); opacity: .9; }
-  100% { transform: translateY(10px); opacity: .98; }
 }
 
 .generation-content {
@@ -444,86 +434,50 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
 }
 
 .generation-title {
-  font-size: 32px;
-  font-weight: 700;
+  font-size: 42px;
+  font-weight: 800;
   color: #8e9bb2; // Light grey as in image
-  margin-bottom: 30px;
-  letter-spacing: 0.5px;
-  animation: fadeInUp 0.6s ease-out;
+  margin-bottom: 0;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  position: relative;
+  animation: fadeInOut 1.5s ease-in-out;
   
   .accent {
     color: #3f9cff; // Bright light blue accent as in image
-    font-weight: 700;
+    font-weight: 800;
+    text-shadow: 0 0 20px rgba(63,156,255,0.4);
+    animation: glowPulse 2s ease-in-out infinite alternate;
   }
 }
 
-@keyframes fadeInUp {
-  from {
+@keyframes fadeInOut {
+  0% {
     opacity: 0;
-    transform: translateY(20px);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes glowPulse {
+  from {
+    text-shadow: 0 0 20px rgba(63,156,255,0.4);
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    text-shadow: 0 0 30px rgba(63,156,255,0.6), 0 0 40px rgba(63,156,255,0.3);
   }
 }
 
-.generation-progress {
-  margin-bottom: 40px;
-  
-  .progress-bar {
-    width: 100%;
-    height: 8px;
-    background: rgba(35,38,74,.6);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-bottom: 16px;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,.3);
-    
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, $success-green, #22d977);
-      border-radius: 999px;
-      transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 0 20px rgba(31,209,115,.5);
-    }
-  }
-  
-  .progress-text {
-    font-size: 14px;
-    color: $text-muted;
-    font-weight: 600;
-  }
-}
 
-.generation-dots {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  
-  .dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: rgba(35,38,74,.6);
-    border: 2px solid rgba(35,38,74,.8);
-    transition: all 0.3s ease;
-    
-    &.active {
-      background: $success-green;
-      border-color: $success-green;
-      box-shadow: 0 0 15px rgba(31,209,115,.6);
-      transform: scale(1.2);
-    }
-    
-    &.completed {
-      background: $success-green;
-      border-color: $success-green;
-      box-shadow: 0 0 10px rgba(31,209,115,.4);
-    }
-  }
-}
+
+
 
 .hero { 
   height: 100%; 

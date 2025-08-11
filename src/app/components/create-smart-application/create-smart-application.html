@@ -3,27 +3,14 @@
     <!-- Loading Transition Screen -->
      <div class="loading-transition-screen" *ngIf="isLoadingTransition">
       <div class="loading-content">
-        <h1 class="loading-title">{{ currentLoadingStep }}</h1>
-        <div class="loading-progress">
-          <div class="progress-bar">
-            <div class="progress-fill" [style.width.%]="((currentLoadingStepIndex + 1) / loadingSteps.length) * 100"></div>
-          </div>
-          <div class="progress-text">Processing your application...</div>
-        </div>
-        <div class="loading-dots">
-          <div class="dot" 
-               *ngFor="let step of loadingSteps; let i = index"
-               [class.active]="i === currentLoadingStepIndex"
-               [class.completed]="i < currentLoadingStepIndex">
-          </div>
-        </div>
+        <h1 class="loading-title">Loading <span class="accent">{{ currentLoadingStep }}</span></h1>
       </div>
     </div>
 
     <!-- Launch Transition Screen -->
      <div class="launch-screen" *ngIf="isLaunching">
       <div class="launch-content">
-        <h1 class="launch-title">Launching <span class="accent">{{ currentLaunchStep }}</span></h1>
+        <h1 class="launch-title">Launching <span class="accent">Smart Application</span></h1>
         <div class="launch-progress">
           <div class="progress-bar">
             <div class="progress-fill" [style.width.%]="((currentLaunchStepIndex + 1) / launchSteps.length) * 100"></div>
@@ -113,7 +100,10 @@
         <div class="form-section">
           <label for="industry">Industry</label>
           <p class="instruction">Choose industries relevant to your desired job.</p>
-          <input type="text" id="industry" placeholder="e.g. Information Technology" (keyup.enter)="addIndustry($event)" />
+          <div class="input-field-enhanced">
+            <input type="text" id="industry" placeholder="e.g. Information Technology" (keyup.enter)="addIndustry($event)" />
+            <button class="add-tag-btn" (click)="addIndustryFromButton($event)">+</button>
+          </div>
           <div class="selected-tags">
             <div class="tag" *ngFor="let industry of selectedIndustries">
               {{ industry }}
@@ -126,7 +116,10 @@
          <div class="form-section">
           <label for="skills">Skills</label>
           <p class="instruction">List skills that you possess.</p>
-          <input type="text" id="skills" placeholder="e.g. React" (keyup.enter)="addSkill($event)" />
+          <div class="input-field-enhanced">
+            <input type="text" id="skills" placeholder="e.g. React" (keyup.enter)="addSkill($event)" />
+            <button class="add-tag-btn" (click)="addSkillFromButton($event)">+</button>
+          </div>
           <div class="selected-tags">
             <div class="tag" *ngFor="let skill of selectedSkills">
               {{ skill }}
@@ -164,7 +157,10 @@
         <div class="form-section">
           <label for="location">Location</label>
           <p class="instruction">Specify desired location or city.</p>
-          <input type="text" id="location" placeholder="e.g. Karachi, Pakistan" (keyup.enter)="addLocation($event)" />
+          <div class="input-field-enhanced">
+            <input type="text" id="location" placeholder="e.g. Karachi, Pakistan" (keyup.enter)="addLocation($event)" />
+            <button class="add-tag-btn" (click)="addLocationFromButton($event)">+</button>
+          </div>
           <div class="selected-tags">
             <div class="tag" *ngFor="let location of selectedLocations">
               {{ location }}
@@ -284,7 +280,11 @@
         <div class="form-section">
           <label for="cover-letter">Cover Letter</label>
           <p class="instruction">Write why a company should hire you.</p>
-          <textarea id="cover-letter" [(ngModel)]="formData.coverLetter"></textarea>
+          <textarea 
+            id="cover-letter" 
+            [(ngModel)]="formData.coverLetter"
+            placeholder="I am a passionate and results-driven professional with extensive experience in software development. My expertise includes modern web technologies, agile methodologies, and a proven track record of delivering high-quality solutions that drive business value..."
+          ></textarea>
         </div>
 
         <!-- Resume -->

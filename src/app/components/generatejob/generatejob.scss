@@ -8,12 +8,12 @@ $text-white: #ffffff;
 $text-muted: #93a0b5;
 $input-bg: #171c2a;
 
-:host { display: block; height: 100vh; overflow: hidden; }
+:host { display: block; height: 100%; overflow: hidden; }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Montserrat', sans-serif; color: $text-white; background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%); overflow: hidden; }
+body { font-family: 'Montserrat', sans-serif; color: $text-white; background: transparent; overflow: hidden; }
 
-.generate-job-container { height: 100vh; width: 100vw; overflow: hidden; position: relative; background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%); }
+.generate-job-container { height: 100%; width: 100%; overflow: hidden; position: relative; background: transparent; }
 /* fixed translucent top bar like the screenshot */
 .topbar { position: fixed; inset: 0 0 auto 0; height: 54px; background: rgba(10,16,32,.55); border-bottom: 1px solid rgba(35,38,74,.6); box-shadow: 0 1px 0 rgba(0,0,0,.25); backdrop-filter: blur(6px); z-index: 15; }
 
@@ -81,6 +81,7 @@ body { font-family: 'Montserrat', sans-serif; color: $text-white; background: ra
   align-items: center;
   justify-content: center;
   z-index: 1000;
+  animation: fadeInTransition 0.5s ease-out;
   
   &::before {
     content: '';
@@ -89,6 +90,17 @@ body { font-family: 'Montserrat', sans-serif; color: $text-white; background: ra
     background: radial-gradient(900px 420px at 78% -4%, rgba(63,156,255,.08), transparent 60%),
                 radial-gradient(740px 360px at 14% 26%, rgba(56,119,237,.06), transparent 65%);
     animation: smartGlow 7s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+  }
+}
+
+@keyframes fadeInTransition {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -103,6 +115,18 @@ body { font-family: 'Montserrat', sans-serif; color: $text-white; background: ra
   z-index: 1;
   max-width: 600px;
   padding: 40px;
+  animation: slideInUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .generation-title {
@@ -111,10 +135,98 @@ body { font-family: 'Montserrat', sans-serif; color: $text-white; background: ra
   color: $text-white;
   margin-bottom: 30px;
   letter-spacing: 0.5px;
-  animation: fadeInUp 0.6s ease-out;
+  animation: titleTransition 0.6s ease-out 0.4s both;
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, $primary-blue, #22c55e);
+    border-radius: 2px;
+    animation: titleUnderline 0.8s ease-out 1s forwards;
+  }
 }
 
-@keyframes fadeInUp {
+@keyframes titleTransition {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes titleUnderline {
+  from {
+    width: 0;
+  }
+  to {
+    width: 120px;
+  }
+}
+
+.generation-progress {
+  margin-bottom: 40px;
+  animation: fadeInProgress 0.6s ease-out 0.6s both;
+  
+  .progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(35,38,74,.6);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,.3);
+    position: relative;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.1), transparent);
+      animation: shimmer 2s infinite;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #22d977, #16a34a);
+      border-radius: 999px;
+      transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 20px rgba(34,197,94,.5);
+      position: relative;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 20px;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,.3));
+        border-radius: 999px;
+      }
+    }
+  }
+  
+  .progress-text {
+    font-size: 14px;
+    color: $text-muted;
+    font-weight: 600;
+    animation: pulseText 2s ease-in-out infinite;
+  }
+}
+
+@keyframes fadeInProgress {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -125,31 +237,21 @@ body { font-family: 'Montserrat', sans-serif; color: $text-white; background: ra
   }
 }
 
-.generation-progress {
-  margin-bottom: 40px;
-  
-  .progress-bar {
-    width: 100%;
-    height: 8px;
-    background: rgba(35,38,74,.6);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-bottom: 16px;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,.3);
-    
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #22c55e, #22d977);
-      border-radius: 999px;
-      transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 0 20px rgba(34,197,94,.5);
-    }
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
   }
-  
-  .progress-text {
-    font-size: 14px;
-    color: $text-muted;
-    font-weight: 600;
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pulseText {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
   }
 }
 
@@ -158,6 +260,7 @@ body { font-family: 'Montserrat', sans-serif; color: $text-white; background: ra
   justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
+  animation: fadeInDots 0.6s ease-out 0.8s both;
   
   .dot {
     width: 12px;
@@ -165,20 +268,82 @@ body { font-family: 'Montserrat', sans-serif; color: $text-white; background: ra
     border-radius: 50%;
     background: rgba(35,38,74,.6);
     border: 2px solid rgba(35,38,74,.8);
-    transition: all 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34,197,94,.2), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
     
     &.active {
       background: #22c55e;
       border-color: #22c55e;
       box-shadow: 0 0 15px rgba(34,197,94,.6);
-      transform: scale(1.2);
+      transform: scale(1.3);
+      animation: activeDotPulse 1.5s ease-in-out infinite;
+      
+      &::before {
+        opacity: 1;
+      }
     }
     
     &.completed {
       background: #22c55e;
       border-color: #22c55e;
       box-shadow: 0 0 10px rgba(34,197,94,.4);
+      transform: scale(1.1);
+      
+      &::after {
+        content: '✓';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-size: 8px;
+        font-weight: bold;
+        animation: checkmarkAppear 0.3s ease-out;
+      }
     }
+  }
+}
+
+@keyframes fadeInDots {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes activeDotPulse {
+  0%, 100% {
+    transform: scale(1.3);
+    box-shadow: 0 0 15px rgba(34,197,94,.6);
+  }
+  50% {
+    transform: scale(1.5);
+    box-shadow: 0 0 25px rgba(34,197,94,.8);
+  }
+}
+
+@keyframes checkmarkAppear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
   }
 }
 

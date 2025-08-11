@@ -74,9 +74,9 @@ export class RequestComponent implements OnInit {
         setTimeout(() => {
           this.isGenerating = false;
           this.currentPage = 'Create Smart Application';
-        }, 1000);
+        }, 2000);
       }
-    }, 800);
+    }, 1800);
   }
 
   onMenuClick(page: string) {

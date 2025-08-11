@@ -229,58 +229,21 @@ $input-bg: #171c2a;
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :host, body { font-family: 'Montserrat', sans-serif; color: $text-white; }
 body {
-  background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%);
-  overflow: hidden; overscroll-behavior: none; /* lock page scroll as in mock */
+  background: transparent;
+  overflow: hidden; overscroll-behavior: none;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
 
 .smart-applications-container {
-  height: 100vh; width: 100vw; display: flex; flex-direction: column;
-  background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%);
+  height: 100%; width: 100%; display: flex; flex-direction: column;
+  background: transparent;
   position: relative;
 }
 
-// Header bar
-.header-bar {
-  height: 54px; background: $panel-bg; border-bottom: 1px solid $border-color;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 18px; position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  box-shadow: 0 1px 0 rgba(0,0,0,0.25);
 
-  .breadcrumb {
-    display: flex; align-items: center; font-size: 13px; font-weight: 600; color: $text-muted;
-    .separator { margin: 0 8px; color: $primary-blue; transition: color .18s ease; }
-    .current-page { color: $primary-blue; font-weight: 700; }
-    span:not(.separator):hover { color: color.adjust($text-muted, $lightness: 10%); }
-  }
-
-  .header-actions {
-    display: flex; align-items: center; gap: 10px;
-
-    .toggle-switch {
-      position: relative; width: 44px; height: 24px;
-      background: $input-bg; border-radius: 12px; cursor: pointer;
-      input { opacity: 0; width: 0; height: 0; }
-      label {
-        position: absolute; top: 2px; left: 2px; width: 20px; height: 20px;
-        background: $text-muted; border-radius: 50%; transition: all .3s ease;
-      }
-      input:checked + label { background: $success-green; transform: translateX(20px); }
-    }
-  }
-}
-
-// Corner moon toggle (top-right)
-.corner-toggle {
-  position: fixed; top: 10px; right: 12px; width: 40px; height: 40px;
-  border-radius: 50%; border: 1px solid rgba(255,255,255,.06);
-  background: #0a1020; display: grid; place-items: center; isolation: isolate; cursor: pointer; z-index: 200;
-}
-.corner-moon { font-size: 18px; color: #c7d2fe; position: relative; z-index: 2; }
-.corner-glow { position:absolute; inset:-14px; border-radius:50%; background: radial-gradient(closest-side, rgba(64,127,255,.45), rgba(64,127,255,0)); filter: blur(10px); }
 
 // Main content
-.main-content { flex: 1; padding: 60px 14px 8px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.main-content { flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; min-height: 0; }
 
 // Progress section
 .progress-section {
@@ -332,12 +295,12 @@ body {
 // Right panel
 .right-panel {
   flex: 1; background: $panel-bg; border-radius: 12px; border: 1.5px solid $border-color;
-  padding: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(35,38,74,0.6), 0 10px 30px rgba(0,0,0,0.25) inset;
+  padding: 20px; overflow-y: auto; box-shadow: 0 0 0 1px rgba(35,38,74,0.6), 0 10px 30px rgba(0,0,0,0.25) inset;
 
   .details-header {
     display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 10px; border-bottom: 1px solid rgba(35,38,74,0.4); padding-bottom: 6px;
-    .job-title { font-size: 21px; font-weight: 700; color: $text-white; }
+    margin-bottom: 20px; border-bottom: 1px solid rgba(35,38,74,0.4); padding-bottom: 12px;
+    .job-title { font-size: 24px; font-weight: 700; color: $text-white; }
 
     .header-actions { display: flex; align-items: center; gap: 12px;
       .toggle-switch {
@@ -358,13 +321,13 @@ body {
     }
   }
 
-  .description-section { margin-bottom: 12px; margin-top: 2px;
-    .personal-statement { font-size: 13px; line-height: 1.55; color: $text-white; margin-bottom: 8px; opacity: .9; }
+  .description-section { margin-bottom: 20px; margin-top: 2px;
+    .personal-statement { font-size: 14px; line-height: 1.6; color: $text-white; margin-bottom: 8px; opacity: .9; }
   }
 
   // Resume attachment
   .attachment-section {
-    margin-bottom: 12px;
+    margin-bottom: 20px;
     .attachment-item {
       display: flex; align-items: center; gap: 14px; padding: 12px 14px;
       background: linear-gradient(135deg, rgba(63,156,255,.10), rgba(23,33,52,.85));
@@ -394,19 +357,20 @@ body {
 
   // Two-column info table (Timings, Industry, Skills)
   .info-table {
-    display: grid; grid-template-columns: 1fr; gap: 12px;
+    display: grid; grid-template-columns: 1fr; gap: 16px;
     .info-row {
-      display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 16px;
-      min-height: 30px; border-top: 1px solid rgba(35,38,74,.45);
+      display: grid; grid-template-columns: 120px 1fr; align-items: start; gap: 20px;
+      min-height: auto; border-top: 1px solid rgba(35,38,74,.45);
       &:first-child { border-top: none; }
-      .info-label { color: $text-white; font-size: 13px; font-weight: 700; letter-spacing: .6px; }
-      .info-value { color: $text-white; font-size: 13px; font-weight: 600; }
+      .info-label { color: $text-white; font-size: 14px; font-weight: 700; letter-spacing: .6px; }
+      .info-value { color: $text-white; font-size: 14px; font-weight: 600; }
     }
-    .tags-container { display: flex; flex-wrap: wrap; gap: 5px;
+    .tags-container { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px;
       .tag {
         background: rgba($primary-blue,.12); color: $text-white;
         border: 1px solid rgba($primary-blue,.35); border-radius: 6px;
-        padding: 4px 10px; font-size: 11px; font-weight: 700; transition: all .18s ease; cursor: pointer;
+        padding: 6px 12px; font-size: 12px; font-weight: 600; transition: all .18s ease; cursor: pointer;
+        margin-bottom: 4px;
         &:hover { background: $primary-blue; border-color: $primary-blue; transform: translateY(-1px); }
       }
     }

@@ -100,19 +100,6 @@
       <div class="generation-screen" *ngIf="isGenerating">
         <div class="generation-content">
           <h1 class="generation-title">Generating <span class="accent">{{ currentStep }}</span></h1>
-          <div class="generation-progress">
-            <div class="progress-bar">
-              <div class="progress-fill" [style.width.%]="(currentStepIndex / generationSteps.length) * 100"></div>
-            </div>
-            <div class="progress-text">Processing your request...</div>
-          </div>
-          <div class="generation-dots">
-            <div class="dot" 
-                 *ngFor="let step of generationSteps; let i = index"
-                 [class.active]="i === currentStepIndex"
-                 [class.completed]="i < currentStepIndex">
-            </div>
-          </div>
         </div>
       </div>
 
