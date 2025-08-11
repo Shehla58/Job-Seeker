@@ -1,21 +1,26 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
 import { CreateSmartApplicationComponent } from '../create-smart-application/create-smart-application';
+import { GenerateSmartApplicationComponent } from '../generate-smart-application/generate-smart-application';
+import { GenerateJobComponent } from '../generatejob/generatejob';
+import { PreviewJobOpeningComponent } from '../preview-job/preview-job';
 
 @Component({
   selector: 'app-request',
   standalone: true,
-  imports: [CommonModule, FormsModule, CreateSmartApplicationComponent],
+  imports: [CommonModule, FormsModule, RouterModule, CreateSmartApplicationComponent, GenerateSmartApplicationComponent, GenerateJobComponent, PreviewJobOpeningComponent],
   templateUrl: './request.html',
   styleUrls: ['./request.scss']
 })
-export class RequestComponent {
+export class RequestComponent implements OnInit {
   jobSearch = '';
   isDarkMode = true;
   profileImg: string | null = null;
   currentPage = 'Let\'s Get Hired';
+  generatedJobData: any = null;
   
   // Generation transition properties
   isGenerating = false;
@@ -29,6 +34,22 @@ export class RequestComponent {
   ];
 
   constructor(private router: Router) {}
+
+  ngOnInit() {
+    // Listen to router events to update current page
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd)
+    ).subscribe(() => {
+      const url = this.router.url;
+      if (url.includes('create-smart-application')) {
+        this.currentPage = 'Create Smart Application';
+      } else if (url.includes('generate-smart-application')) {
+        this.currentPage = 'Smart Applications';
+      } else if (url === '/req' || url === '/req/') {
+        this.currentPage = 'Let\'s Get Hired';
+      }
+    });
+  }
 
   onJobSearch() {
     const query = this.jobSearch.trim();
@@ -90,5 +111,10 @@ export class RequestComponent {
 
   onViewResumeClick() {
     console.log('View resume clicked');
+  }
+
+  onJobGenerated(jobData: any) {
+    this.generatedJobData = jobData;
+    this.currentPage = 'Preview Job';
   }
 }

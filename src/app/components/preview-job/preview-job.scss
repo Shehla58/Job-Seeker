@@ -417,10 +417,12 @@
 // // Focus states accessibility
 // button:focus-visible { outline: 2px solid rgba(63,156,255,.6); outline-offset: 2px; }
 
+@use "sass:color";
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
 // @media (max-width: 980px) {
 //   .main-grid { grid-template-columns: 1fr; }
 // }
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
 
 // Color system
 $primary-blue: #3f9cff;
@@ -508,7 +510,7 @@ body {
 
   // Subtle interactive feel even if not clickable
   span:not(.separator):hover {
-    color: lighten($muted, 8%);
+    color: color.adjust($muted, $lightness: 8%);
   }
 }
 
@@ -603,7 +605,7 @@ body {
   border:1px solid $tag-border; color:$text; padding:6px 10px; border-radius: 16px;
   font-size: 12.5px; font-weight: 600; letter-spacing: 0.2px;
   transition: transform $fast $ease, box-shadow $normal $ease, border-color $fast $ease;
-  &:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(63,156,255,.18); border-color: lighten($tag-border, 6%); }
+  &:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(63,156,255,.18); border-color: color.adjust($tag-border, $lightness: 6%); }
 }
 
 .hiring-steps { display:flex; align-items:center; gap: 24px; padding: 6px 4px 14px; margin-bottom: 6px; }
@@ -640,4 +642,175 @@ button:focus-visible { outline: 2px solid rgba(63,156,255,.6); outline-offset: 2
 
 @media (max-width: 980px) {
   .main-grid { grid-template-columns: 1fr; }
+}
+
+// Typing animation styles
+.paragraph.typing {
+  .cursor {
+    animation: blink 1s infinite;
+    color: $primary-blue;
+    font-weight: bold;
+  }
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+// Skills animation
+.tag.typing {
+  animation: fadeInScale 0.3s ease-out;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// Success Transition Screen
+.success-transition-screen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $bg-deep 80%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(900px 420px at 78% -4%, rgba(63,156,255,.08), transparent 60%),
+                radial-gradient(740px 360px at 14% 26%, rgba(56,119,237,.06), transparent 65%);
+    animation: successGlow 7s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+  }
+}
+
+@keyframes successGlow {
+  0% { transform: translateY(0); opacity: .9; }
+  100% { transform: translateY(10px); opacity: .98; }
+}
+
+.success-content {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  padding: 40px;
+}
+
+.success-icon {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.checkmark-circle {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, $primary-blue, $primary-blue-2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  box-shadow: 0 0 40px rgba(63,156,255,.6);
+  animation: pulse 2s ease-in-out infinite;
+  
+  .checkmark {
+    color: white;
+    font-size: 48px;
+    font-weight: bold;
+    animation: checkmarkAppear 0.6s ease-out 0.3s both;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(63,156,255,.6); }
+  50% { transform: scale(1.05); box-shadow: 0 0 60px rgba(63,156,255,.8); }
+}
+
+@keyframes checkmarkAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.glow-dots {
+  position: absolute;
+  inset: -20px;
+  pointer-events: none;
+  
+  .dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: rgba(63,156,255,.6);
+    border-radius: 50%;
+    animation: dotFloat 3s ease-in-out infinite;
+    
+    &:nth-child(1) { top: 10%; left: 20%; animation-delay: 0s; }
+    &:nth-child(2) { top: 20%; right: 15%; animation-delay: 0.5s; }
+    &:nth-child(3) { bottom: 30%; left: 10%; animation-delay: 1s; }
+    &:nth-child(4) { bottom: 20%; right: 25%; animation-delay: 1.5s; }
+    &:nth-child(5) { top: 50%; left: 5%; animation-delay: 2s; }
+    &:nth-child(6) { top: 60%; right: 5%; animation-delay: 2.5s; }
+  }
+}
+
+@keyframes dotFloat {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
+  50% { transform: translateY(-10px) scale(1.2); opacity: 1; }
+}
+
+.success-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: $text;
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+  animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.success-description {
+  color: $muted;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  animation: fadeInUp 0.8s ease-out 0.9s both;
+}
+
+.success-btn {
+  background: linear-gradient(135deg, $primary-blue, $primary-blue-2);
+  color: white;
+  border: none;
+  padding: 16px 32px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(63,156,255,.4);
+  animation: fadeInUp 0.8s ease-out 1.2s both;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(63,156,255,.6);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
 }

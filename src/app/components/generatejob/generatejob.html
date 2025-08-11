@@ -114,7 +114,28 @@
 
 <div class="generate-job-container">
   <div class="topbar" aria-hidden="true"></div>
-  <div class="content-wrapper">
+  
+  <!-- Generation Transition Screen -->
+  <div class="generation-transition-screen" *ngIf="isGeneratingTransition">
+    <div class="generation-content">
+      <h1 class="generation-title">{{ currentGenerationStep }}</h1>
+      <div class="generation-progress">
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="((currentGenerationStepIndex + 1) / generationSteps.length) * 100"></div>
+        </div>
+        <div class="progress-text">Processing your request...</div>
+      </div>
+      <div class="generation-dots">
+        <div class="dot" 
+             *ngFor="let step of generationSteps; let i = index"
+             [class.active]="i === currentGenerationStepIndex"
+             [class.completed]="i < currentGenerationStepIndex">
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="content-wrapper" *ngIf="!isGeneratingTransition">
     <!-- Breadcrumb Navigation -->
     <div class="breadcrumbs">
       <span>Company</span>

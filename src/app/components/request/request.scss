@@ -1,3 +1,4 @@
+@use "sass:color";
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
 
 // Palette
@@ -23,9 +24,10 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
   flex-direction: column; 
   background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%); 
   position: relative; 
+  overflow: hidden;
 }
 
-// Header bar - Fixed positioning to match image
+// Header bar - Fixed positioning to match image exactly
 .header-bar {
   height: 54px; 
   background: $panel-bg; 
@@ -63,7 +65,7 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
     }
     
     span:not(.separator):hover { 
-      color: lighten($text-muted, 10%); 
+      color: color.adjust($text-muted, $lightness: 10%); 
     }
   }
 
@@ -295,7 +297,7 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
   }
   
   .menu-item:hover { 
-    background: lighten($input-bg, 5%); 
+    background: color.adjust($input-bg, $lightness: 5%); 
     transform: translateY(-1px); 
     box-shadow: 0 6px 14px rgba(0,0,0,.25); 
   }

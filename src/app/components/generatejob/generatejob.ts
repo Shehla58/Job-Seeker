@@ -243,7 +243,7 @@
 //   }
 // }
 
-import { Component } from '@angular/core';
+import { Component, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -256,10 +256,22 @@ import { Router } from '@angular/router';
   styleUrls: ['./generatejob.scss']
 })
 export class GenerateJobComponent {
+  @Output() jobGenerated = new EventEmitter<any>();
+  
   // Template-bound fields (fixes NG9 errors)
   jobDescription: string = '';
   isDarkMode: boolean = true;
   isGenerating: boolean = false;
+  
+  // Generation transition states
+  isGeneratingTransition = false;
+  currentGenerationStepIndex = 0;
+  currentGenerationStep = '';
+  generationSteps = [
+    'Generating Job Details',
+    'Generating Requirements', 
+    'Generating Hiring Process'
+  ];
 
   // Strongly typed job data to avoid never[] inference on skills
   jobData: {
@@ -354,15 +366,50 @@ export class GenerateJobComponent {
 
   generateJobOpening(): void {
     if (!this.jobDescription || !this.jobDescription.trim()) return;
-    this.isGenerating = true;
-    // Optionally sync to jobData
-    this.jobData.description = this.jobDescription.trim();
-    setTimeout(() => {
-      this.isGenerating = false;
-      // Navigate or show toast in a real app; keep simple here
-      // this.router.navigate(['/job-openings/generated']);
-      console.log('Job opening generated from description:', this.jobDescription);
-    }, 800);
+    
+    this.isGeneratingTransition = true;
+    this.startGenerationTransition();
+  }
+
+  startGenerationTransition() {
+    this.currentGenerationStepIndex = 0;
+    this.currentGenerationStep = this.generationSteps[0];
+    
+    const interval = setInterval(() => {
+      this.currentGenerationStepIndex++;
+      
+      if (this.currentGenerationStepIndex < this.generationSteps.length) {
+        this.currentGenerationStep = this.generationSteps[this.currentGenerationStepIndex];
+      } else {
+        clearInterval(interval);
+        setTimeout(() => {
+          this.isGeneratingTransition = false;
+          
+          // Create sample job data
+          const generatedJobData = {
+            title: 'Senior Software Engineer',
+            company: 'TechCorp Solutions',
+            location: 'Remote / New York, NY',
+            type: 'Full-time',
+            description: 'We are looking for a Senior Software Engineer to join our dynamic team. You will be responsible for designing, developing, and maintaining high-quality software solutions.',
+            requirements: [
+              '5+ years of experience in software development',
+              'Strong proficiency in JavaScript, TypeScript, and React',
+              'Experience with cloud platforms (AWS, Azure, or GCP)',
+              'Knowledge of microservices architecture',
+              'Excellent problem-solving and communication skills'
+            ],
+            skills: ['JavaScript', 'TypeScript', 'React', 'Node.js', 'AWS', 'Microservices'],
+            salary: '$120,000 - $150,000',
+            benefits: ['Health Insurance', '401k', 'Remote Work', 'Flexible Hours'],
+            experience: '5+ years'
+          };
+          
+          // Emit the generated job data
+          this.jobGenerated.emit(generatedJobData);
+        }, 1000);
+      }
+    }, 1500);
   }
 
   createManually(): void {

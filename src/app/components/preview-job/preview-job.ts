@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
@@ -9,8 +9,69 @@ import { Router } from '@angular/router';
   templateUrl: './preview-job.html',
   styleUrls: ['./preview-job.scss']
 })
-export class PreviewJobOpeningComponent {
+export class PreviewJobOpeningComponent implements OnInit {
+  @Input() jobData: any = null;
+  
+  // Text animation states
+  isAnimatingText = true;
+  isAnimatingSkills = true;
+  currentTextIndex = 0;
+  animatedText = '';
+  animatedSkills: string[] = [];
+  currentSkillIndex = 0;
+  
+  // Success transition states
+  showSuccessTransition = false;
+  
   constructor(private router: Router) {}
+  
+  ngOnInit() {
+    if (this.jobData) {
+      this.job = {
+        ...this.job,
+        title: this.jobData.title,
+        company: this.jobData.company,
+        location: this.jobData.location,
+        description: this.jobData.description,
+        skills: this.jobData.skills
+      };
+    }
+    this.startTextAnimation();
+  }
+  
+  startTextAnimation() {
+    // Start job description animation
+    const fullDescription = this.job.description;
+    const words = fullDescription.split(' ');
+    let currentWordIndex = 0;
+    
+    const descriptionInterval = setInterval(() => {
+      if (currentWordIndex < words.length) {
+        this.animatedText += (currentWordIndex > 0 ? ' ' : '') + words[currentWordIndex];
+        currentWordIndex++;
+      } else {
+        clearInterval(descriptionInterval);
+        this.isAnimatingText = false;
+        // Start skills animation after description is complete
+        this.startSkillsAnimation();
+      }
+    }, 80); // Show each word every 80ms for faster animation
+  }
+
+  startSkillsAnimation() {
+    const allSkills = this.job.skills;
+    let currentSkillIndex = 0;
+    
+    const skillsInterval = setInterval(() => {
+      if (currentSkillIndex < allSkills.length) {
+        this.animatedSkills.push(allSkills[currentSkillIndex]);
+        currentSkillIndex++;
+      } else {
+        clearInterval(skillsInterval);
+        this.isAnimatingSkills = false;
+      }
+    }, 150); // Show each skill every 150ms
+  }
 
   // Top section job identity
   job = {
@@ -63,7 +124,9 @@ export class PreviewJobOpeningComponent {
   // Actions
   onBack(): void { history.back(); }
   onEdit(): void { this.router.navigate(['/generate-job']); }
-  onConfirm(): void { alert('Job confirmed'); }
+  onConfirm(): void { 
+    this.showSuccessTransition = true;
+  }
   downloadAssessment(): void { alert('Downloading ' + this.hiring.assessment.document); }
   toggleHiringOpen(): void { this.hiringOpen = !this.hiringOpen; }
 

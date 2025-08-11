@@ -4,7 +4,34 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
 
 <div class="preview-job-container">
-  <div class="content-wrapper">
+  
+  <!-- Success Transition Screen -->
+  <div class="success-transition-screen" *ngIf="showSuccessTransition">
+    <div class="success-content">
+      <div class="success-icon">
+        <div class="checkmark-circle">
+          <div class="checkmark">✓</div>
+        </div>
+        <div class="glow-dots">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+      <h1 class="success-title">Your Job Opening is now Live!</h1>
+      <p class="success-description">
+        Start hiring with Talent Hunt — find the right candidates instantly and track applications with ease. Happy Hiring!
+      </p>
+      <button class="success-btn">
+        Start Hiring Now →
+      </button>
+    </div>
+  </div>
+  
+  <div class="content-wrapper" *ngIf="!showSuccessTransition">
     <!-- Breadcrumbs -->
     <div class="breadcrumbs">
       <span>Company</span>
@@ -45,8 +72,8 @@
         <!-- Job Description -->
         <section class="panel">
           <div class="panel-title">Job Description</div>
-          <p class="paragraph">
-            {{ job.description }}
+          <p class="paragraph" [class.typing]="isAnimatingText">
+            {{ animatedText }}<span class="cursor" *ngIf="isAnimatingText">|</span>
           </p>
         </section>
 
@@ -54,7 +81,7 @@
         <section class="panel">
           <div class="panel-title">Skills</div>
           <div class="tags">
-            <span class="tag" *ngFor="let s of job.skills">{{ s }}</span>
+            <span class="tag" *ngFor="let s of animatedSkills" [class.typing]="isAnimatingSkills">{{ s }}</span>
           </div>
         </section>
 
@@ -152,9 +179,8 @@
           <div class="panel-title">Qualifications</div>
           <div class="kv"><span>Minimum Education</span><b>{{ job.qualifications.education }}</b></div>
           <div class="kv"><span>Minimum Experience</span><b>{{ job.qualifications.experience }}</b></div>
-        </section>
-      </aside>
-    </div>
-  </div>
-  
-</div>
+                 </section>
+       </aside>
+     </div>
+   </div>
+ </div>

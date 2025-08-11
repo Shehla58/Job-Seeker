@@ -46,10 +46,10 @@
               <span class="icon">📝</span>
               <span class="label">Create Smart Application</span>
             </a>
-            <a class="menu-item">
-              <span class="icon">📁</span>
-              <span class="label">My Jobs</span>
-            </a>
+                         <a class="menu-item" [class.active]="currentPage === 'My Jobs'" (click)="onMenuClick('My Jobs')">
+               <span class="icon">📁</span>
+               <span class="label">My Jobs</span>
+             </a>
             <a class="menu-item">
               <span class="icon">📄</span>
               <span class="label">Resumes</span>
@@ -136,12 +136,29 @@
         </div>
       </section>
 
-      <!-- Create Smart Application Component -->
-      <app-create-smart-application 
-        *ngIf="currentPage === 'Create Smart Application'" 
-        [jobTitle]="jobSearch"
-        (backToHome)="onBackToHome()">
-      </app-create-smart-application>
+             <!-- Create Smart Application Component -->
+       <app-create-smart-application 
+         *ngIf="currentPage === 'Create Smart Application'" 
+         [jobTitle]="jobSearch"
+         (backToHome)="onBackToHome()">
+       </app-create-smart-application>
+       
+               <!-- Generate Smart Application Component -->
+        <app-generate-smart-application 
+          *ngIf="currentPage === 'Smart Applications'">
+        </app-generate-smart-application>
+        
+        <!-- Generate Job Component -->
+        <app-generatejob 
+          *ngIf="currentPage === 'My Jobs'"
+          (jobGenerated)="onJobGenerated($event)">
+        </app-generatejob>
+        
+        <!-- Preview Job Component -->
+        <app-preview-job-opening 
+          *ngIf="currentPage === 'Preview Job'"
+          [jobData]="generatedJobData">
+        </app-preview-job-opening>
     </main>
   </div>
 </div>
