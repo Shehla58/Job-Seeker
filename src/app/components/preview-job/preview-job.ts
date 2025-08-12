@@ -23,6 +23,9 @@ export class PreviewJobOpeningComponent implements OnInit {
   // Success transition states
   showSuccessTransition = false;
   
+  // UI states
+  hiringOpen = true;
+  
   constructor(private router: Router) {}
   
   ngOnInit() {
@@ -118,8 +121,6 @@ export class PreviewJobOpeningComponent implements OnInit {
         'Please analyze the provided dataset (customer purchase data) and submit a report outlining key trends, insights, and recommendations for improving sales. The report should include data visualizations and a clear explanation of your methodology. Submit your analysis as a PDF document.'
     }
   } as const;
-
-  hiringOpen = true;
 
   // Actions
   onBack(): void { history.back(); }
