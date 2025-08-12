@@ -1,14 +1,14 @@
 <div class="smart-application-container">
   <div class="content-wrapper"> 
     <!-- Loading Transition Screen -->
-     <div class="loading-transition-screen" *ngIf="isLoadingTransition">
+    <div class="loading-transition-screen" *ngIf="isLoadingTransition">
       <div class="loading-content">
         <h1 class="loading-title">Loading <span class="accent">{{ currentLoadingStep }}</span></h1>
       </div>
     </div>
 
     <!-- Launch Transition Screen -->
-     <div class="launch-screen" *ngIf="isLaunching">
+    <div class="launch-screen" *ngIf="isLaunching">
       <div class="launch-content">
         <h1 class="launch-title">Launching <span class="accent">Smart Application</span></h1>
         <div class="launch-progress">
@@ -28,9 +28,9 @@
     </div> 
 
     <!-- Success Transition Screen -->
-     <div class="success-screen" *ngIf="isSuccess"> 
+    <div class="success-screen" *ngIf="isSuccess"> 
       <!-- Animated Background Particles -->
-       <div class="particles-container">
+      <div class="particles-container">
         <div class="particle" 
              *ngFor="let particle of particles"
              [style.left.%]="particle.left"
@@ -42,7 +42,7 @@
       </div>
       
       <!-- Floating Confetti -->
-       <div class="floating-confetti">
+      <div class="floating-confetti">
         <div class="confetti-piece" 
              *ngFor="let confetti of floatingConfetti"
              [style.left.%]="confetti.left"
@@ -53,7 +53,7 @@
       </div>
        
       <!-- Success Content with Animation -->
-       <div class="success-content">
+      <div class="success-content">
         <div class="success-icon-container">
           <div class="success-icon">
             <div class="icon-circle">
@@ -82,7 +82,7 @@
     </div> 
 
     <!-- Main Form Content -->
-   <div *ngIf="!isLaunching && !isSuccess && !isLoadingTransition">
+    <div *ngIf="!isLaunching && !isSuccess && !isLoadingTransition">
       <div class="header">
         <h1>Smart Application — Your Shortcut to the Right Job</h1>
         <p>Set your preferences and we'll match you with the right jobs automatically.</p>
@@ -90,7 +90,7 @@
 
       <div class="application-form">
         <!-- Job Title -->
-         <div class="form-section">
+        <div class="form-section">
           <label for="job-title">Job Title</label>
           <p class="instruction">Enter or select the desired job title.</p>
           <input type="text" id="job-title" [(ngModel)]="formData.jobTitle" />
@@ -101,7 +101,7 @@
           <label for="industry">Industry</label>
           <p class="instruction">Choose industries relevant to your desired job.</p>
           <div class="input-field-enhanced">
-            <input type="text" id="industry" placeholder="e.g. Information Technology" (keyup.enter)="addIndustry($event)" />
+            <input type="text" id="industry" placeholder="e.g. Information Technology" (keyup.enter)="addIndustry($event)" (input)="onIndustryInput($event)" />
             <button class="add-tag-btn" (click)="addIndustryFromButton($event)">+</button>
           </div>
           <div class="selected-tags">
@@ -113,11 +113,11 @@
         </div> 
 
         <!-- Skills -->
-         <div class="form-section">
+        <div class="form-section">
           <label for="skills">Skills</label>
           <p class="instruction">List skills that you possess.</p>
           <div class="input-field-enhanced">
-            <input type="text" id="skills" placeholder="e.g. React" (keyup.enter)="addSkill($event)" />
+            <input type="text" id="skills" placeholder="e.g. React" (keyup.enter)="addSkill($event)" (input)="onSkillInput($event)" />
             <button class="add-tag-btn" (click)="addSkillFromButton($event)">+</button>
           </div>
           <div class="selected-tags">
@@ -129,7 +129,7 @@
         </div> 
 
         <!-- Education -->
-         <div class="form-section">
+        <div class="form-section">
           <label for="education-level">Education Level</label>
           <p class="instruction">Select your educational level.</p>
           <select id="education-level" [(ngModel)]="formData.educationLevel">
@@ -141,7 +141,7 @@
         </div> 
 
         <!-- Experience -->
-         <div class="form-section">
+        <div class="form-section">
           <label for="experience-level">Experience Level</label>
           <p class="instruction">Select your professional experience.</p>
           <select id="experience-level" [(ngModel)]="formData.experienceLevel">
@@ -158,7 +158,7 @@
           <label for="location">Location</label>
           <p class="instruction">Specify desired location or city.</p>
           <div class="input-field-enhanced">
-            <input type="text" id="location" placeholder="e.g. Karachi, Pakistan" (keyup.enter)="addLocation($event)" />
+            <input type="text" id="location" placeholder="e.g. Karachi, Pakistan" (keyup.enter)="addLocation($event)" (input)="onLocationInput($event)" />
             <button class="add-tag-btn" (click)="addLocationFromButton($event)">+</button>
           </div>
           <div class="selected-tags">
@@ -170,7 +170,7 @@
         </div> 
 
         <!-- Timings -->
-         <div class="form-section">
+        <div class="form-section">
           <label>Timings</label>
           <p class="instruction">Indicate the working hours or shift timings.</p>
           <div class="timings-container">
@@ -188,7 +188,7 @@
                 </select>
               </div>
             </div>
-             <div class="time-input">
+            <div class="time-input">
               <label>To</label>
               <div class="time-row">
                 <select [(ngModel)]="toTime.hour">

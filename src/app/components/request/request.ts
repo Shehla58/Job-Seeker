@@ -117,4 +117,10 @@ export class RequestComponent implements OnInit {
     this.generatedJobData = jobData;
     this.currentPage = 'Preview Job';
   }
+
+  onSmartApplicationNext() {
+    // Navigate from create-smart-application to generate-smart-application
+    this.currentPage = 'Smart Applications';
+    console.log('Navigating to Smart Applications');
+  }
 }

@@ -4,35 +4,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
 
 <div class="preview-job-container">
-  
   <!-- Success Transition Screen -->
   <div class="success-transition-screen" *ngIf="showSuccessTransition">
     <div class="success-content">
       <div class="success-icon">
         <div class="checkmark-circle">
-          <div class="checkmark">✓</div>
-        </div>
-        <div class="glow-dots">
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
+          <span class="checkmark">✓</span>
         </div>
       </div>
-      <h1 class="success-title">Your Job Opening is now Live!</h1>
+      <div class="glow-dots">
+        <div class="dot" *ngFor="let i of [1,2,3,4,5,6]"></div>
+      </div>
+      <h1 class="success-title">Job Opening Created Successfully!</h1>
       <p class="success-description">
-        Start hiring with Talent Hunt — find the right candidates instantly and track applications with ease. Happy Hiring!
+        Your job opening has been created and is now live. You can manage it from your dashboard.
       </p>
-      <button class="success-btn">
-        Start Hiring Now →
+      <button class="success-btn" (click)="onBack()">
+        View Dashboard
       </button>
     </div>
   </div>
-  
+
   <div class="content-wrapper" *ngIf="!showSuccessTransition">
-    <!-- Breadcrumbs -->
+    <!-- Breadcrumb Navigation -->
     <div class="breadcrumbs">
       <span>Company</span>
       <span class="separator">/</span>
@@ -41,145 +35,205 @@
       <span>Preview Job Opening</span>
     </div>
 
-    <!-- Corner glow / dark toggle (visual only) -->
-    <button type="button" class="dark-mode-toggle" (click)="toggleDarkMode()" aria-label="Toggle dark mode">
-      <span class="glow"></span>
+    <!-- Dark Mode Toggle -->
+    <div class="dark-mode-toggle" (click)="toggleDarkMode()">
       <i class="moon-icon">🌙</i>
-    </button>
+    </div>
 
-    <!-- Top header card -->
-    <section class="header-card panel">
+    <!-- Header Card -->
+    <div class="header-card">
       <div class="left">
-        <div class="logo">
-          <span>{{ job.companyLogoText }}</span>
-        </div>
+        <div class="logo">{{ job.companyLogoText }}</div>
         <div class="title-block">
-          <div class="job-title">{{ job.title }}</div>
-          <div class="company-line">{{ job.company }} · {{ job.location }}</div>
+          <h1 class="job-title">{{ job.posting.title }}</h1>
+          <p class="company-line">{{ job.posting.company }} • {{ job.posting.location }}</p>
         </div>
       </div>
       <div class="actions">
-        <button class="btn btn-ghost" (click)="onBack()">⬅ Back</button>
-        <button class="btn btn-ghost" (click)="onEdit()">✎ Edit</button>
-        <button class="btn btn-primary" (click)="onConfirm()">❤ Confirm</button>
+        <button class="btn secondary" (click)="onBack()">
+          <i class="arrow-icon">←</i>
+          Back
+        </button>
+        <button class="btn primary" (click)="onEdit()">
+          <i class="edit-icon">✏️</i>
+          Edit
+        </button>
+        <button class="btn success" (click)="onConfirm()">
+          <i class="check-icon">✓</i>
+          Confirm
+        </button>
       </div>
-    </section>
+    </div>
 
-    <!-- Two-column main grid -->
+    <!-- Main Grid -->
     <div class="main-grid">
-      <!-- Left Column -->
       <div class="left-col">
-        <!-- Job Description -->
-        <section class="panel">
+        <!-- Job Description Panel -->
+        <div class="panel">
           <div class="panel-title">Job Description</div>
           <p class="paragraph" [class.typing]="isAnimatingText">
-            {{ animatedText }}<span class="cursor" *ngIf="isAnimatingText">|</span>
+            {{ isAnimatingText ? animatedText : job.details.description }}
+            <span class="cursor" *ngIf="isAnimatingText">|</span>
           </p>
-        </section>
+        </div>
 
-        <!-- Skills -->
-        <section class="panel">
+        <!-- Skills Panel -->
+        <div class="panel">
           <div class="panel-title">Skills</div>
-          <div class="tags">
-            <span class="tag" *ngFor="let s of animatedSkills" [class.typing]="isAnimatingSkills">{{ s }}</span>
+          <div class="tags" [class.typing]="isAnimatingSkills">
+            <span class="tag" *ngFor="let skill of (isAnimatingSkills ? animatedSkills.split(', ') : job.qualifications.skills)">
+              {{ skill }}
+            </span>
+            <span class="cursor" *ngIf="isAnimatingSkills">|</span>
           </div>
-        </section>
+        </div>
 
-        <!-- Hiring Process (progress) -->
-        <section class="panel">
-          <div class="panel-title with-caret">
-            <span>Hiring Process</span>
-            <button type="button" class="collapse-btn" (click)="toggleHiringOpen()">
-              <span [class.open]="hiringOpen">⌄</span>
-            </button>
+        <!-- Hiring Process Panel -->
+        <div class="panel">
+          <div class="panel-title with-caret" (click)="toggleHiringOpen()">
+            Hiring Process
+            <button class="collapse-btn">▼</button>
           </div>
-
           <div class="hiring-steps">
-            <div class="step" *ngFor="let step of hiringSteps; let i = index">
-              <div class="bubble">{{ i + 1 }}</div>
-              <div class="label">{{ step }}</div>
-              <div class="connector" *ngIf="i < hiringSteps.length - 1"></div>
+            <div class="step" *ngFor="let step of hiringSteps; let last = last">
+              <div class="bubble" [class.active]="step.status === 'active'">
+                {{ hiringSteps.indexOf(step) + 1 }}
+              </div>
+              <div class="label">{{ step.title }}</div>
+              <div class="connector" *ngIf="!last"></div>
             </div>
           </div>
-
-          <div class="hiring-details" *ngIf="hiringOpen">
+          
+          <!-- Hiring Details -->
+          <div class="hiring-details">
             <!-- Job Invite -->
-            <div class="subpanel">
-              <div class="sub-title">Job Invite</div>
-              <div class="kv"><span>Expiration Days</span><b>{{ hiring.jobInvite.expirationDays }} Days</b></div>
+            <div class="subpanel" *ngIf="hiringSteps[0]">
+              <div class="sub-title">{{ hiringSteps[0].title }}</div>
+              <div class="kv">
+                <span>Expiration Days</span>
+                <b>{{ hiringSteps[0].expirationDays }}</b>
+              </div>
               <div class="kv column">
                 <span>Description</span>
-                <p class="paragraph">{{ hiring.jobInvite.description }}</p>
+                <b>{{ hiringSteps[0].description }}</b>
               </div>
             </div>
 
             <!-- Initial Call -->
-            <div class="subpanel">
-              <div class="sub-title">Initial Call</div>
-              <div class="kv"><span>Expiration Days</span><b>{{ hiring.initialCall.expirationDays }} Days</b></div>
+            <div class="subpanel" *ngIf="hiringSteps[1]">
+              <div class="sub-title">{{ hiringSteps[1].title }}</div>
+              <div class="kv">
+                <span>Expiration Days</span>
+                <b>{{ hiringSteps[1].expirationDays }}</b>
+              </div>
             </div>
 
             <!-- Interview -->
-            <div class="subpanel">
-              <div class="sub-title">Interview</div>
-              <div class="kv"><span>Expiration Days</span><b>{{ hiring.interview.expirationDays }} Days</b></div>
-              <div class="kv"><span>Interview Type</span><b>{{ hiring.interview.type }}</b></div>
+            <div class="subpanel" *ngIf="hiringSteps[2]">
+              <div class="sub-title">{{ hiringSteps[2].title }}</div>
+              <div class="kv">
+                <span>Expiration Days</span>
+                <b>{{ hiringSteps[2].expirationDays }}</b>
+              </div>
+              <div class="kv">
+                <span>Interview Type</span>
+                <b>{{ hiringSteps[2].interviewType }}</b>
+              </div>
               <div class="kv column">
                 <span>Interview slots</span>
-                <div class="slots-table">
-                  <div class="slots-header">
-                    <div>Date</div>
-                    <div>From</div>
-                    <div>To</div>
-                  </div>
-                  <div class="slot-row" *ngFor="let row of hiring.interview.slots">
-                    <div>{{ row.date }}</div>
-                    <div>{{ row.from }}</div>
-                    <div>{{ row.to }}</div>
-                  </div>
+              </div>
+              <div class="slots-table">
+                <div class="table-header">
+                  <span>Date <i class="sort-icon">↕</i></span>
+                  <span>From <i class="sort-icon">↕</i></span>
+                  <span>To <i class="sort-icon">↕</i></span>
+                </div>
+                <div class="table-row" *ngFor="let slot of hiringSteps[2].slots">
+                  <span>{{ slot.date }}</span>
+                  <span>{{ slot.from }}</span>
+                  <span>{{ slot.to }}</span>
                 </div>
               </div>
             </div>
 
             <!-- Assessment -->
-            <div class="subpanel">
-              <div class="sub-title">Assessment</div>
-              <div class="kv"><span>Expiration Days</span><b>{{ hiring.assessment.expirationDays }} Days</b></div>
-              <div class="kv column">
+            <div class="subpanel" *ngIf="hiringSteps[3]">
+              <div class="sub-title">{{ hiringSteps[3].title }}</div>
+              <div class="kv">
+                <span>Expiration Days</span>
+                <b>{{ hiringSteps[3].expirationDays }}</b>
+              </div>
+              <div class="kv">
                 <span>Document</span>
-                <button class="doc-btn" (click)="downloadAssessment()">📄 {{ hiring.assessment.document }}</button>
+                <b>
+                  <i class="pdf-icon">📄</i>
+                  {{ hiringSteps[3].document }}
+                  <i class="download-icon" (click)="downloadAssessment()">⬇</i>
+                </b>
               </div>
               <div class="kv column">
                 <span>Description</span>
-                <p class="paragraph">{{ hiring.assessment.description }}</p>
+                <b>{{ hiringSteps[3].description }}</b>
               </div>
             </div>
           </div>
-        </section>
+        </div>
       </div>
 
-      <!-- Right Column -->
       <aside class="right-col">
-        <section class="panel">
+        <!-- Posting Information Panel -->
+        <div class="panel">
           <div class="panel-title">Posting Information</div>
-          <div class="kv"><span>Date Posted</span><b>{{ job.posting.date }}</b></div>
-          <div class="kv"><span>Author</span><b>{{ job.posting.author }}</b></div>
-          <div class="kv"><span>Status</span><b class="status active">{{ job.posting.status }}</b></div>
-        </section>
+          <div class="kv">
+            <span>Date Posted</span>
+            <b>{{ job.posting.datePosted }}</b>
+          </div>
+          <div class="kv">
+            <span>Author</span>
+            <b>{{ job.posting.author }}</b>
+          </div>
+          <div class="kv">
+            <span>Status</span>
+            <b class="status active">{{ job.posting.status }}</b>
+          </div>
+        </div>
 
-        <section class="panel">
+        <!-- Job Details Panel -->
+        <div class="panel">
           <div class="panel-title">Job Details</div>
-          <div class="kv"><span>Job Type</span><b>{{ job.details.type }}</b></div>
-          <div class="kv"><span>Workplace Type</span><b>{{ job.details.workplace }}</b></div>
-          <div class="kv"><span>Timings</span><b>{{ job.details.timings }}</b></div>
-          <div class="kv"><span>Salary</span><b>{{ job.details.salary }}</b></div>
-        </section>
+          <div class="kv">
+            <span>Job Type</span>
+            <b>{{ job.posting.type }}</b>
+          </div>
+          <div class="kv">
+            <span>Workplace Type</span>
+            <b>{{ job.details.workplaceType }}</b>
+          </div>
+          <div class="kv">
+            <span>Timings</span>
+            <b>{{ job.details.timings }}</b>
+          </div>
+          <div class="kv">
+            <span>Salary</span>
+            <b>{{ job.posting.salary }}</b>
+          </div>
+        </div>
 
-        <section class="panel">
-          <div class="panel-title">Qualifications</div>
-          <div class="kv"><span>Minimum Education</span><b>{{ job.qualifications.education }}</b></div>
-          <div class="kv"><span>Minimum Experience</span><b>{{ job.qualifications.experience }}</b></div>
-        </section>
+        <!-- Qualifications Panel -->
+        <div class="panel">
+          <div class="panel-title with-caret">
+            Qualifications
+            <button class="collapse-btn">▼</button>
+          </div>
+          <div class="kv">
+            <span>Minimum Education</span>
+            <b>{{ job.qualifications.minimumEducation }}</b>
+          </div>
+          <div class="kv">
+            <span>Minimum Experience</span>
+            <b>{{ job.qualifications.minimumExperience }}</b>
+          </div>
+        </div>
       </aside>
     </div>
   </div>

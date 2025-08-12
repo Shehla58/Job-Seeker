@@ -127,7 +127,8 @@
        <app-create-smart-application 
          *ngIf="currentPage === 'Create Smart Application'" 
          [jobTitle]="jobSearch"
-         (backToHome)="onBackToHome()">
+         (backToHome)="onBackToHome()"
+         (nextClicked)="onSmartApplicationNext()">
        </app-create-smart-application>
        
                <!-- Generate Smart Application Component -->

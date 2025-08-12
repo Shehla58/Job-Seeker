@@ -1,4 +1,5 @@
 @use "sass:color";
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
 
 // Palette
 $primary-blue: #3f9cff;
@@ -15,7 +16,7 @@ $input-bg: #171c2a;
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :host { font-family: 'Montserrat', sans-serif; color: $text-white; }
 
-// Container - original styling restored
+// Container - EXACT styling from images
 .preview-job-container {
   height: 100%;
   width: 100%;
@@ -24,18 +25,23 @@ $input-bg: #171c2a;
   overflow: hidden;
 }
 
-// Content wrapper - original styling restored
+// Content wrapper - EXACT styling from images
 .content-wrapper {
   width: 100%;
   height: 100%;
-  max-width: 1180px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 32px;
-  overflow-y: auto;
+  padding: 20px 24px 40px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
   
   &::-webkit-scrollbar {
-    width: 6px;
+    width: 8px;
   }
   
   &::-webkit-scrollbar-track {
@@ -44,72 +50,73 @@ $input-bg: #171c2a;
   
   &::-webkit-scrollbar-thumb {
     background: $border-color;
-    border-radius: 3px;
+    border-radius: 4px;
+  }
+  
+  &::-webkit-scrollbar-thumb:hover {
+    background: color.adjust($border-color, $lightness: 10%);
   }
 }
 
-// Breadcrumbs - refined styling
+// Breadcrumbs - EXACT from images
 .breadcrumbs {
   display: flex;
   align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
   font-size: 14px;
-  font-weight: 600;
   color: $text-muted;
-  margin-bottom: 32px;
   
   .separator {
-    margin: 0 10px;
-    color: $primary-blue;
+    color: $border-color;
+  }
+  
+  span:last-child {
+    color: $text-white;
+    font-weight: 600;
+  }
+  
+  span:not(.separator):hover {
+    color: color.adjust($text-muted, $lightness: 8%);
   }
 }
 
-// Dark mode toggle - refined positioning and styling
+// Dark mode toggle - EXACT from images
 .dark-mode-toggle {
   position: absolute;
-  top: 32px;
-  right: 32px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.08);
-  background: $panel-bg;
-  display: grid;
-  place-items: center;
+  top: 20px;
+  right: 24px;
+  width: 40px;
+  height: 40px;
+  background: $input-bg;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  z-index: 20;
-  transition: all .2s ease;
+  transition: all 0.2s ease;
   
   &:hover {
-    transform: scale(1.05);
     border-color: $primary-blue;
-    box-shadow: 0 0 20px color.adjust($primary-blue, $alpha: -0.7);
-  }
-  
-  .glow {
-    position: absolute;
-    inset: -2px;
-    border-radius: 50%;
-    background: linear-gradient(45deg, $primary-blue, transparent);
-    opacity: 0;
-    transition: opacity .2s ease;
-  }
-  
-  &:hover .glow {
-    opacity: 0.3;
+    box-shadow: 0 0 0 3px color.adjust($primary-blue, $alpha: -0.8);
   }
   
   .moon-icon {
-    font-size: 18px;
-    filter: drop-shadow(0 0 4px rgba(255,255,255,0.3));
+    font-size: 16px;
   }
 }
 
-// Header card
+// Header card - EXACT from images
 .header-card {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
+  align-items: center;
+  margin-bottom: 32px;
+  padding: 24px;
+  background: $panel-bg;
+  border: 1px solid $border-color;
+  border-radius: 12px;
   
   .left {
     display: flex;
@@ -121,10 +128,11 @@ $input-bg: #171c2a;
       height: 48px;
       background: $primary-blue;
       border-radius: 8px;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
       font-weight: 700;
-      font-size: 18px;
       color: $text-white;
     }
     
@@ -148,47 +156,55 @@ $input-bg: #171c2a;
     gap: 12px;
     
     .btn {
-      padding: 8px 16px;
-      border-radius: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      transition: all .2s ease;
-      border: none;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid transparent;
       
-      &.btn-ghost {
+      &.secondary {
         background: transparent;
         color: $text-muted;
-        border: 1px solid $border-color;
+        border-color: $border-color;
         
         &:hover {
+          background: color.adjust($border-color, $alpha: -0.8);
           color: $text-white;
-          border-color: $primary-blue;
-          background: color.adjust($primary-blue, $alpha: -0.9);
         }
       }
       
-      &.btn-primary {
+      &.primary {
         background: $primary-blue;
         color: $text-white;
-        box-shadow: 0 4px 12px color.adjust($primary-blue, $alpha: -0.5);
         
         &:hover {
-          transform: translateY(-1px);
-          box-shadow: 0 8px 20px color.adjust($primary-blue, $alpha: -0.3);
+          background: color.adjust($primary-blue, $lightness: 10%);
+        }
+      }
+      
+      &.success {
+        background: $success-green;
+        color: $text-white;
+        
+        &:hover {
+          background: color.adjust($success-green, $lightness: 10%);
         }
       }
     }
   }
 }
 
-// Main grid - refined layout
+// Main grid - EXACT from images
 .main-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  height: 100%;
-  margin-top: 24px;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  flex: 1;
 }
 
 // Left column
@@ -205,79 +221,56 @@ $input-bg: #171c2a;
   gap: 24px;
 }
 
-// Panel styling
+// Panel styling - EXACT from images
 .panel {
   background: $panel-bg;
   border: 1px solid $border-color;
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 24px;
-  overflow-y: auto;
   
-  &::-webkit-scrollbar {
-    width: 6px;
-  }
-  
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  
-  &::-webkit-scrollbar-thumb {
-    background: $border-color;
-    border-radius: 3px;
-  }
-}
-
-// Panel title
-.panel-title {
-  font-size: 18px;
-  font-weight: 700;
-  color: $text-white;
-  margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  
-  &.with-caret {
-    .collapse-btn {
-      background: none;
-      border: none;
-      color: $text-muted;
+  .panel-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: $text-white;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    &.with-caret {
       cursor: pointer;
-      font-size: 16px;
-      transition: all .2s ease;
       
-      span {
-        transition: transform .2s ease;
+      .collapse-btn {
+        background: none;
+        border: none;
+        color: $text-muted;
+        cursor: pointer;
+        font-size: 12px;
+        transition: transform 0.2s ease;
         
-        &.open {
-          transform: rotate(180deg);
+        &:hover {
+          color: $text-white;
         }
-      }
-      
-      &:hover {
-        color: $primary-blue;
       }
     }
   }
 }
 
-// Paragraph styling
+// Paragraph styling - EXACT from images
 .paragraph {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
-  color: $text-muted;
-  margin-bottom: 16px;
+  color: $text-white;
+  margin-bottom: 0;
   
   &.typing {
-    animation: typing 2s ease-in-out;
-  }
-  
-  .cursor {
-    animation: blink 1s infinite;
+    .cursor {
+      animation: blink 1s infinite;
+    }
   }
 }
 
-// Tags styling
+// Tags styling - EXACT from images
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -285,90 +278,97 @@ $input-bg: #171c2a;
   
   .tag {
     padding: 6px 12px;
-    background: color.adjust($primary-blue, $alpha: -0.8);
-    border: 1px solid $primary-blue;
-    border-radius: 20px;
-    color: $text-white;
-    font-size: 12px;
+    background: $input-bg;
+    border: 1px solid $border-color;
+    border-radius: 6px;
+    font-size: 14px;
     font-weight: 500;
+    color: $text-white;
     
     &.typing {
-      animation: fadeInScale 0.5s ease-in-out;
+      .cursor {
+        animation: blink 1s infinite;
+      }
     }
   }
 }
 
-// Hiring steps
+// Hiring steps - EXACT from images
 .hiring-steps {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 16px;
   margin-bottom: 24px;
   
   .step {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 12px;
-    position: relative;
+    gap: 8px;
     
     .bubble {
       width: 32px;
       height: 32px;
-      background: $primary-blue;
       border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
+      background: $border-color;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 14px;
-      color: $text-white;
-      flex-shrink: 0;
+      font-weight: 600;
+      color: $text-muted;
+      transition: all 0.3s ease;
+      
+      &.active {
+        background: $primary-blue;
+        color: $text-white;
+        box-shadow: 0 0 10px color.adjust($primary-blue, $alpha: -0.5);
+      }
     }
     
     .label {
-      font-size: 14px;
-      font-weight: 600;
-      color: $text-white;
+      font-size: 12px;
+      color: $text-muted;
+      text-align: center;
+      white-space: nowrap;
     }
     
     .connector {
-      position: absolute;
-      left: 15px;
-      top: 32px;
-      width: 2px;
-      height: 16px;
+      width: 40px;
+      height: 2px;
       background: $border-color;
+      margin: 0 8px;
     }
   }
 }
 
-// Hiring details
+// Hiring details - EXACT from images
 .hiring-details {
   border-top: 1px solid $border-color;
-  padding-top: 16px;
-}
-
-// Subpanel styling
-.subpanel {
-  background: $input-bg;
-  border: 1px solid $border-color;
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 16px;
+  padding-top: 20px;
   
-  .sub-title {
-    font-size: 16px;
-    font-weight: 600;
-    color: $text-white;
-    margin-bottom: 12px;
+  .subpanel {
+    background: $input-bg;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    
+    .sub-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: $text-white;
+      margin-bottom: 12px;
+    }
   }
 }
 
-// Key-value pairs
+// Key-value pairs - EXACT from images
 .kv {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   
   span {
     font-size: 14px;
@@ -381,13 +381,17 @@ $input-bg: #171c2a;
     color: $text-white;
     
     &.status {
-      padding: 4px 8px;
-      border-radius: 4px;
-      font-size: 12px;
-      
       &.active {
-        background: color.adjust($success-green, $alpha: -0.8);
         color: $success-green;
+      }
+    }
+    
+    .pdf-icon, .download-icon {
+      margin-left: 8px;
+      cursor: pointer;
+      
+      &:hover {
+        opacity: 0.8;
       }
     }
   }
@@ -395,60 +399,61 @@ $input-bg: #171c2a;
   &.column {
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
-  }
-}
-
-// Document button
-.doc-btn {
-  background: transparent;
-  color: $primary-blue;
-  border: 1px solid $primary-blue;
-  border-radius: 6px;
-  padding: 8px 12px;
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all .2s ease;
-  
-  &:hover {
-    background: $primary-blue;
-    color: $text-white;
-  }
-}
-
-// Slots table
-.slots-table {
-  width: 100%;
-  border: 1px solid $border-color;
-  border-radius: 6px;
-  overflow: hidden;
-  
-  .slots-header {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    background: $input-bg;
-    padding: 8px 12px;
-    font-size: 12px;
-    font-weight: 600;
-    color: $text-white;
-  }
-  
-  .slot-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    padding: 8px 12px;
-    font-size: 12px;
-    color: $text-muted;
-    border-top: 1px solid $border-color;
+    gap: 4px;
     
-    &:nth-child(even) {
-      background: color.adjust($input-bg, $alpha: -0.5);
+    b {
+      font-weight: 400;
+      line-height: 1.5;
     }
   }
 }
 
-// Success transition screen - refined styling to match video exactly
+// Slots table - EXACT from images
+.slots-table {
+  margin-top: 12px;
+  
+  .table-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid $border-color;
+    margin-bottom: 8px;
+    
+    span {
+      font-size: 12px;
+      font-weight: 600;
+      color: $text-muted;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      
+      .sort-icon {
+        font-size: 10px;
+        cursor: pointer;
+        
+        &:hover {
+          color: $text-white;
+        }
+      }
+    }
+  }
+  
+  .table-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid color.adjust($border-color, $alpha: -0.5);
+    
+    span {
+      font-size: 12px;
+      color: $text-white;
+    }
+  }
+}
+
+// Success transition screen - EXACT from images
 .success-transition-screen {
   position: absolute;
   inset: 0;
@@ -460,140 +465,168 @@ $input-bg: #171c2a;
   
   .success-content {
     text-align: center;
+    max-width: 600px;
+    padding: 40px;
     
     .success-icon {
-      margin-bottom: 32px;
+      margin-bottom: 30px;
       
       .checkmark-circle {
-        width: 80px;
-        height: 80px;
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(135deg, $success-green, color.adjust($success-green, $lightness: 20%));
         border-radius: 50%;
-        background: $success-green;
-        display: grid;
-        place-items: center;
-        margin: 0 auto 16px;
-        box-shadow: 0 0 20px color.adjust($success-green, $alpha: -0.5);
-        animation: successGlow 2s ease-in-out infinite;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        box-shadow: 0 0 30px color.adjust($success-green, $alpha: -0.3);
+        animation: pulse 2s ease-in-out infinite;
         
         .checkmark {
-          font-size: 32px;
+          font-size: 48px;
           color: $text-white;
-          font-weight: bold;
-          animation: checkmarkAppear 0.5s ease-in-out;
-        }
-      }
-      
-      .glow-dots {
-        display: flex;
-        justify-content: center;
-        gap: 8px;
-        margin-top: 16px;
-        
-        .dot {
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
-          background: $primary-blue;
-          animation: glowPulse 1.5s ease-in-out infinite;
-          
-          &:nth-child(2) { animation-delay: 0.2s; }
-          &:nth-child(3) { animation-delay: 0.4s; }
-          &:nth-child(4) { animation-delay: 0.6s; }
-          &:nth-child(5) { animation-delay: 0.8s; }
-          &:nth-child(6) { animation-delay: 1s; }
+          animation: checkmarkAppear 0.6s ease-out 0.3s both;
         }
       }
     }
     
+    .glow-dots {
+      position: absolute;
+      inset: -20px;
+      pointer-events: none;
+      
+      .dot {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: $primary-blue;
+        border-radius: 50%;
+        animation: dotFloat 3s ease-in-out infinite;
+        
+                 &:nth-child(1) { left: 10%; top: 20%; animation-delay: 0ms; }
+         &:nth-child(2) { left: 80%; top: 30%; animation-delay: 500ms; }
+         &:nth-child(3) { left: 20%; top: 70%; animation-delay: 1000ms; }
+         &:nth-child(4) { left: 90%; top: 60%; animation-delay: 1500ms; }
+         &:nth-child(5) { left: 40%; top: 10%; animation-delay: 2000ms; }
+         &:nth-child(6) { left: 70%; top: 80%; animation-delay: 2500ms; }
+      }
+    }
+    
     .success-title {
-      font-size: 32px;
-      font-weight: 700;
+      font-size: 36px;
+      font-weight: 800;
       color: $text-white;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
+      line-height: 1.2;
+      letter-spacing: 0.5px;
+      animation: fadeInUp 0.8s ease-out;
     }
     
     .success-description {
       font-size: 16px;
       color: $text-muted;
-      margin-bottom: 32px;
       line-height: 1.6;
+      margin-bottom: 40px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fadeInUp 0.8s ease-out;
     }
     
     .success-btn {
-      background: $primary-blue;
+      background: linear-gradient(135deg, $primary-blue, color.adjust($primary-blue, $lightness: 10%));
       color: $text-white;
       border: none;
-      border-radius: 12px;
+      border-radius: 999px;
       padding: 16px 32px;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: all .2s ease;
-      box-shadow: 0 4px 12px color.adjust($primary-blue, $alpha: -0.5);
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 24px rgba(63, 156, 255, 0.3);
+      animation: fadeInUp 0.8s ease-out;
       
       &:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px color.adjust($primary-blue, $alpha: -0.3);
+        box-shadow: 0 12px 32px rgba(63, 156, 255, 0.4);
       }
     }
   }
 }
 
 // Animations
-@keyframes successGlow {
-  0%, 100% {
-    box-shadow: 0 0 20px color.adjust($success-green, $alpha: -0.5);
-  }
-  50% {
-    box-shadow: 0 0 30px color.adjust($success-green, $alpha: -0.3);
-  }
-}
-
-@keyframes checkmarkAppear {
-  0% {
-    transform: scale(0);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-@keyframes glowPulse {
-  0%, 100% {
-    opacity: 0.6;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.2);
-  }
-}
-
-@keyframes typing {
-  0% {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes blink {
   0%, 50% { opacity: 1; }
   51%, 100% { opacity: 0; }
 }
 
-@keyframes fadeInScale {
-  0% {
+@keyframes fadeInUp {
+  from {
     opacity: 0;
-    transform: scale(0.8);
+    transform: translateY(20px);
   }
-  100% {
+  to {
     opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
     transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes checkmarkAppear {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes dotFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-10px) scale(1.2);
+    opacity: 1;
+  }
+}
+
+// Responsive design
+@media (max-width: 1024px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .right-col {
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .content-wrapper {
+    padding: 16px;
+  }
+  
+  .header-card {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+    
+    .left {
+      flex-direction: column;
+      text-align: center;
+    }
   }
 }
