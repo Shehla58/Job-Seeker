@@ -290,6 +290,7 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
   }
 
   onLaunchNow() {
+    console.log('Launch Now clicked - starting transition');
     this.startLoadingTransition();
   }
 
@@ -327,17 +328,22 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
 
   // Transition methods - EXACT timing from video
   startLoadingTransition() {
+    console.log('startLoadingTransition called');
     this.isLoadingTransition = true;
     this.currentLoadingStep = this.loadingSteps[0];
+    console.log('isLoadingTransition set to:', this.isLoadingTransition);
+    console.log('currentLoadingStep set to:', this.currentLoadingStep);
     
     let stepIndex = 0;
     const interval = setInterval(() => {
       stepIndex++;
       if (stepIndex < this.loadingSteps.length) {
         this.currentLoadingStep = this.loadingSteps[stepIndex];
+        console.log('Loading step updated to:', this.currentLoadingStep);
       } else {
         clearInterval(interval);
         setTimeout(() => {
+          console.log('Loading complete, starting launch process');
           this.isLoadingTransition = false;
           this.isLaunching = true;
           this.startLaunchProcess();
@@ -347,14 +353,18 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
   }
 
   startLaunchProcess() {
+    console.log('startLaunchProcess called');
     this.isLaunching = true;
     this.currentLaunchStepIndex = 0;
+    console.log('isLaunching set to:', this.isLaunching);
     
     const interval = setInterval(() => {
       this.currentLaunchStepIndex++;
+      console.log('Launch step index:', this.currentLaunchStepIndex);
       if (this.currentLaunchStepIndex >= this.launchSteps.length) {
         clearInterval(interval);
         setTimeout(() => {
+          console.log('Launch complete, showing success screen');
           this.isLaunching = false;
           this.isSuccess = true;
         }, 1000);

@@ -18,6 +18,8 @@ export class SignUpComponent {
     confirmPassword: ''
   };
 
+  isLoading = false;
+
   constructor(private router: Router) {}
 
   onSubmit(form: any) {
@@ -25,7 +27,14 @@ export class SignUpComponent {
       Object.values(form.controls || {}).forEach((c: any) => c?.markAsTouched?.());
       return;
     }
+    
+    this.isLoading = true;
     console.log('Sign up:', this.model);
-    this.router.navigate(['/sign-in']);
+    
+    // Simulate loading time with attractive loader
+    setTimeout(() => {
+      this.isLoading = false;
+      this.router.navigate(['/req']);
+    }, 2000);
   }
 }

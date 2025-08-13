@@ -16,6 +16,8 @@ export class SignInComponent {
     password: ''
   };
 
+  isLoading = false;
+
   constructor(private router: Router) {}
 
   onSubmit(form: any) {
@@ -24,9 +26,16 @@ export class SignInComponent {
       Object.values(form.controls).forEach((c: any) => c.markAsTouched());
       return;
     }
+    
+    this.isLoading = true;
     // Handle sign in logic
     console.log('Sign in:', this.credentials);
-    // Navigate to dashboard after successful sign in
-    this.router.navigate(['/req']);
+    
+    // Simulate loading time with attractive loader
+    setTimeout(() => {
+      this.isLoading = false;
+      // Navigate to dashboard after successful sign in
+      this.router.navigate(['/req']);
+    }, 2000);
   }
 } 

@@ -122,7 +122,16 @@
             <span class="field-error" *ngIf="confirmCtrl.touched && model.confirmPassword && model.password !== model.confirmPassword">Passwords do not match</span>
           </div>
 
-          <button class="signup-button" type="submit" [disabled]="signupForm.invalid || model.password !== model.confirmPassword">Sign Up</button>
+          <button class="signup-button" 
+                  type="submit" 
+                  [disabled]="signupForm.invalid || model.password !== model.confirmPassword || isLoading"
+                  [class.loading]="isLoading">
+            <div *ngIf="!isLoading">Sign Up</div>
+            <div *ngIf="isLoading" class="loader">
+              <div class="spinner"></div>
+              <span class="text">Creating Account...</span>
+            </div>
+          </button>
         </form>
 
         <div class="signin-link">Already have an account? <a routerLink="/sign-in">Sign In</a></div>

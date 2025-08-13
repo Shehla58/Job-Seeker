@@ -34,7 +34,16 @@
             <span class="field-error" *ngIf="passwordCtrl.invalid && passwordCtrl.touched">Password is required</span>
           </div>
 
-          <button class="signin-button" type="submit" [disabled]="signinForm.invalid">Sign In</button>
+          <button class="signin-button" 
+                  type="submit" 
+                  [disabled]="signinForm.invalid || isLoading"
+                  [class.loading]="isLoading">
+            <div *ngIf="!isLoading">Sign In</div>
+            <div *ngIf="isLoading" class="loader">
+              <div class="spinner"></div>
+              <span class="text">Signing In...</span>
+            </div>
+          </button>
         </form>
 
         <div class="signup-link">Don't have an account? <a routerLink="/sign-up">Sign Up</a></div>
