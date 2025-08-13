@@ -16,590 +16,694 @@ $input-bg: #171c2a;
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :host { font-family: 'Montserrat', sans-serif; color: $text-white; }
 
-// Container - EXACT styling from images
+// Preview Job Component Styles - AWESOME as in video
 .preview-job-container {
+  background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%);
   height: 100%;
   width: 100%;
-  background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%);
   position: relative;
   overflow: hidden;
-}
 
-// Content wrapper - EXACT styling from images
-.content-wrapper {
-  width: 100%;
-  height: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 20px 24px 40px;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  
-  &::-webkit-scrollbar {
-    width: 8px;
-  }
-  
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  
-  &::-webkit-scrollbar-thumb {
-    background: $border-color;
-    border-radius: 4px;
-  }
-  
-  &::-webkit-scrollbar-thumb:hover {
-    background: color.adjust($border-color, $lightness: 10%);
-  }
-}
+  .content-wrapper {
+    padding: 20px 24px 40px;
+    height: 100%;
+    overflow-y: auto;
+    position: relative;
 
-// Breadcrumbs - EXACT from images
-.breadcrumbs {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 24px;
-  font-size: 14px;
-  color: $text-muted;
-  
-  .separator {
-    color: $border-color;
-  }
-  
-  span:last-child {
-    color: $text-white;
-    font-weight: 600;
-  }
-  
-  span:not(.separator):hover {
-    color: color.adjust($text-muted, $lightness: 8%);
-  }
-}
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
 
-// Dark mode toggle - EXACT from images
-.dark-mode-toggle {
-  position: absolute;
-  top: 20px;
-  right: 24px;
-  width: 40px;
-  height: 40px;
-  background: $input-bg;
-  border: 1px solid $border-color;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  
-  &:hover {
-    border-color: $primary-blue;
-    box-shadow: 0 0 0 3px color.adjust($primary-blue, $alpha: -0.8);
-  }
-  
-  .moon-icon {
-    font-size: 16px;
-  }
-}
+    &::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+    }
 
-// Header card - EXACT from images
-.header-card {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 32px;
-  padding: 24px;
-  background: $panel-bg;
-  border: 1px solid $border-color;
-  border-radius: 12px;
-  
-  .left {
+    &::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.5);
+      }
+    }
+  }
+
+  // Breadcrumbs - EXACT from video
+  .breadcrumbs {
     display: flex;
     align-items: center;
-    gap: 16px;
-    
-    .logo {
-      width: 48px;
-      height: 48px;
-      background: $primary-blue;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      font-weight: 700;
-      color: $text-white;
-    }
-    
-    .title-block {
-      .job-title {
-        font-size: 24px;
-        font-weight: 700;
-        color: $text-white;
-        margin-bottom: 4px;
-      }
-      
-      .company-line {
-        font-size: 14px;
-        color: $text-muted;
-      }
+    gap: 8px;
+    margin-bottom: 32px;
+    font-size: 14px;
+    color: $text-muted;
+
+    .separator {
+      color: $border-color;
     }
   }
-  
-  .actions {
+
+  // Dark mode toggle - EXACT from video
+  .dark-mode-toggle {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    background: $panel-bg;
+    border: 1px solid $border-color;
+    border-radius: 8px;
     display: flex;
-    gap: 12px;
-    
-    .btn {
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid transparent;
-      
-      &.secondary {
-        background: transparent;
-        color: $text-muted;
-        border-color: $border-color;
-        
-        &:hover {
-          background: color.adjust($border-color, $alpha: -0.8);
-          color: $text-white;
-        }
-      }
-      
-      &.primary {
-        background: $primary-blue;
-        color: $text-white;
-        
-        &:hover {
-          background: color.adjust($primary-blue, $lightness: 10%);
-        }
-      }
-      
-      &.success {
-        background: $success-green;
-        color: $text-white;
-        
-        &:hover {
-          background: color.adjust($success-green, $lightness: 10%);
-        }
-      }
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    overflow: hidden;
+
+    &:hover {
+      border-color: $primary-blue;
+      box-shadow: 0 0 20px rgba(63, 156, 255, 0.3);
+    }
+
+    .moon-icon {
+      font-size: 18px;
     }
   }
-}
 
-// Main grid - EXACT from images
-.main-grid {
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 24px;
-  flex: 1;
-}
-
-// Left column
-.left-col {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-// Right column
-.right-col {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-// Panel styling - EXACT from images
-.panel {
-  background: $panel-bg;
-  border: 1px solid $border-color;
-  border-radius: 12px;
-  padding: 24px;
-  
-  .panel-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: $text-white;
-    margin-bottom: 20px;
+  // Header card - AWESOME as in video
+  .header-card {
+    background: $panel-bg;
+    border-radius: 16px;
+    border: 1px solid $border-color;
+    padding: 24px;
+    margin-bottom: 32px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    
-    &.with-caret {
-      cursor: pointer;
-      
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .logo {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, $primary-blue, color.adjust($primary-blue, $lightness: 20%));
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        font-weight: 700;
+        color: $text-white;
+        box-shadow: 0 4px 16px rgba(63, 156, 255, 0.3);
+      }
+
+      .title-block {
+        .job-title {
+          font-size: 28px;
+          font-weight: 700;
+          color: $text-white;
+          margin-bottom: 4px;
+        }
+
+        .company-line {
+          font-size: 16px;
+          color: $text-muted;
+        }
+      }
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+
+      .btn {
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+
+        &.secondary {
+          background: transparent;
+          color: $text-muted;
+          border: 1px solid $border-color;
+
+          &:hover {
+            border-color: $primary-blue;
+            color: $primary-blue;
+          }
+        }
+
+        &.primary {
+          background: $primary-blue;
+          color: $text-white;
+
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(63, 156, 255, 0.3);
+          }
+        }
+
+        &.success {
+          background: linear-gradient(135deg, $success-green, color.adjust($success-green, $lightness: 20%));
+          color: $text-white;
+
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.3);
+          }
+        }
+      }
+    }
+  }
+
+  // Main grid - AWESOME as in video
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  // Panel - AWESOME as in video
+  .panel {
+    background: $panel-bg;
+    border-radius: 16px;
+    border: 1px solid $border-color;
+    padding: 24px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+    .panel-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: $text-white;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      &.with-caret {
+        cursor: pointer;
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: $primary-blue;
+        }
+      }
+
       .collapse-btn {
         background: none;
         border: none;
         color: $text-muted;
-        cursor: pointer;
         font-size: 12px;
-        transition: transform 0.2s ease;
-        
-        &:hover {
-          color: $text-white;
-        }
-      }
-    }
-  }
-}
-
-// Paragraph styling - EXACT from images
-.paragraph {
-  font-size: 16px;
-  line-height: 1.6;
-  color: $text-white;
-  margin-bottom: 0;
-  
-  &.typing {
-    .cursor {
-      animation: blink 1s infinite;
-    }
-  }
-}
-
-// Tags styling - EXACT from images
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  
-  .tag {
-    padding: 6px 12px;
-    background: $input-bg;
-    border: 1px solid $border-color;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 500;
-    color: $text-white;
-    
-    &.typing {
-      .cursor {
-        animation: blink 1s infinite;
-      }
-    }
-  }
-}
-
-// Hiring steps - EXACT from images
-.hiring-steps {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
-  
-  .step {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    
-    .bubble {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: $border-color;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      font-weight: 600;
-      color: $text-muted;
-      transition: all 0.3s ease;
-      
-      &.active {
-        background: $primary-blue;
-        color: $text-white;
-        box-shadow: 0 0 10px color.adjust($primary-blue, $alpha: -0.5);
-      }
-    }
-    
-    .label {
-      font-size: 12px;
-      color: $text-muted;
-      text-align: center;
-      white-space: nowrap;
-    }
-    
-    .connector {
-      width: 40px;
-      height: 2px;
-      background: $border-color;
-      margin: 0 8px;
-    }
-  }
-}
-
-// Hiring details - EXACT from images
-.hiring-details {
-  border-top: 1px solid $border-color;
-  padding-top: 20px;
-  
-  .subpanel {
-    background: $input-bg;
-    border: 1px solid $border-color;
-    border-radius: 8px;
-    padding: 16px;
-    margin-bottom: 16px;
-    
-    .sub-title {
-      font-size: 16px;
-      font-weight: 600;
-      color: $text-white;
-      margin-bottom: 12px;
-    }
-  }
-}
-
-// Key-value pairs - EXACT from images
-.kv {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-  
-  span {
-    font-size: 14px;
-    color: $text-muted;
-  }
-  
-  b {
-    font-size: 14px;
-    font-weight: 600;
-    color: $text-white;
-    
-    &.status {
-      &.active {
-        color: $success-green;
-      }
-    }
-    
-    .pdf-icon, .download-icon {
-      margin-left: 8px;
-      cursor: pointer;
-      
-      &:hover {
-        opacity: 0.8;
-      }
-    }
-  }
-  
-  &.column {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    
-    b {
-      font-weight: 400;
-      line-height: 1.5;
-    }
-  }
-}
-
-// Slots table - EXACT from images
-.slots-table {
-  margin-top: 12px;
-  
-  .table-header {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 12px;
-    padding: 8px 0;
-    border-bottom: 1px solid $border-color;
-    margin-bottom: 8px;
-    
-    span {
-      font-size: 12px;
-      font-weight: 600;
-      color: $text-muted;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      
-      .sort-icon {
-        font-size: 10px;
         cursor: pointer;
-        
-        &:hover {
-          color: $text-white;
-        }
+        transition: transform 0.3s ease;
+      }
+    }
+
+    .paragraph {
+      font-size: 16px;
+      line-height: 1.6;
+      color: $text-white;
+      margin-bottom: 16px;
+      white-space: pre-wrap;
+      min-height: 24px; // Ensure consistent height during animation
+
+      &.typing {
+        border-right: 2px solid $primary-blue;
+        animation: blink 1s infinite;
+        position: relative;
+      }
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 32px; // Ensure consistent height during animation
+
+      .tag {
+        background: linear-gradient(135deg, $primary-blue, color.adjust($primary-blue, $lightness: 20%));
+        color: $text-white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 500;
+        box-shadow: 0 2px 8px rgba(63, 156, 255, 0.3);
+        animation: tagAppear 0.4s ease-out;
+        transform-origin: center;
       }
     }
   }
-  
-  .table-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 12px;
-    padding: 8px 0;
-    border-bottom: 1px solid color.adjust($border-color, $alpha: -0.5);
-    
-    span {
-      font-size: 12px;
-      color: $text-white;
-    }
-  }
-}
 
-// Success transition screen - EXACT from images
-.success-transition-screen {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  
-  .success-content {
-    text-align: center;
-    max-width: 600px;
-    padding: 40px;
-    
-    .success-icon {
-      margin-bottom: 30px;
-      
-      .checkmark-circle {
-        width: 120px;
-        height: 120px;
-        background: linear-gradient(135deg, $success-green, color.adjust($success-green, $lightness: 20%));
+  // Hiring steps - AWESOME as in video
+  .hiring-steps {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+
+      .bubble {
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
+        background: $border-color;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin: 0 auto;
-        box-shadow: 0 0 30px color.adjust($success-green, $alpha: -0.3);
-        animation: pulse 2s ease-in-out infinite;
-        
-        .checkmark {
-          font-size: 48px;
+        font-weight: 700;
+        color: $text-muted;
+        transition: all 0.3s ease;
+
+        &.active {
+          background: $primary-blue;
           color: $text-white;
-          animation: checkmarkAppear 0.6s ease-out 0.3s both;
+          box-shadow: 0 0 20px rgba(63, 156, 255, 0.4);
+          animation: pulse 2s ease-in-out infinite;
+        }
+      }
+
+      .label {
+        font-size: 12px;
+        color: $text-muted;
+        text-align: center;
+      }
+
+      .connector {
+        width: 100%;
+        height: 2px;
+        background: $border-color;
+        margin-top: 8px;
+      }
+    }
+  }
+
+  // Hiring details - AWESOME as in video
+  .hiring-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .subpanel {
+      background: color.adjust($panel-bg, $lightness: 2%);
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid $border-color;
+
+      .sub-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: $text-white;
+        margin-bottom: 12px;
+      }
+
+      .kv {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+        font-size: 14px;
+
+        span {
+          color: $text-muted;
+        }
+
+        b {
+          color: $text-white;
+          font-weight: 600;
+        }
+
+        &.column {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 4px;
+        }
+      }
+
+      .slots-table {
+        margin-top: 12px;
+
+        .table-header {
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr;
+          gap: 12px;
+          padding: 8px 0;
+          border-bottom: 1px solid $border-color;
+          font-size: 12px;
+          color: $text-muted;
+          font-weight: 600;
+        }
+
+        .table-row {
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr;
+          gap: 12px;
+          padding: 8px 0;
+          font-size: 14px;
+          color: $text-white;
         }
       }
     }
-    
-    .glow-dots {
-      position: absolute;
-      inset: -20px;
-      pointer-events: none;
-      
-      .dot {
-        position: absolute;
-        width: 4px;
-        height: 4px;
-        background: $primary-blue;
+  }
+
+  // Success transition screen - AWESOME as in video
+  .success-transition-screen {
+    position: fixed;
+    top: 0;
+    left: 280px; // Keep sidebar visible
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeInScale 0.8s ease-out;
+    overflow: hidden;
+
+    .success-content {
+      text-align: center;
+      max-width: 600px;
+      padding: 40px;
+      animation: contentSlideIn 1s ease-out 0.3s both;
+      position: relative;
+      z-index: 2;
+
+      .checkmark-circle {
+        width: 120px;
+        height: 120px;
         border-radius: 50%;
-        animation: dotFloat 3s ease-in-out infinite;
-        
-                 &:nth-child(1) { left: 10%; top: 20%; animation-delay: 0ms; }
-         &:nth-child(2) { left: 80%; top: 30%; animation-delay: 500ms; }
-         &:nth-child(3) { left: 20%; top: 70%; animation-delay: 1000ms; }
-         &:nth-child(4) { left: 90%; top: 60%; animation-delay: 1500ms; }
-         &:nth-child(5) { left: 40%; top: 10%; animation-delay: 2000ms; }
-         &:nth-child(6) { left: 70%; top: 80%; animation-delay: 2500ms; }
+        background: linear-gradient(135deg, $primary-blue, color.adjust($primary-blue, $lightness: 20%));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 40px;
+        animation: checkmarkAppear 1.2s ease-out 0.8s both;
+        box-shadow: 0 0 40px rgba(63, 156, 255, 0.5);
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: -50%;
+          left: -50%;
+          width: 200%;
+          height: 200%;
+          background: radial-gradient(circle, rgba(63, 156, 255, 0.3) 0%, transparent 70%);
+          animation: pulseRing 2s ease-in-out infinite;
+        }
+
+        .checkmark {
+          width: 50px;
+          height: 50px;
+          border: 4px solid white;
+          border-top: none;
+          border-left: none;
+          transform: rotate(45deg);
+          animation: checkmarkDraw 1s ease-out 1.2s both;
+          position: relative;
+          z-index: 2;
+        }
       }
-    }
-    
-    .success-title {
-      font-size: 36px;
-      font-weight: 800;
-      color: $text-white;
-      margin-bottom: 20px;
-      line-height: 1.2;
-      letter-spacing: 0.5px;
-      animation: fadeInUp 0.8s ease-out;
-    }
-    
-    .success-description {
-      font-size: 16px;
-      color: $text-muted;
-      line-height: 1.6;
-      margin-bottom: 40px;
-      max-width: 500px;
-      margin-left: auto;
-      margin-right: auto;
-      animation: fadeInUp 0.8s ease-out;
-    }
-    
-    .success-btn {
-      background: linear-gradient(135deg, $primary-blue, color.adjust($primary-blue, $lightness: 10%));
-      color: $text-white;
-      border: none;
-      border-radius: 999px;
-      padding: 16px 32px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      box-shadow: 0 8px 24px rgba(63, 156, 255, 0.3);
-      animation: fadeInUp 0.8s ease-out;
-      
-      &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 12px 32px rgba(63, 156, 255, 0.4);
+
+      h2 {
+        font-size: 42px;
+        font-weight: 800;
+        color: $text-white;
+        margin-bottom: 20px;
+        letter-spacing: -0.5px;
+        animation: titleGlow 2s ease-in-out infinite;
+      }
+
+      p {
+        font-size: 18px;
+        color: $text-muted;
+        margin-bottom: 40px;
+        line-height: 1.6;
+        animation: fadeInUp 0.8s ease-out 0.6s both;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .start-hiring-btn {
+        background: linear-gradient(135deg, $primary-blue, color.adjust($primary-blue, $lightness: -10%));
+        color: $text-white;
+        border: none;
+        border-radius: 12px;
+        padding: 16px 32px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 auto;
+        animation: fadeInUp 0.8s ease-out 1s both;
+        box-shadow: 0 8px 25px rgba(63, 156, 255, 0.3);
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+          transition: left 0.5s;
+        }
+
+        &:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 12px 35px rgba(63, 156, 255, 0.4);
+
+          &::before {
+            left: 100%;
+          }
+        }
+
+        .arrow-icon {
+          font-size: 20px;
+          font-weight: bold;
+        }
+      }
+
+      .sprinkling-dots {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+
+        .dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          background: linear-gradient(135deg, $primary-blue, color.adjust($primary-blue, $lightness: 30%));
+          border-radius: 50%;
+          animation: sprinkleFloat 4s ease-in-out infinite;
+          box-shadow: 0 0 8px rgba(63, 156, 255, 0.6);
+
+          // Position dots in a sprinkling pattern across the entire screen
+          &:nth-child(1) { top: 5%; left: 10%; animation-delay: 0s; }
+          &:nth-child(2) { top: 15%; left: 85%; animation-delay: 0.2s; }
+          &:nth-child(3) { top: 25%; left: 20%; animation-delay: 0.4s; }
+          &:nth-child(4) { top: 35%; left: 80%; animation-delay: 0.6s; }
+          &:nth-child(5) { top: 45%; left: 15%; animation-delay: 0.8s; }
+          &:nth-child(6) { top: 55%; left: 90%; animation-delay: 1s; }
+          &:nth-child(7) { top: 65%; left: 25%; animation-delay: 1.2s; }
+          &:nth-child(8) { top: 75%; left: 75%; animation-delay: 1.4s; }
+          &:nth-child(9) { top: 85%; left: 30%; animation-delay: 1.6s; }
+          &:nth-child(10) { top: 95%; left: 70%; animation-delay: 1.8s; }
+          &:nth-child(11) { top: 10%; left: 50%; animation-delay: 0.1s; }
+          &:nth-child(12) { top: 20%; left: 35%; animation-delay: 0.3s; }
+          &:nth-child(13) { top: 30%; left: 65%; animation-delay: 0.5s; }
+          &:nth-child(14) { top: 40%; left: 45%; animation-delay: 0.7s; }
+          &:nth-child(15) { top: 50%; left: 55%; animation-delay: 0.9s; }
+          &:nth-child(16) { top: 60%; left: 40%; animation-delay: 1.1s; }
+          &:nth-child(17) { top: 70%; left: 60%; animation-delay: 1.3s; }
+          &:nth-child(18) { top: 80%; left: 50%; animation-delay: 1.5s; }
+          &:nth-child(19) { top: 90%; left: 35%; animation-delay: 1.7s; }
+          &:nth-child(20) { top: 5%; left: 70%; animation-delay: 1.9s; }
+        }
       }
     }
   }
 }
 
-// Animations
-@keyframes blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
-}
-
-@keyframes fadeInUp {
-  from {
+// Animations - EXACT from video
+@keyframes fadeInScale {
+  0% {
     opacity: 0;
-    transform: translateY(20px);
+    transform: scale(0.9);
   }
-  to {
+  100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(1);
+  }
+}
+
+@keyframes titleGlow {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(63, 156, 255, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 40px rgba(63, 156, 255, 0.6);
+  }
+}
+
+@keyframes blink {
+  0%, 50% {
+    border-color: $primary-blue;
+  }
+  51%, 100% {
+    border-color: transparent;
+  }
+}
+
+@keyframes tagAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
   }
 }
 
 @keyframes pulse {
   0%, 100% {
     transform: scale(1);
+    box-shadow: 0 0 20px rgba(63, 156, 255, 0.4);
   }
   50% {
-    transform: scale(1.05);
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(63, 156, 255, 0.6);
   }
 }
 
 @keyframes checkmarkAppear {
-  from {
-    transform: scale(0);
+  0% {
     opacity: 0;
+    transform: scale(0);
   }
-  to {
+  100% {
+    opacity: 1;
     transform: scale(1);
+  }
+}
+
+@keyframes checkmarkDraw {
+  0% {
+    opacity: 0;
+    transform: rotate(45deg) scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(45deg) scale(1);
+  }
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.2);
     opacity: 1;
   }
 }
 
-@keyframes dotFloat {
-  0%, 100% {
+@keyframes sprinkleFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0);
+  }
+  20% {
+    opacity: 1;
     transform: translateY(0) scale(1);
-    opacity: 0.6;
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.8);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
   }
   50% {
-    transform: translateY(-10px) scale(1.2);
+    transform: scale(1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+}
+
+@keyframes contentSlideIn {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
     opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

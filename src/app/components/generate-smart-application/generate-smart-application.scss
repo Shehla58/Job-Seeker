@@ -168,6 +168,8 @@ body {
 ::-webkit-scrollbar-thumb { background: $border-color; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: color.adjust($border-color, $lightness: 10%); }
 
+
+
 // Responsive
 @media (max-width: 1200px) {
   .panels-container { flex-direction: column; }

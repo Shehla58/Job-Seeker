@@ -181,46 +181,52 @@ $tag-border: rgba(63, 156, 255, 0.35);
   
   .success-content {
     text-align: center;
+    max-width: 600px;
+    padding: 40px;
     
     .success-icon {
-      margin-bottom: 32px;
+      margin-bottom: 30px;
       
       .checkmark-circle {
-        width: 80px;
-        height: 80px;
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(135deg, $success-green, color.adjust($success-green, $lightness: 20%));
         border-radius: 50%;
-        background: $success-green;
-        display: grid;
-        place-items: center;
-        margin: 0 auto 16px;
-        box-shadow: 0 0 20px color.adjust($success-green, $alpha: -0.5);
-        animation: successGlow 2s ease-in-out infinite;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        box-shadow: 0 0 30px color.adjust($success-green, $alpha: -0.3);
+        animation: pulse 2s ease-in-out infinite;
         
         .checkmark {
-          font-size: 32px;
+          font-size: 48px;
           color: $text-white;
           font-weight: bold;
-          animation: checkmarkAppear 0.5s ease-in-out;
+          animation: checkmarkAppear 0.6s ease-out 0.3s both;
         }
       }
     }
     
     .success-title {
-      font-size: 32px;
-      font-weight: 700;
+      font-size: 42px;
+      font-weight: 800;
       color: $text-white;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      animation: fadeInUp 0.8s ease-out 0.5s both;
     }
     
     .success-description {
-      font-size: 16px;
+      font-size: 18px;
       color: $text-muted;
-      margin-bottom: 32px;
+      margin-bottom: 40px;
       line-height: 1.6;
+      animation: fadeInUp 0.8s ease-out 0.7s both;
     }
     
     .next-btn {
-      background: $primary-blue;
+      background: linear-gradient(135deg, $primary-blue, color.adjust($primary-blue, $lightness: 10%));
       color: $text-white;
       border: none;
       border-radius: 12px;
@@ -228,16 +234,21 @@ $tag-border: rgba(63, 156, 255, 0.35);
       font-size: 16px;
       font-weight: 600;
       cursor: pointer;
-      transition: all .2s ease;
-      box-shadow: 0 4px 12px color.adjust($primary-blue, $alpha: -0.5);
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 24px rgba(63, 156, 255, 0.3);
       display: flex;
       align-items: center;
       gap: 8px;
       margin: 0 auto;
+      animation: fadeInUp 0.8s ease-out 0.9s both;
       
       &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px color.adjust($primary-blue, $alpha: -0.3);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 32px rgba(63, 156, 255, 0.4);
+      }
+      
+      &:active {
+        transform: translateY(-1px);
       }
     }
   }
@@ -314,6 +325,7 @@ input[type='text'], input[type='number'], select, textarea {
   
   &::placeholder {
     color: $text-muted;
+    opacity: 0.7;
   }
 }
 
@@ -355,6 +367,12 @@ textarea {
     font-size: 14px;
     color: $primary-blue;
     font-weight: 500;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      background: color.adjust($primary-blue, $alpha: -0.8);
+      border-color: color.adjust($primary-blue, $alpha: -0.7);
+    }
     
     .remove-btn {
       cursor: pointer;
@@ -393,9 +411,17 @@ textarea {
     font-weight: bold;
     cursor: pointer;
     transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     
     &:hover {
       background: color.adjust($primary-blue, $lightness: 10%);
+      transform: translateY(-50%) scale(1.05);
+    }
+    
+    &:active {
+      transform: translateY(-50%) scale(0.95);
     }
   }
 }
@@ -518,7 +544,7 @@ textarea {
   }
   
   input:checked + .toggle-label {
-    background-color: $primary-blue;
+    background-color: $success-green;
   }
   
   input:checked + .toggle-label:before {
@@ -536,6 +562,12 @@ textarea {
     background: $input-bg;
     border: 1px solid $border-color;
     border-radius: 8px;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      border-color: color.adjust($border-color, $lightness: 10%);
+      background: color.adjust($input-bg, $lightness: 2%);
+    }
     
     .file-icon {
       font-size: 24px;
@@ -570,6 +602,7 @@ textarea {
       &:hover {
         background: $primary-blue;
         border-color: $primary-blue;
+        transform: translateY(-1px);
       }
     }
   }
@@ -649,6 +682,10 @@ textarea {
           left: 100%;
         }
       }
+      
+      &:active {
+        transform: translateY(0);
+      }
     }
   }
 }
@@ -717,6 +754,26 @@ textarea {
   100% {
     transform: scale(1);
     opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
   }
 }
 

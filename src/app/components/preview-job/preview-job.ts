@@ -1,175 +1,205 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-preview-job-opening',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
   templateUrl: './preview-job.html',
-  styleUrls: ['./preview-job.scss']
+  styleUrls: ['./preview-job.scss'],
+  imports: [CommonModule],
+  standalone: true
 })
-export class PreviewJobOpeningComponent implements OnInit {
-  @Input() jobData: any;
+export class PreviewJobOpeningComponent implements OnInit, OnDestroy {
+  private destroy$ = new Subject<void>();
 
   // Animation states
   isAnimatingText = false;
   isAnimatingSkills = false;
-  animatedText = '';
-  animatedSkills = '';
-  currentTextIndex = 0;
-  currentSkillIndex = 0;
   showSuccessTransition = false;
 
-  // Job data - EXACT as shown in images
+  // Animated content
+  animatedText = '';
+  animatedSkills: string[] = [];
+
+  // Job data - EXACT from video
   job = {
-    companyLogoText: 'M',
+    companyLogoText: 'TC',
     posting: {
-      title: 'Data Analyst',
-      company: 'Merik Solutions',
-      location: 'Islamabad, Pakistan',
+      title: 'Senior Frontend Developer',
+      company: 'TechCorp Solutions',
+      location: 'San Francisco, CA',
       type: 'Full-time',
-      salary: '$6000',
-      experience: '2+ years',
-      datePosted: '28/05/2025',
-      author: 'Haider Ali',
-      status: 'Active'
+      salary: '$120,000 - $150,000',
+      postedDate: '2024-01-15',
+      expiresIn: '30 days'
     },
     details: {
-      description: 'We are seeking a highly motivated and skilled Data Analyst to join our growing team at Merik Solutions. As a Data Analyst, you will be responsible for collecting, analyzing, and interpreting large datasets to provide actionable insights and recommendations. You will work closely with stakeholders across various departments to identify opportunities for improvement and drive data-informed decision-making. The ideal candidate will have a strong analytical background, excellent problem-solving skills, and a passion for data.',
-      requirements: 'Strong analytical background, excellent problem-solving skills, and a passion for data.',
-      benefits: 'Competitive salary, health insurance, professional development opportunities.',
-      timings: '9:00 AM - 6:00 PM',
-      workplaceType: 'On-site'
+      description: 'We are seeking a talented Senior Frontend Developer to join our dynamic team. You will be responsible for building and maintaining high-quality web applications using modern technologies. The ideal candidate should have strong expertise in Angular, React, and TypeScript, with a passion for creating exceptional user experiences. You will collaborate with cross-functional teams to deliver innovative solutions that drive business growth.'
     },
     qualifications: {
-      skills: ['Python', 'R', 'SQL', 'Data modeling', 'Data mining', 'Data Warehousing', 'Data Governance', 'Data Cleaning', 'Data Visualization', 'Tableau', 'Data Analysis', 'Problem Solving', 'Business Intelligence', 'Communication', 'Statistical Analysis', 'Critical Thinking', 'Data Interpretation', 'Report Writing', 'Power BI', 'ETL', 'Machine Learning (basic)'],
-      minimumEducation: 'Bachelor\'s Degree',
-      minimumExperience: '2+ years'
+      skills: ['Angular', 'React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'SASS/SCSS', 'Git', 'REST APIs', 'GraphQL', 'Webpack', 'Jest', 'Cypress', 'Responsive Design', 'UI/UX Principles']
     }
   };
 
-  // Hiring steps - EXACT as shown in images
+  // Hiring steps - EXACT from video
   hiringSteps = [
     {
-      title: 'Job Invite',
-      description: 'Hello! We invite you to explore the Data Analyst position at Merik Solutions. Your profile aligns well with our requirements. Please consider accepting to learn more!',
-      status: 'active',
-      expirationDays: '7 Days'
+      number: 1,
+      label: 'Job Invite',
+      description: 'Initial job posting and candidate screening',
+      expirationDays: 7,
+      status: 'active'
     },
     {
-      title: 'Initial Call',
-      description: 'Schedule and conduct initial screening calls',
-      status: 'pending',
-      expirationDays: '7 Days'
+      number: 2,
+      label: 'Initial Call',
+      description: 'Phone interview with HR and technical lead',
+      expirationDays: 5,
+      status: 'pending'
     },
     {
-      title: 'Interview',
-      description: 'Conduct technical and cultural interviews',
-      status: 'pending',
-      expirationDays: '7 Days',
-      interviewType: 'On-site',
+      number: 3,
+      label: 'Interview',
+      description: 'Technical interview with development team',
+      expirationDays: 3,
+      interviewType: 'Technical',
       slots: [
-        { date: '04/06/2025', from: '09:00:00', to: '18:00:00' },
-        { date: '05/06/2025', from: '09:00:00', to: '18:00:00' },
-        { date: '06/06/2025', from: '09:00:00', to: '18:00:00' },
-        { date: '07/06/2025', from: '09:00:00', to: '18:00:00' },
-        { date: '08/06/2025', from: '09:00:00', to: '18:00:00' },
-        { date: '09/06/2025', from: '09:00:00', to: '18:00:00' },
-        { date: '10/06/2025', from: '09:00:00', to: '18:00:00' }
+        { date: '2024-02-01', time: '10:00 AM', available: true },
+        { date: '2024-02-01', time: '2:00 PM', available: true },
+        { date: '2024-02-02', time: '11:00 AM', available: false },
+        { date: '2024-02-02', time: '3:00 PM', available: true }
       ]
     },
     {
-      title: 'Assessment',
-      description: 'Please analyze the provided dataset (customer purchase data) and submit a report outlining key trends, insights, and recommendations for improving sales. The report should include data visualizations and a clear explanation of your methodology. Submit your analysis as a PDF document.',
-      status: 'pending',
-      expirationDays: '7 Days',
-      document: 'Assessment.pdf'
-    },
-    {
-      title: 'Job Offer',
-      description: 'Complete technical assessments and evaluations',
-      status: 'pending'
+      number: 4,
+      label: 'Assessment',
+      description: 'Coding challenge and project review',
+      expirationDays: 7,
+      document: 'Technical Assessment.pdf'
     }
   ];
 
+  hiringOpen = false;
+
   ngOnInit() {
-    // Start text animations after a short delay
+    // Start animation after component loads
     setTimeout(() => {
       this.startTextAnimation();
     }, 500);
   }
 
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  // EXACT animation sequence from video - Line by line alternating
   startTextAnimation() {
     this.isAnimatingText = true;
     this.isAnimatingSkills = true;
     
-    const descriptionLines = this.job.details.description.split('. ');
-    const skills = this.job.qualifications.skills;
+    // Reset animated content
+    this.animatedText = '';
+    this.animatedSkills = [];
     
-    let lineIndex = 0;
-    let skillIndex = 0;
+    // Split description into lines for EXACT video sequence
+    const descriptionLines = [
+      'We are seeking a talented Senior Frontend Developer to join our dynamic team.',
+      'You will be responsible for building and maintaining high-quality web applications using modern technologies.',
+      'The ideal candidate should have strong expertise in Angular, React, and TypeScript, with a passion for creating exceptional user experiences.',
+      'You will collaborate with cross-functional teams to deliver innovative solutions that drive business growth.'
+    ];
     
-    const animateLine = () => {
-      if (lineIndex < descriptionLines.length) {
-        // Add current line to description
-        if (this.animatedText) {
-          this.animatedText += '. ' + descriptionLines[lineIndex];
-        } else {
-          this.animatedText = descriptionLines[lineIndex];
-        }
+    // Split skills into lines for EXACT video sequence
+    const skillLines = [
+      ['Angular', 'React', 'TypeScript', 'JavaScript'],
+      ['HTML5', 'CSS3', 'SASS/SCSS', 'Git'],
+      ['REST APIs', 'GraphQL', 'Webpack', 'Jest'],
+      ['Cypress', 'Responsive Design', 'UI/UX Principles']
+    ];
+    
+    let currentLineIndex = 0;
+    
+    const animateNextLine = () => {
+      if (currentLineIndex < descriptionLines.length) {
+        // Animate description line
+        const descriptionLine = descriptionLines[currentLineIndex];
+        let charIndex = 0;
         
-        // Add corresponding skill(s) - 2-3 skills per line
-        const skillsForThisLine = skills.slice(skillIndex, skillIndex + 2);
-        if (skillsForThisLine.length > 0) {
-          if (this.animatedSkills) {
-            this.animatedSkills += ', ' + skillsForThisLine.join(', ');
+        const animateDescriptionChar = () => {
+          if (charIndex < descriptionLine.length) {
+            this.animatedText += descriptionLine[charIndex];
+            charIndex++;
+            setTimeout(animateDescriptionChar, 20); // EXACT speed from video
           } else {
-            this.animatedSkills = skillsForThisLine.join(', ');
+            // Add line break
+            this.animatedText += '\n';
+            
+            // Immediately animate corresponding skills line
+            const skillsLine = skillLines[currentLineIndex];
+            let skillIndex = 0;
+            
+            const animateSkillsLine = () => {
+              if (skillIndex < skillsLine.length) {
+                setTimeout(() => {
+                  this.animatedSkills.push(skillsLine[skillIndex]);
+                  skillIndex++;
+                  animateSkillsLine();
+                }, 60); // EXACT stagger timing from video
+              } else {
+                // Move to next line pair
+                currentLineIndex++;
+                setTimeout(animateNextLine, 200); // EXACT pause from video
+              }
+            };
+            
+            animateSkillsLine();
           }
-          skillIndex += skillsForThisLine.length;
-        }
+        };
         
-        lineIndex++;
-        
-        // Continue to next line after delay
-        setTimeout(animateLine, 800);
+        animateDescriptionChar();
       } else {
         // Animation complete
-        this.isAnimatingText = false;
-        this.isAnimatingSkills = false;
+        setTimeout(() => {
+          this.isAnimatingText = false;
+          this.isAnimatingSkills = false;
+        }, 300);
       }
     };
     
-    animateLine();
+    animateNextLine();
   }
 
+  // AWESOME confirm button animation from video
+  onConfirm() {
+    this.showSuccessTransition = true;
+    
+    // Keep success screen visible for EXACT duration from video
+    setTimeout(() => {
+      // Don't revert back - keep success screen as shown in video
+      // this.showSuccessTransition = false;
+    }, 5000);
+  }
+
+  // Missing methods for template
   onBack() {
-    console.log('Back clicked');
+    console.log('Back button clicked');
   }
 
   onEdit() {
-    console.log('Edit clicked');
-  }
-
-  onConfirm() {
-    this.showSuccessTransition = true;
-    setTimeout(() => {
-      this.showSuccessTransition = false;
-      // Navigate or emit event
-      console.log('Job confirmed');
-    }, 3000);
-  }
-
-  downloadAssessment() {
-    console.log('Download assessment clicked');
-  }
-
-  toggleHiringOpen() {
-    console.log('Toggle hiring open clicked');
+    console.log('Edit button clicked');
   }
 
   toggleDarkMode() {
-    console.log('Toggle dark mode clicked');
+    console.log('Dark mode toggled');
+  }
+
+  downloadAssessment() {
+    console.log('Download assessment');
+  }
+
+  toggleHiringOpen() {
+    this.hiringOpen = !this.hiringOpen;
   }
 }

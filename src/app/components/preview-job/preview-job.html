@@ -4,24 +4,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
 
 <div class="preview-job-container">
-  <!-- Success Transition Screen -->
+  <!-- Success transition screen - AWESOME as in video -->
   <div class="success-transition-screen" *ngIf="showSuccessTransition">
     <div class="success-content">
-      <div class="success-icon">
-        <div class="checkmark-circle">
-          <span class="checkmark">✓</span>
-        </div>
+      <div class="checkmark-circle">
+        <div class="checkmark"></div>
       </div>
-      <div class="glow-dots">
-        <div class="dot" *ngFor="let i of [1,2,3,4,5,6]"></div>
-      </div>
-      <h1 class="success-title">Job Opening Created Successfully!</h1>
-      <p class="success-description">
-        Your job opening has been created and is now live. You can manage it from your dashboard.
-      </p>
-      <button class="success-btn" (click)="onBack()">
-        View Dashboard
+      
+      <h2>Your Job Opening is now Live!</h2>
+      <p>Start hiring with Talent Hunt — find the right candidates instantly and track applications with ease. Happy Hiring!</p>
+      
+      <button class="start-hiring-btn">
+        <span>Start Hiring Now</span>
+        <i class="arrow-icon">→</i>
       </button>
+      
+      <div class="sprinkling-dots">
+        <div class="dot" *ngFor="let dot of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]"></div>
+      </div>
     </div>
   </div>
 
@@ -43,10 +43,10 @@
     <!-- Header Card -->
     <div class="header-card">
       <div class="left">
-        <div class="logo">{{ job.companyLogoText }}</div>
+        <div class="logo">K</div>
         <div class="title-block">
-          <h1 class="job-title">{{ job.posting.title }}</h1>
-          <p class="company-line">{{ job.posting.company }} • {{ job.posting.location }}</p>
+          <h1 class="job-title">Data Analyst</h1>
+          <p class="company-line">Merik Solutions • Islamabad, Pakistan</p>
         </div>
       </div>
       <div class="actions">
@@ -72,8 +72,7 @@
         <div class="panel">
           <div class="panel-title">Job Description</div>
           <p class="paragraph" [class.typing]="isAnimatingText">
-            {{ isAnimatingText ? animatedText : job.details.description }}
-            <span class="cursor" *ngIf="isAnimatingText">|</span>
+            {{ animatedText }}<span class="cursor" *ngIf="isAnimatingText">|</span>
           </p>
         </div>
 
@@ -81,9 +80,7 @@
         <div class="panel">
           <div class="panel-title">Skills</div>
           <div class="tags" [class.typing]="isAnimatingSkills">
-            <span class="tag" *ngFor="let skill of (isAnimatingSkills ? animatedSkills.split(', ') : job.qualifications.skills)">
-              {{ skill }}
-            </span>
+            <span class="tag" *ngFor="let skill of animatedSkills">{{ skill }}</span>
             <span class="cursor" *ngIf="isAnimatingSkills">|</span>
           </div>
         </div>
@@ -95,49 +92,66 @@
             <button class="collapse-btn">▼</button>
           </div>
           <div class="hiring-steps">
-            <div class="step" *ngFor="let step of hiringSteps; let last = last">
-              <div class="bubble" [class.active]="step.status === 'active'">
-                {{ hiringSteps.indexOf(step) + 1 }}
-              </div>
-              <div class="label">{{ step.title }}</div>
-              <div class="connector" *ngIf="!last"></div>
+            <div class="step">
+              <div class="bubble active">1</div>
+              <div class="label">Job Invite</div>
+              <div class="connector"></div>
+            </div>
+            <div class="step">
+              <div class="bubble">2</div>
+              <div class="label">Initial Call</div>
+              <div class="connector"></div>
+            </div>
+            <div class="step">
+              <div class="bubble">3</div>
+              <div class="label">Interview</div>
+              <div class="connector"></div>
+            </div>
+            <div class="step">
+              <div class="bubble">4</div>
+              <div class="label">Assessment</div>
+              <div class="connector"></div>
+            </div>
+            <div class="step">
+              <div class="bubble">5</div>
+              <div class="label">Job Offer</div>
             </div>
           </div>
           
           <!-- Hiring Details -->
           <div class="hiring-details">
             <!-- Job Invite -->
-            <div class="subpanel" *ngIf="hiringSteps[0]">
-              <div class="sub-title">{{ hiringSteps[0].title }}</div>
+            <div class="subpanel">
+              <div class="sub-title">Job Invite</div>
               <div class="kv">
                 <span>Expiration Days</span>
-                <b>{{ hiringSteps[0].expirationDays }}</b>
+                <b>7 Days</b>
               </div>
               <div class="kv column">
                 <span>Description</span>
-                <b>{{ hiringSteps[0].description }}</b>
+                <b>Hello! We invite you to explore the Data Analyst position at Merik Solutions. Your profile aligns well with our requirements. Please consider accepting to learn more!</b>
               </div>
             </div>
 
             <!-- Initial Call -->
-            <div class="subpanel" *ngIf="hiringSteps[1]">
-              <div class="sub-title">{{ hiringSteps[1].title }}</div>
+            <div class="subpanel">
+              <div class="sub-title">Initial Call</div>
               <div class="kv">
                 <span>Expiration Days</span>
-                <b>{{ hiringSteps[1].expirationDays }}</b>
+                <b>7 Days</b>
               </div>
             </div>
 
             <!-- Interview -->
-            <div class="subpanel" *ngIf="hiringSteps[2]">
-              <div class="sub-title">{{ hiringSteps[2].title }}</div>
+            <div class="subpanel">
+              <div class="sub-title">Interview</div>
               <div class="kv">
                 <span>Expiration Days</span>
-                <b>{{ hiringSteps[2].expirationDays }}</b>
+                <b>7 Days</b>
               </div>
               <div class="kv">
                 <span>Interview Type</span>
-                <b>{{ hiringSteps[2].interviewType }}</b>
+                <b>On-site</b>
               </div>
               <div class="kv column">
                 <span>Interview slots</span>
@@ -148,32 +162,62 @@
                   <span>From <i class="sort-icon">↕</i></span>
                   <span>To <i class="sort-icon">↕</i></span>
                 </div>
-                <div class="table-row" *ngFor="let slot of hiringSteps[2].slots">
-                  <span>{{ slot.date }}</span>
-                  <span>{{ slot.from }}</span>
-                  <span>{{ slot.to }}</span>
+                <div class="table-row">
+                  <span>04/06/2025</span>
+                  <span>09:00:00</span>
+                  <span>18:00:00</span>
+                </div>
+                <div class="table-row">
+                  <span>05/06/2025</span>
+                  <span>09:00:00</span>
+                  <span>18:00:00</span>
+                </div>
+                <div class="table-row">
+                  <span>06/06/2025</span>
+                  <span>09:00:00</span>
+                  <span>18:00:00</span>
+                </div>
+                <div class="table-row">
+                  <span>07/06/2025</span>
+                  <span>09:00:00</span>
+                  <span>18:00:00</span>
+                </div>
+                <div class="table-row">
+                  <span>08/06/2025</span>
+                  <span>09:00:00</span>
+                  <span>18:00:00</span>
+                </div>
+                <div class="table-row">
+                  <span>09/06/2025</span>
+                  <span>09:00:00</span>
+                  <span>18:00:00</span>
+                </div>
+                <div class="table-row">
+                  <span>10/06/2025</span>
+                  <span>09:00:00</span>
+                  <span>18:00:00</span>
                 </div>
               </div>
             </div>
 
             <!-- Assessment -->
-            <div class="subpanel" *ngIf="hiringSteps[3]">
-              <div class="sub-title">{{ hiringSteps[3].title }}</div>
+            <div class="subpanel">
+              <div class="sub-title">Assessment</div>
               <div class="kv">
                 <span>Expiration Days</span>
-                <b>{{ hiringSteps[3].expirationDays }}</b>
+                <b>7 Days</b>
               </div>
               <div class="kv">
                 <span>Document</span>
                 <b>
                   <i class="pdf-icon">📄</i>
-                  {{ hiringSteps[3].document }}
+                  Assessment.pdf
                   <i class="download-icon" (click)="downloadAssessment()">⬇</i>
                 </b>
               </div>
               <div class="kv column">
                 <span>Description</span>
-                <b>{{ hiringSteps[3].description }}</b>
+                <b>Please analyze the provided dataset (customer purchase data) and submit a report outlining key trends, insights, and recommendations for improving sales. The report should include data visualizations and a clear explanation of your methodology. Submit your analysis as a PDF document.</b>
               </div>
             </div>
           </div>
@@ -186,15 +230,15 @@
           <div class="panel-title">Posting Information</div>
           <div class="kv">
             <span>Date Posted</span>
-            <b>{{ job.posting.datePosted }}</b>
+            <b>28/05/2025</b>
           </div>
           <div class="kv">
             <span>Author</span>
-            <b>{{ job.posting.author }}</b>
+            <b>Haider Ali</b>
           </div>
           <div class="kv">
             <span>Status</span>
-            <b class="status active">{{ job.posting.status }}</b>
+            <b class="status active">Active</b>
           </div>
         </div>
 
@@ -203,19 +247,19 @@
           <div class="panel-title">Job Details</div>
           <div class="kv">
             <span>Job Type</span>
-            <b>{{ job.posting.type }}</b>
+            <b>Full-time</b>
           </div>
           <div class="kv">
             <span>Workplace Type</span>
-            <b>{{ job.details.workplaceType }}</b>
+            <b>On-site</b>
           </div>
           <div class="kv">
             <span>Timings</span>
-            <b>{{ job.details.timings }}</b>
+            <b>9:00 AM - 6:00 PM</b>
           </div>
           <div class="kv">
             <span>Salary</span>
-            <b>{{ job.posting.salary }}</b>
+            <b>$6000</b>
           </div>
         </div>
 
@@ -227,11 +271,11 @@
           </div>
           <div class="kv">
             <span>Minimum Education</span>
-            <b>{{ job.qualifications.minimumEducation }}</b>
+            <b></b>
           </div>
           <div class="kv">
             <span>Minimum Experience</span>
-            <b>{{ job.qualifications.minimumExperience }}</b>
+            <b></b>
           </div>
         </div>
       </aside>

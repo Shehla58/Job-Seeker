@@ -411,36 +411,17 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
 
 // Generation screen - refined styling to match video exactly
 .generation-screen {
-  position: absolute;
+  position: fixed;
   top: 0;
-  left: 280px;
+  left: 280px; // Keep sidebar visible
   right: 0;
   bottom: 0;
-  background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%);
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.98) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  
-  .generation-content {
-    text-align: center;
-    
-    .generation-title {
-      font-size: 42px;
-      font-weight: 800;
-      color: $text-white;
-      margin-bottom: 0;
-      letter-spacing: 1px;
-      animation: fadeInOut 1.5s ease-in-out;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
-      
-      .accent {
-        color: $primary-blue;
-        text-shadow: 0 0 20px rgba(63,156,255,0.4);
-        animation: glowPulse 2s ease-in-out infinite alternate;
-      }
-    }
-  }
+  animation: fadeInOut 0.5s ease-out;
 }
 
 // Hero section - refined styling

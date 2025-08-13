@@ -15,15 +15,15 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
   @Input() jobTitle: string = '';
   @Output() nextClicked = new EventEmitter<void>();
 
-  // Form data
+  // Form data - EXACT from images
   formData = {
-    jobTitle: '',
-    coverLetter: '',
+    jobTitle: 'Chief Software Engineer',
+    coverLetter: 'As a highly experienced and results-oriented software engineering leader, I am eager to contribute my expertise to a forward-thinking organization. With a proven track record of architecting and delivering complex, scalable software solutions, I am confident in my ability to lead and mentor high-performing engineering teams. My deep understanding of software development methodologies, coupled with passion for innovation, enables me to drive technical excellence and deliver exceptional business outcomes. I am particularly adept at fostering a collaborative and supportive environment where engineers can thrive and reach their full potential.',
     educationLevel: 'Bachelor\'s Degree',
-    experienceLevel: '2+ years',
-    fromSalary: 50000,
-    toSalary: 80000,
-    selectedResume: 'Software Engineer Resume',
+    experienceLevel: '5+ years',
+    fromSalary: 80000,
+    toSalary: 150000,
+    selectedResume: 'resume-13.pdf',
     activateSmart: true,
     jobTypes: {
       fullTime: true,
@@ -33,7 +33,7 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
     },
     workplaceTypes: {
       onsite: true,
-      remote: true,
+      remote: false,
       hybrid: false
     }
   };
@@ -44,12 +44,45 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
   meridiem = ['AM', 'PM'];
   
   fromTime = { hour: 9, minute: 0, meridiem: 'AM' };
-  toTime = { hour: 5, minute: 0, meridiem: 'PM' };
+  toTime = { hour: 6, minute: 0, meridiem: 'PM' };
 
-  // Selected tags
-  selectedIndustries: string[] = [];
-  selectedSkills: string[] = [];
-  selectedLocations: string[] = [];
+  // Selected tags - EXACT from images
+  selectedIndustries: string[] = [
+    'Software Development',
+    'Information Technology',
+    'E-commerce',
+    'Telecommunications',
+    'Financial Services'
+  ];
+  selectedSkills: string[] = [
+    'DevOps',
+    'Software Architecture',
+    'Microservices',
+    'Cloud Computing',
+    'Database Management',
+    'Code Review',
+    'Project Management',
+    'Technical Documentation',
+    'Risk Management',
+    'Strategic Planning',
+    'Communication',
+    'Problem-Solving',
+    'agile development',
+    'Software Development Life Cycle (SDLC)',
+    'System Design',
+    'Leadership',
+    'Team Management',
+    'Mentoring',
+    'Budget Management',
+    'Performance Optimization'
+  ];
+  selectedLocations: string[] = [
+    'Rawalpindi, Pakistan',
+    'Islamabad, Pakistan',
+    'Taxila, Pakistan',
+    'Murree, Pakistan',
+    'Wah Cantonment, Pakistan'
+  ];
 
   // Transition states
   isLoadingTransition = false;
@@ -73,21 +106,7 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
     'Finalizing Setup'
   ];
 
-  // Success screen animations
-  particles = Array.from({length: 20}, (_, i) => ({
-    left: Math.random() * 100,
-    top: Math.random() * 100,
-    delay: Math.random() * 2,
-    duration: 3 + Math.random() * 2,
-    color: ['#3f9cff', '#22c55e', '#ff5370', '#ffa726'][Math.floor(Math.random() * 4)]
-  }));
 
-  floatingConfetti = Array.from({length: 15}, (_, i) => ({
-    left: Math.random() * 100,
-    delay: Math.random() * 3,
-    duration: 4 + Math.random() * 3,
-    color: ['#3f9cff', '#22c55e', '#ff5370', '#ffa726'][Math.floor(Math.random() * 4)]
-  }));
 
   // RxJS cleanup
   private destroy$ = new Subject<void>();
@@ -275,10 +294,35 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
   }
 
   onNext() {
-    // Navigate to generate-smart-application component
-    console.log('Next clicked - navigating to generate-smart-application');
-    // Emit event or use router to navigate to next component
-    this.nextClicked.emit();
+    // Start transition before navigating to generate-smart-application
+    console.log('Next clicked - starting transition to generate-smart-application');
+    this.startNextTransition();
+  }
+
+  startNextTransition() {
+    // Hide success screen and show loading transition
+    this.isSuccess = false;
+    this.isLoadingTransition = true;
+    this.currentLoadingStep = 'Loading Resumes';
+    
+    // Simulate loading transition like in video
+    setTimeout(() => {
+      this.currentLoadingStep = 'Processing Applications';
+    }, 1500);
+    
+    setTimeout(() => {
+      this.currentLoadingStep = 'Matching Opportunities';
+    }, 3000);
+    
+    setTimeout(() => {
+      this.currentLoadingStep = 'Finalizing Setup';
+    }, 4500);
+    
+    // After transition, emit event to navigate
+    setTimeout(() => {
+      this.isLoadingTransition = false;
+      this.nextClicked.emit();
+    }, 6000);
   }
 
   // Transition methods - EXACT timing from video

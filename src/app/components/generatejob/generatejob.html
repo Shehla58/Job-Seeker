@@ -2,19 +2,13 @@
   <!-- Generation Transition Screen -->
   <div class="generation-transition-screen" *ngIf="isGeneratingTransition">
     <div class="generation-content">
-      <h1 class="generation-title">{{ currentGenerationStep }}</h1>
-      <div class="generation-progress">
-        <div class="progress-bar">
-          <div class="progress-fill" [style.width.%]="((currentGenerationStepIndex + 1) / generationSteps.length) * 100"></div>
-        </div>
-        <div class="progress-text">Processing your request...</div>
+      <h2>Generating Job Opening...</h2>
+      <p>Please wait while we create your job posting</p>
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="((currentGenerationStepIndex + 1) / generationSteps.length) * 100"></div>
       </div>
-      <div class="generation-dots">
-        <div class="dot" 
-             *ngFor="let step of generationSteps; let i = index"
-             [class.active]="i === currentGenerationStepIndex"
-             [class.completed]="i < currentGenerationStepIndex">
-        </div>
+      <div class="dots-container">
+        <div class="dot" *ngFor="let i of [1,2,3,4,5]"></div>
       </div>
     </div>
   </div>
@@ -31,7 +25,8 @@
 
     <!-- Dark Mode Toggle -->
     <div class="dark-mode-toggle" (click)="toggleDarkMode()">
-      <i class="moon-icon">🌙</i>
+      <span class="corner-glow"></span>
+      <span class="corner-moon">🌙</span>
     </div>
 
     <!-- Main Content -->
@@ -61,8 +56,7 @@
         
         <!-- Generate Button INSIDE container -->
         <button class="generate-btn" (click)="generateJobOpening()" [disabled]="!jobDescription.trim()">
-          <span>Generate</span>
-          <i class="arrow-icon">→</i>
+          Generate
         </button>
       </div>
 

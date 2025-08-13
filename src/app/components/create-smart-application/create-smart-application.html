@@ -29,46 +29,16 @@
 
     <!-- Success Transition Screen -->
     <div class="success-screen" *ngIf="isSuccess"> 
-      <!-- Animated Background Particles -->
-      <div class="particles-container">
-        <div class="particle" 
-             *ngFor="let particle of particles"
-             [style.left.%]="particle.left"
-             [style.top.%]="particle.top"
-             [style.animation-delay.s]="particle.delay"
-             [style.animation-duration.s]="particle.duration"
-             [style.background-color]="particle.color">
-        </div>
-      </div>
-      
-      <!-- Floating Confetti -->
-      <div class="floating-confetti">
-        <div class="confetti-piece" 
-             *ngFor="let confetti of floatingConfetti"
-             [style.left.%]="confetti.left"
-             [style.animation-delay.s]="confetti.delay"
-             [style.animation-duration.s]="confetti.duration"
-             [style.background-color]="confetti.color">
-        </div>
-      </div>
-       
-      <!-- Success Content with Animation -->
       <div class="success-content">
-        <div class="success-icon-container">
-          <div class="success-icon">
-            <div class="icon-circle">
-              <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="12" cy="12" r="10" fill="#4ecdc4" stroke="#4ecdc4" stroke-width="2"/>
-                <path d="M9 12l2 2 4-4" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="icon-glow"></div>
+        <div class="success-icon">
+          <div class="checkmark-circle">
+            <div class="checkmark">✓</div>
           </div>
         </div>
         
         <h1 class="success-title">Your Profile Has Been Dispatched!</h1>
         <p class="success-description">
-          Your smart application have been activated and is now being shared with relevant opportunities. 
+          Your smart application has been activated and is now being shared with relevant opportunities. 
           Sit back and let the right job find you!
         </p>
         
