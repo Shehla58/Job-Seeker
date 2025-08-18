@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-sign-up',
@@ -19,8 +20,10 @@ export class SignUpComponent {
   };
 
   isLoading = false;
+  errorMessage = '';
+  successMessage = '';
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private http: HttpClient) {}
 
   onSubmit(form: any) {
     if (form?.invalid || this.model.password !== this.model.confirmPassword) {
@@ -29,12 +32,48 @@ export class SignUpComponent {
     }
     
     this.isLoading = true;
-    console.log('Sign up:', this.model);
+    this.errorMessage = '';
+    this.successMessage = '';
+    console.log('Sign up data:', this.model);
     
-    // Simulate loading time with attractive loader
-    setTimeout(() => {
-      this.isLoading = false;
-      this.router.navigate(['/req']);
-    }, 2000);
+    // Prepare the data for API call
+    const registerData = {
+      fullName: this.model.fullName,
+      email: this.model.email,
+      password: this.model.password,
+      confirmPassword: this.model.confirmPassword
+    };
+
+    // API call to register user
+    this.http.post('http://localhost:5000/api/Account/register', registerData, {
+      headers: new HttpHeaders({
+        'Content-Type': 'application/json'
+      })
+    }).subscribe({
+      next: (response) => {
+        console.log('Registration successful:', response);
+        this.isLoading = false;
+        this.successMessage = 'Registration successful! Redirecting...';
+        // Navigate after a short delay to show success message
+        setTimeout(() => {
+          this.router.navigate(['/req']);
+        }, 1500);
+      },
+      error: (error) => {
+        console.error('Registration failed:', error);
+        this.isLoading = false;
+        
+        // Handle different types of errors
+        if (error.error && error.error.errors) {
+          this.errorMessage = error.error.errors;
+        } else if (error.status === 500) {
+          this.errorMessage = 'Registration failed. Please try again.';
+        } else if (error.status === 400) {
+          this.errorMessage = 'Invalid registration data. Please check your information.';
+        } else {
+          this.errorMessage = 'Registration failed. Please try again later.';
+        }
+      }
+    });
   }
 }

@@ -85,6 +85,16 @@
         <p class="subtitle">Sign up to land your next job and start hiring faster.</p>
 
         <form class="signup-form" #signupForm="ngForm" (ngSubmit)="onSubmit(signupForm)">
+          <!-- Error Message -->
+          <div class="error-message" *ngIf="errorMessage">
+            {{ errorMessage }}
+          </div>
+
+          <!-- Success Message -->
+          <div class="success-message" *ngIf="successMessage">
+            {{ successMessage }}
+          </div>
+
           <!-- Full Name -->
           <div class="form-group" [ngClass]="{'has-error': nameCtrl?.invalid && nameCtrl?.touched}">
             <div class="input-wrapper">

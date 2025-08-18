@@ -16,6 +16,16 @@
         <p class="subtitle">Sign in to find jobs, discover talent, and stay connected.</p>
 
         <form class="signin-form" #signinForm="ngForm" (ngSubmit)="onSubmit(signinForm)">
+          <!-- Error Message -->
+          <div class="error-message" *ngIf="errorMessage">
+            {{ errorMessage }}
+          </div>
+
+          <!-- Success Message -->
+          <div class="success-message" *ngIf="successMessage">
+            {{ successMessage }}
+          </div>
+
           <!-- Email -->
           <div class="form-group" [ngClass]="{'has-error': emailCtrl?.invalid && emailCtrl?.touched}">
             <div class="input-wrapper">

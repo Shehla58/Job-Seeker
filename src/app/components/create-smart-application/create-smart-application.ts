@@ -1,8 +1,10 @@
-import { Component, OnInit, OnDestroy, Output, EventEmitter, Input } from '@angular/core';
+import { Component, OnInit, OnDestroy, Output, EventEmitter, Input, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subject } from 'rxjs';
-import { debounceTime, takeUntil } from 'rxjs/operators';
+import { debounceTime, takeUntil, switchMap } from 'rxjs/operators';
+import { SmartApplicationResponse, SmartApplicationService, SearchResult } from '../../services/smart-application.service';
+import { SmartApplicationDataService, SmartApplicationFormData } from '../../services/smart-application-data.service';
 
 @Component({
   selector: 'app-create-smart-application',
@@ -13,6 +15,7 @@ import { debounceTime, takeUntil } from 'rxjs/operators';
 })
 export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
   @Input() jobTitle: string = '';
+  @Input() smartApplicationData: SmartApplicationResponse | null = null;
   @Output() nextClicked = new EventEmitter<void>();
 
   // Form data - EXACT from images
@@ -29,22 +32,19 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
       fullTime: true,
       partTime: false,
       contract: false,
-      internship: false
+      internship: true
     },
     workplaceTypes: {
-      onsite: true,
-      remote: false,
-      hybrid: false
+      onsite: false,
+      remote: true,
+      hybrid: true
     }
   };
 
-  // Time selections
-  hours = Array.from({length: 12}, (_, i) => i + 1);
-  minutes = Array.from({length: 60}, (_, i) => i);
-  meridiem = ['AM', 'PM'];
-  
-  fromTime = { hour: 9, minute: 0, meridiem: 'AM' };
-  toTime = { hour: 6, minute: 0, meridiem: 'PM' };
+  // Input field values for ngModel
+  industryInputValue: string = '';
+  skillsInputValue: string = '';
+  locationInputValue: string = '';
 
   // Selected tags - EXACT from images
   selectedIndustries: string[] = [
@@ -83,6 +83,24 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
     'Murree, Pakistan',
     'Wah Cantonment, Pakistan'
   ];
+  
+  // Time selections
+  hours = Array.from({length: 12}, (_, i) => i + 1);
+  minutes = Array.from({length: 60}, (_, i) => i);
+  meridiem = ['AM', 'PM'];
+  
+  fromTime = { hour: 9, minute: 0, meridiem: 'AM' };
+  toTime = { hour: 6, minute: 0, meridiem: 'PM' };
+
+  // Search suggestions
+  industrySuggestions: SearchResult[] = [];
+  skillSuggestions: SearchResult[] = [];
+  locationSuggestions: SearchResult[] = [];
+  
+  // Show/hide suggestions
+  showIndustrySuggestions = false;
+  showSkillSuggestions = false;
+  showLocationSuggestions = false;
 
   // Transition states
   isLoadingTransition = false;
@@ -106,15 +124,17 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
     'Finalizing Setup'
   ];
 
-
-
   // RxJS cleanup
   private destroy$ = new Subject<void>();
   public industryInput$ = new Subject<string>();
   public skillInput$ = new Subject<string>();
   public locationInput$ = new Subject<string>();
 
-  constructor() {
+  constructor(
+    private smartApplicationDataService: SmartApplicationDataService,
+    private smartApplicationService: SmartApplicationService,
+    private cdr: ChangeDetectorRef
+  ) {
     this.setupDebouncing();
   }
 
@@ -122,6 +142,64 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
     // Initialize with default values or use the input jobTitle
     this.formData.jobTitle = this.jobTitle || 'Software Engineer';
     this.formData.coverLetter = 'I am a passionate and results-driven professional with extensive experience in software development. My expertise includes modern web technologies, agile methodologies, and a proven track record of delivering high-quality solutions that drive business value.';
+
+    // Populate form data from API response if available
+    if (this.smartApplicationData?.result) {
+      console.log('Populating form with API data:', this.smartApplicationData.result);
+      
+      const data = this.smartApplicationData.result;
+      
+      // Update form data
+      this.formData.jobTitle = data.jobTitle;
+      this.formData.coverLetter = data.coverLetter;
+      this.formData.fromSalary = data.salaryFrom;
+      this.formData.toSalary = data.salaryTo;
+      
+      // Update time selections
+      this.fromTime = this.parseTimeString(data.timingFrom);
+      this.toTime = this.parseTimeString(data.timingTo);
+      
+      // Update selected industries
+      this.selectedIndustries = data.smartApplicationIndustries.map(industry => industry.name);
+      
+      // Update selected skills
+      this.selectedSkills = data.smartApplicationSkills.map(skill => skill.name);
+      
+      // Update selected locations
+      this.selectedLocations = data.smartApplicationLocations.map(location => location.name);
+      
+      // Update job types
+      this.formData.jobTypes = {
+        fullTime: data.smartApplicationJobTypes.includes('Full-time'),
+        partTime: data.smartApplicationJobTypes.includes('Part-time'),
+        contract: data.smartApplicationJobTypes.includes('Contract'),
+        internship: data.smartApplicationJobTypes.includes('Internship')
+      };
+      
+      // Update workplace types
+      this.formData.workplaceTypes = {
+        onsite: data.smartApplicationWorkplaceTypes.includes('On-site'),
+        remote: data.smartApplicationWorkplaceTypes.includes('Remote'),
+        hybrid: data.smartApplicationWorkplaceTypes.includes('Hybrid')
+      };
+      
+      console.log('Form data updated with API response');
+    }
+  }
+
+  /**
+   * Parse time string (e.g., "9:00 AM") to time object
+   */
+  private parseTimeString(timeString: string): { hour: number, minute: number, meridiem: string } {
+    const match = timeString.match(/(\d+):(\d+)\s*(AM|PM)/i);
+    if (match) {
+      return {
+        hour: parseInt(match[1]),
+        minute: parseInt(match[2]),
+        meridiem: match[3].toUpperCase()
+      };
+    }
+    return { hour: 9, minute: 0, meridiem: 'AM' };
   }
 
   ngOnDestroy() {
@@ -130,47 +208,165 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
   }
 
   private setupDebouncing() {
+    // Industry search with API
     this.industryInput$.pipe(
-      debounceTime(300),
-      takeUntil(this.destroy$)
-    ).subscribe(value => {
-      if (value.trim()) {
-        this.addIndustryFromValue(value.trim());
-        // Clear the input field after adding the industry
-        const industryInput = document.getElementById('industry') as HTMLInputElement;
-        if (industryInput) {
-          industryInput.value = '';
+      debounceTime(500), // Wait 500ms after user stops typing
+      switchMap(query => {
+        if (query.trim().length >= 2) {
+          console.log('🔍 Searching industries for:', query);
+          return this.smartApplicationService.searchIndustries(query);
+        } else {
+          this.industrySuggestions = [];
+          this.showIndustrySuggestions = false;
+          return [];
         }
+      }),
+      takeUntil(this.destroy$)
+    ).subscribe({
+      next: (results) => {
+        this.industrySuggestions = results;
+        this.showIndustrySuggestions = results.length > 0;
+        console.log('✅ Industry search results:', results);
+      },
+      error: (error) => {
+        console.error('❌ Industry search error:', error);
+        this.industrySuggestions = [];
+        this.showIndustrySuggestions = false;
       }
     });
 
+    // Skills search with API
     this.skillInput$.pipe(
-      debounceTime(300),
-      takeUntil(this.destroy$)
-    ).subscribe(value => {
-      if (value.trim()) {
-        this.addSkillFromValue(value.trim());
-        // Clear the input field after adding the skill
-        const skillInput = document.getElementById('skills') as HTMLInputElement;
-        if (skillInput) {
-          skillInput.value = '';
+      debounceTime(500), // Wait 500ms after user stops typing
+      switchMap(query => {
+        if (query.trim().length >= 2) {
+          console.log('🔍 Searching skills for:', query);
+          return this.smartApplicationService.searchSkills(query);
+        } else {
+          this.skillSuggestions = [];
+          this.showSkillSuggestions = false;
+          return [];
         }
+      }),
+      takeUntil(this.destroy$)
+    ).subscribe({
+      next: (results) => {
+        this.skillSuggestions = results;
+        this.showSkillSuggestions = results.length > 0;
+        console.log('✅ Skills search results:', results);
+      },
+      error: (error) => {
+        console.error('❌ Skills search error:', error);
+        this.skillSuggestions = [];
+        this.showSkillSuggestions = false;
       }
     });
 
+    // Locations search with API
     this.locationInput$.pipe(
-      debounceTime(300),
-      takeUntil(this.destroy$)
-    ).subscribe(value => {
-      if (value.trim()) {
-        this.addLocationFromValue(value.trim());
-        // Clear the input field after adding the location
-        const locationInput = document.getElementById('location') as HTMLInputElement;
-        if (locationInput) {
-          locationInput.value = '';
+      debounceTime(500), // Wait 500ms after user stops typing
+      switchMap(query => {
+        if (query.trim().length >= 2) {
+          console.log('🔍 Searching locations for:', query);
+          return this.smartApplicationService.searchLocations(query);
+        } else {
+          this.locationSuggestions = [];
+          this.showLocationSuggestions = false;
+          return [];
         }
+      }),
+      takeUntil(this.destroy$)
+    ).subscribe({
+      next: (results) => {
+        this.locationSuggestions = results;
+        this.showLocationSuggestions = results.length > 0;
+        console.log('✅ Locations search results:', results);
+      },
+      error: (error) => {
+        console.error('❌ Locations search error:', error);
+        this.locationSuggestions = [];
+        this.showLocationSuggestions = false;
       }
     });
+  }
+
+  // Suggestion click handlers
+  onIndustrySuggestionClick(suggestion: SearchResult) {
+    console.log('🎯 Industry suggestion clicked:', suggestion);
+    console.log('📊 Before adding - selectedIndustries:', this.selectedIndustries);
+    console.log('📝 Current industry input value:', this.industryInputValue);
+    
+    // Add to selected industries
+    this.addIndustryFromValue(suggestion.name);
+    console.log('📊 After adding - selectedIndustries:', this.selectedIndustries);
+    
+    // Update input field using ngModel property
+    this.industryInputValue = suggestion.name;
+    console.log('✅ Industry input field updated with:', suggestion.name);
+    console.log('🔍 Input field value after update:', this.industryInputValue);
+    
+    // Hide suggestions
+    this.showIndustrySuggestions = false;
+    this.industrySuggestions = [];
+    
+    // Force change detection
+    this.cdr.detectChanges();
+    console.log('🔄 Change detection triggered for industry');
+  }
+
+  onSkillSuggestionClick(suggestion: SearchResult) {
+    console.log('🎯 Skill suggestion clicked:', suggestion);
+    console.log('📊 Before adding - selectedSkills:', this.selectedSkills);
+    console.log('📝 Current skills input value:', this.skillsInputValue);
+    
+    // Add to selected skills
+    this.addSkillFromValue(suggestion.name);
+    console.log('📊 After adding - selectedSkills:', this.selectedSkills);
+    
+    // Update input field using ngModel property
+    this.skillsInputValue = suggestion.name;
+    console.log('✅ Skills input field updated with:', suggestion.name);
+    console.log('🔍 Input field value after update:', this.skillsInputValue);
+    
+    // Hide suggestions
+    this.showSkillSuggestions = false;
+    this.skillSuggestions = [];
+    
+    // Force change detection
+    this.cdr.detectChanges();
+    console.log('🔄 Change detection triggered for skills');
+  }
+
+  onLocationSuggestionClick(suggestion: SearchResult) {
+    console.log('🎯 Location suggestion clicked:', suggestion);
+    console.log('📊 Before adding - selectedLocations:', this.selectedLocations);
+    console.log('📝 Current location input value:', this.locationInputValue);
+    
+    // Add to selected locations
+    this.addLocationFromValue(suggestion.name);
+    console.log('📊 After adding - selectedLocations:', this.selectedLocations);
+    
+    // Update input field using ngModel property
+    this.locationInputValue = suggestion.name;
+    console.log('✅ Location input field updated with:', suggestion.name);
+    console.log('🔍 Input field value after update:', this.locationInputValue);
+    
+    // Hide suggestions
+    this.showLocationSuggestions = false;
+    this.locationSuggestions = [];
+    
+    // Force change detection
+    this.cdr.detectChanges();
+    console.log('🔄 Change detection triggered for location');
+  }
+
+  // Hide suggestions when clicking outside
+  onInputBlur() {
+    setTimeout(() => {
+      this.showIndustrySuggestions = false;
+      this.showSkillSuggestions = false;
+      this.showLocationSuggestions = false;
+    }, 200);
   }
 
   // Tag management methods
@@ -178,13 +374,14 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
     const value = event.target.value.trim();
     if (value) {
       this.addIndustryFromValue(value);
-      event.target.value = '';
+      this.industryInputValue = '';
     }
   }
 
   onIndustryInput(event: Event) {
     const target = event.target as HTMLInputElement;
     if (target) {
+      this.industryInputValue = target.value;
       this.industryInput$.next(target.value);
     }
   }
@@ -192,6 +389,7 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
   onSkillInput(event: Event) {
     const target = event.target as HTMLInputElement;
     if (target) {
+      this.skillsInputValue = target.value;
       this.skillInput$.next(target.value);
     }
   }
@@ -199,81 +397,94 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
   onLocationInput(event: Event) {
     const target = event.target as HTMLInputElement;
     if (target) {
+      this.locationInputValue = target.value;
       this.locationInput$.next(target.value);
     }
   }
 
   addIndustryFromButton(event: any) {
-    const input = event.target.parentElement.querySelector('input');
-    const value = input.value.trim();
+    const value = this.industryInputValue.trim();
     if (value) {
       this.addIndustryFromValue(value);
-      input.value = '';
+      this.industryInputValue = '';
+      console.log('Industry added via + button:', value);
     }
   }
 
   addIndustryFromValue(value: string) {
     if (!this.selectedIndustries.includes(value)) {
       this.selectedIndustries.push(value);
+      console.log('Industry added:', value);
+      console.log('Updated industries:', this.selectedIndustries);
     }
   }
 
   removeIndustry(industry: string) {
     this.selectedIndustries = this.selectedIndustries.filter(i => i !== industry);
+    console.log('Industry removed:', industry);
+    console.log('Updated industries:', this.selectedIndustries);
   }
 
   addSkill(event: any) {
     const value = event.target.value.trim();
     if (value) {
       this.addSkillFromValue(value);
-      event.target.value = '';
+      this.skillsInputValue = '';
     }
   }
 
   addSkillFromButton(event: any) {
-    const input = event.target.parentElement.querySelector('input');
-    const value = input.value.trim();
+    const value = this.skillsInputValue.trim();
     if (value) {
       this.addSkillFromValue(value);
-      input.value = '';
+      this.skillsInputValue = '';
+      console.log('Skill added via + button:', value);
     }
   }
 
   addSkillFromValue(value: string) {
     if (!this.selectedSkills.includes(value)) {
       this.selectedSkills.push(value);
+      console.log('Skill added:', value);
+      console.log('Updated skills:', this.selectedSkills);
     }
   }
 
   removeSkill(skill: string) {
     this.selectedSkills = this.selectedSkills.filter(s => s !== skill);
+    console.log('Skill removed:', skill);
+    console.log('Updated skills:', this.selectedSkills);
   }
 
   addLocation(event: any) {
     const value = event.target.value.trim();
     if (value) {
       this.addLocationFromValue(value);
-      event.target.value = '';
+      this.locationInputValue = '';
     }
   }
 
   addLocationFromButton(event: any) {
-    const input = event.target.parentElement.querySelector('input');
-    const value = input.value.trim();
+    const value = this.locationInputValue.trim();
     if (value) {
       this.addLocationFromValue(value);
-      input.value = '';
+      this.locationInputValue = '';
+      console.log('Location added via + button:', value);
     }
   }
 
   addLocationFromValue(value: string) {
     if (!this.selectedLocations.includes(value)) {
       this.selectedLocations.push(value);
+      console.log('Location added:', value);
+      console.log('Updated locations:', this.selectedLocations);
     }
   }
 
   removeLocation(location: string) {
     this.selectedLocations = this.selectedLocations.filter(l => l !== location);
+    console.log('Location removed:', location);
+    console.log('Updated locations:', this.selectedLocations);
   }
 
   // Action methods
@@ -291,6 +502,47 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
 
   onLaunchNow() {
     console.log('Launch Now clicked - starting transition');
+    console.log('Job Title to be stored:', this.formData.jobTitle);
+    console.log('Form data to be stored:', {
+      jobTitle: this.formData.jobTitle,
+      selectedIndustries: this.selectedIndustries,
+      selectedSkills: this.selectedSkills,
+      fromTime: this.fromTime,
+      toTime: this.toTime
+    });
+    
+    // Store only specific fields: title, skills, timing, industries
+    const specificFormData: SmartApplicationFormData = {
+      formData: {
+        jobTitle: this.formData.jobTitle,
+        coverLetter: '', // Not storing
+        educationLevel: '', // Not storing
+        experienceLevel: '', // Not storing
+        fromSalary: 0, // Not storing
+        toSalary: 0, // Not storing
+        selectedResume: '', // Not storing
+        activateSmart: false, // Not storing
+        jobTypes: { // Not storing
+          fullTime: false,
+          partTime: false,
+          contract: false,
+          internship: false
+        },
+        workplaceTypes: { // Not storing
+          onsite: false,
+          remote: false,
+          hybrid: false
+        }
+      },
+      selectedIndustries: this.selectedIndustries,
+      selectedSkills: this.selectedSkills,
+      selectedLocations: [], // Not storing
+      fromTime: this.fromTime,
+      toTime: this.toTime
+    };
+    
+    console.log('Storing job title in service:', this.formData.jobTitle);
+    this.smartApplicationDataService.storeFormData(specificFormData);
     this.startLoadingTransition();
   }
 

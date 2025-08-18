@@ -7,6 +7,8 @@ import { CreateSmartApplicationComponent } from '../create-smart-application/cre
 import { GenerateSmartApplicationComponent } from '../generate-smart-application/generate-smart-application';
 import { GenerateJobComponent } from '../generatejob/generatejob';
 import { PreviewJobOpeningComponent } from '../preview-job/preview-job';
+import { SmartApplicationService, SmartApplicationResponse } from '../../services/smart-application.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-request',
@@ -21,6 +23,7 @@ export class RequestComponent implements OnInit {
   profileImg: string | null = null;
   currentPage = 'Let\'s Get Hired';
   generatedJobData: any = null;
+  smartApplicationData: SmartApplicationResponse | null = null;
   
   // Generation transition properties
   isGenerating = false;
@@ -33,7 +36,11 @@ export class RequestComponent implements OnInit {
     'Job'
   ];
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private smartApplicationService: SmartApplicationService,
+    private authService: AuthService
+  ) {}
 
   ngOnInit() {
     // Listen to router events to update current page
@@ -55,8 +62,48 @@ export class RequestComponent implements OnInit {
     const query = this.jobSearch.trim();
     if (!query) return;
     
-    console.log('Searching for job:', query);
-    this.startGenerationProcess();
+    console.log('🔍 Searching for job:', query);
+    
+    // Check authentication before making API call
+    if (!this.authService.isAuthenticated()) {
+      console.error('❌ User not authenticated, cannot call API');
+      alert('Please log in first to use this feature.');
+      this.router.navigate(['/sign-in']);
+      return;
+    }
+
+    console.log('✅ User authenticated, making API call');
+    console.log('🔑 Using token:', this.authService.getToken());
+    
+    // Call the Smart Application API
+    this.smartApplicationService.generateSmartApplication(query).subscribe({
+      next: (response) => {
+        console.log('✅ Smart Application API Response:', response);
+        this.smartApplicationData = response;
+        this.startGenerationProcess();
+      },
+      error: (error) => {
+        console.error('❌ Error generating smart application:', error);
+        
+        if (error.status === 400 && error.error?.message === 'User not found.') {
+          console.error('❌ Authentication issue - User not found');
+          alert('Authentication error. Please log in again.');
+          this.authService.logout();
+          this.router.navigate(['/sign-in']);
+        } else if (error.status === 401) {
+          console.error('❌ Unauthorized - Token may be invalid');
+          alert('Session expired. Please log in again.');
+          this.authService.logout();
+          this.router.navigate(['/sign-in']);
+        } else {
+          console.error('❌ Other error:', error);
+          alert('An error occurred. Please try again.');
+        }
+        
+        // Still proceed with the generation process even if API fails
+        this.startGenerationProcess();
+      }
+    });
   }
 
   startGenerationProcess() {
@@ -86,6 +133,7 @@ export class RequestComponent implements OnInit {
   onBackToHome() {
     this.currentPage = 'Let\'s Get Hired';
     this.jobSearch = '';
+    this.smartApplicationData = null;
   }
 
   onThemeToggle() {

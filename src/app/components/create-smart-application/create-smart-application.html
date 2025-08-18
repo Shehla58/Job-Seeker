@@ -71,8 +71,14 @@
           <label for="industry">Industry</label>
           <p class="instruction">Choose industries relevant to your desired job.</p>
           <div class="input-field-enhanced">
-            <input type="text" id="industry" placeholder="e.g. Information Technology" (keyup.enter)="addIndustry($event)" (input)="onIndustryInput($event)" />
+            <input type="text" id="industry" placeholder="e.g. Information Technology" [(ngModel)]="industryInputValue" (keyup.enter)="addIndustry($event)" (input)="onIndustryInput($event)" (blur)="onInputBlur()" />
             <button class="add-tag-btn" (click)="addIndustryFromButton($event)">+</button>
+          </div>
+          <!-- Industry Suggestions Dropdown -->
+          <div class="suggestions-dropdown" *ngIf="showIndustrySuggestions && industrySuggestions.length > 0">
+            <div class="suggestion-item" *ngFor="let suggestion of industrySuggestions" (click)="onIndustrySuggestionClick(suggestion)">
+              {{ suggestion.name }}
+            </div>
           </div>
           <div class="selected-tags">
             <div class="tag" *ngFor="let industry of selectedIndustries">
@@ -87,8 +93,14 @@
           <label for="skills">Skills</label>
           <p class="instruction">List skills that you possess.</p>
           <div class="input-field-enhanced">
-            <input type="text" id="skills" placeholder="e.g. React" (keyup.enter)="addSkill($event)" (input)="onSkillInput($event)" />
+            <input type="text" id="skills" placeholder="e.g. React" [(ngModel)]="skillsInputValue" (keyup.enter)="addSkill($event)" (input)="onSkillInput($event)" (blur)="onInputBlur()" />
             <button class="add-tag-btn" (click)="addSkillFromButton($event)">+</button>
+          </div>
+          <!-- Skills Suggestions Dropdown -->
+          <div class="suggestions-dropdown" *ngIf="showSkillSuggestions && skillSuggestions.length > 0">
+            <div class="suggestion-item" *ngFor="let suggestion of skillSuggestions" (click)="onSkillSuggestionClick(suggestion)">
+              {{ suggestion.name }}
+            </div>
           </div>
           <div class="selected-tags">
             <div class="tag" *ngFor="let skill of selectedSkills">
@@ -128,8 +140,14 @@
           <label for="location">Location</label>
           <p class="instruction">Specify desired location or city.</p>
           <div class="input-field-enhanced">
-            <input type="text" id="location" placeholder="e.g. Karachi, Pakistan" (keyup.enter)="addLocation($event)" (input)="onLocationInput($event)" />
+            <input type="text" id="location" placeholder="e.g. Karachi, Pakistan" [(ngModel)]="locationInputValue" (keyup.enter)="addLocation($event)" (input)="onLocationInput($event)" (blur)="onInputBlur()" />
             <button class="add-tag-btn" (click)="addLocationFromButton($event)">+</button>
+          </div>
+          <!-- Location Suggestions Dropdown -->
+          <div class="suggestions-dropdown" *ngIf="showLocationSuggestions && locationSuggestions.length > 0">
+            <div class="suggestion-item" *ngFor="let suggestion of locationSuggestions" (click)="onLocationSuggestionClick(suggestion)">
+              {{ suggestion.name }}
+            </div>
           </div>
           <div class="selected-tags">
             <div class="tag" *ngFor="let location of selectedLocations">

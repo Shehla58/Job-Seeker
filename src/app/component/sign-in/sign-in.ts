@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { AuthService, LoginRequest } from '../../services/auth.service';
 
 @Component({
   selector: 'app-sign-in',
@@ -17,8 +18,10 @@ export class SignInComponent {
   };
 
   isLoading = false;
+  errorMessage = '';
+  successMessage = '';
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private authService: AuthService) {}
 
   onSubmit(form: any) {
     if (form?.invalid) {
@@ -28,14 +31,48 @@ export class SignInComponent {
     }
     
     this.isLoading = true;
-    // Handle sign in logic
-    console.log('Sign in:', this.credentials);
+    this.errorMessage = '';
+    this.successMessage = '';
     
-    // Simulate loading time with attractive loader
-    setTimeout(() => {
-      this.isLoading = false;
-      // Navigate to dashboard after successful sign in
-      this.router.navigate(['/req']);
-    }, 2000);
+    console.log('Sign in data:', this.credentials);
+    
+    // Prepare login data
+    const loginData: LoginRequest = {
+      email: this.credentials.email,
+      password: this.credentials.password
+    };
+
+    // Use AuthService to login
+    this.authService.login(loginData).subscribe({
+      next: (response) => {
+        console.log('Login successful:', response);
+        console.log('Token stored in localStorage:', this.authService.getToken());
+        
+        this.successMessage = 'Login successful! Redirecting...';
+        this.isLoading = false;
+        
+        // Navigate after a short delay to show success message
+        setTimeout(() => {
+          this.router.navigate(['/req']);
+        }, 1500);
+      },
+      error: (error) => {
+        console.error('Login failed:', error);
+        this.isLoading = false;
+        
+        // Handle different types of errors
+        if (error.error && error.error.message) {
+          this.errorMessage = error.error.message;
+        } else if (error.status === 401) {
+          this.errorMessage = 'Invalid username or password.';
+        } else if (error.status === 400) {
+          this.errorMessage = 'Invalid login data. Please check your information.';
+        } else if (error.status === 500) {
+          this.errorMessage = 'Server error. Please try again later.';
+        } else {
+          this.errorMessage = 'Login failed. Please try again.';
+        }
+      }
+    });
   }
 } 
