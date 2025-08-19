@@ -296,20 +296,20 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
     console.log('📊 Before adding - selectedIndustries:', this.selectedIndustries);
     console.log('📝 Current industry input value:', this.industryInputValue);
     
-    // Add to selected industries
-    this.addIndustryFromValue(suggestion.name);
-    console.log('📊 After adding - selectedIndustries:', this.selectedIndustries);
-    
-    // Update input field using ngModel property
+    // Update input field FIRST using ngModel property
     this.industryInputValue = suggestion.name;
     console.log('✅ Industry input field updated with:', suggestion.name);
     console.log('🔍 Input field value after update:', this.industryInputValue);
+    
+    // Add to selected industries
+    this.addIndustryFromValue(suggestion.name);
+    console.log('📊 After adding - selectedIndustries:', this.selectedIndustries);
     
     // Hide suggestions
     this.showIndustrySuggestions = false;
     this.industrySuggestions = [];
     
-    // Force change detection
+    // Force change detection immediately
     this.cdr.detectChanges();
     console.log('🔄 Change detection triggered for industry');
   }
@@ -319,20 +319,20 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
     console.log('📊 Before adding - selectedSkills:', this.selectedSkills);
     console.log('📝 Current skills input value:', this.skillsInputValue);
     
-    // Add to selected skills
-    this.addSkillFromValue(suggestion.name);
-    console.log('📊 After adding - selectedSkills:', this.selectedSkills);
-    
-    // Update input field using ngModel property
+    // Update input field FIRST using ngModel property
     this.skillsInputValue = suggestion.name;
     console.log('✅ Skills input field updated with:', suggestion.name);
     console.log('🔍 Input field value after update:', this.skillsInputValue);
+    
+    // Add to selected skills
+    this.addSkillFromValue(suggestion.name);
+    console.log('📊 After adding - selectedSkills:', this.selectedSkills);
     
     // Hide suggestions
     this.showSkillSuggestions = false;
     this.skillSuggestions = [];
     
-    // Force change detection
+    // Force change detection immediately
     this.cdr.detectChanges();
     console.log('🔄 Change detection triggered for skills');
   }
@@ -342,20 +342,20 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
     console.log('📊 Before adding - selectedLocations:', this.selectedLocations);
     console.log('📝 Current location input value:', this.locationInputValue);
     
-    // Add to selected locations
-    this.addLocationFromValue(suggestion.name);
-    console.log('📊 After adding - selectedLocations:', this.selectedLocations);
-    
-    // Update input field using ngModel property
+    // Update input field FIRST using ngModel property
     this.locationInputValue = suggestion.name;
     console.log('✅ Location input field updated with:', suggestion.name);
     console.log('🔍 Input field value after update:', this.locationInputValue);
+    
+    // Add to selected locations
+    this.addLocationFromValue(suggestion.name);
+    console.log('📊 After adding - selectedLocations:', this.selectedLocations);
     
     // Hide suggestions
     this.showLocationSuggestions = false;
     this.locationSuggestions = [];
     
-    // Force change detection
+    // Force change detection immediately
     this.cdr.detectChanges();
     console.log('🔄 Change detection triggered for location');
   }

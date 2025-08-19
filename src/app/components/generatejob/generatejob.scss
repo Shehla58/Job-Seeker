@@ -25,7 +25,7 @@ $input-bg: #171c2a;
   overflow: hidden;
 
   .content-wrapper {
-    padding: 20px 24px 40px;
+    padding: 16px 20px 32px;
     height: 100%;
     overflow-y: auto;
     position: relative;
@@ -50,13 +50,13 @@ $input-bg: #171c2a;
   }
 
   // Breadcrumbs - EXACT from video
-  .breadcrumbs {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 32px;
-    font-size: 14px;
-    color: $text-muted;
+      .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      color: $text-muted;
 
     .separator {
       color: $border-color;
@@ -111,15 +111,15 @@ $input-bg: #171c2a;
     max-width: 800px;
     margin: 0 auto;
     text-align: center;
-    padding-top: 40px;
+    padding-top: 24px;
   }
 
   // Star icons - EXACT from video
-  .star-icons {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    margin-bottom: 32px;
+      .star-icons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 24px;
 
     .star-icon {
       font-size: 24px;
@@ -150,20 +150,20 @@ $input-bg: #171c2a;
   }
 
   // Description - EXACT from video
-  .description {
-    font-size: 18px;
-    color: $text-muted;
-    margin-bottom: 48px;
-    line-height: 1.6;
+      .description {
+      font-size: 18px;
+      color: $text-muted;
+      margin-bottom: 32px;
+      line-height: 1.6;
     max-width: 600px;
     margin-left: auto;
     margin-right: auto;
   }
 
   // Input container - AWESOME as in video
-  .input-container {
-    position: relative;
-    margin-bottom: 32px;
+      .input-container {
+      position: relative;
+      margin-bottom: 24px;
     background: $panel-bg;
     border-radius: 16px;
     border: 1px solid $border-color;

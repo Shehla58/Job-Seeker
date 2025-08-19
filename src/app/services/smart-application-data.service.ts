@@ -67,3 +67,4 @@ export class SmartApplicationDataService {
     this.formDataSubject.next(null);
   }
 }
+
