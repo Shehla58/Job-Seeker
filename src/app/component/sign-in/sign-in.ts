@@ -45,19 +45,37 @@ export class SignInComponent {
     // Use AuthService to login
     this.authService.login(loginData).subscribe({
       next: (response) => {
-        console.log('Login successful:', response);
-        console.log('Token stored in localStorage:', this.authService.getToken());
+        console.log('✅ Login successful:', response);
+        console.log('✅ Response type:', typeof response);
+        console.log('✅ Response keys:', Object.keys(response));
+        console.log('✅ Token from response:', response.token);
+        console.log('✅ Token type:', typeof response.token);
+        
+        // Manually store token if AuthService didn't do it
+        if (response.token) {
+          console.log('🔧 Manually storing token...');
+          localStorage.setItem('authToken', response.token);
+          console.log('🔧 Token manually stored');
+        }
+        
+        console.log('✅ Token stored in localStorage:', this.authService.getToken());
+        console.log('✅ Manual localStorage check:', localStorage.getItem('authToken'));
+        console.log('✅ AuthService.isAuthenticated():', this.authService.isAuthenticated());
         
         this.successMessage = 'Login successful! Redirecting...';
         this.isLoading = false;
         
         // Navigate after a short delay to show success message
         setTimeout(() => {
+          console.log('🔄 Navigating to /req...');
           this.router.navigate(['/req']);
         }, 1500);
       },
       error: (error) => {
-        console.error('Login failed:', error);
+        console.error('❌ Login failed:', error);
+        console.error('❌ Error status:', error.status);
+        console.error('❌ Error message:', error.message);
+        console.error('❌ Error details:', error.error);
         this.isLoading = false;
         
         // Handle different types of errors

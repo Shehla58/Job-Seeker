@@ -47,14 +47,15 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
   locationInputValue: string = '';
 
   // Selected tags - EXACT from images
-  selectedIndustries: string[] = [
+  // Default values for fallback
+  defaultIndustries: string[] = [
     'Software Development',
     'Information Technology',
     'E-commerce',
     'Telecommunications',
     'Financial Services'
   ];
-  selectedSkills: string[] = [
+  defaultSkills: string[] = [
     'DevOps',
     'Software Architecture',
     'Microservices',
@@ -76,13 +77,18 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
     'Budget Management',
     'Performance Optimization'
   ];
-  selectedLocations: string[] = [
+  defaultLocations: string[] = [
     'Rawalpindi, Pakistan',
     'Islamabad, Pakistan',
     'Taxila, Pakistan',
     'Murree, Pakistan',
     'Wah Cantonment, Pakistan'
   ];
+
+  // Selected values (will be populated with API + defaults)
+  selectedIndustries: string[] = [];
+  selectedSkills: string[] = [];
+  selectedLocations: string[] = [];
   
   // Time selections
   hours = Array.from({length: 12}, (_, i) => i + 1);
@@ -140,8 +146,20 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     // Initialize with default values or use the input jobTitle
-    this.formData.jobTitle = this.jobTitle || 'Software Engineer';
+    this.formData.jobTitle = this.jobTitle || 'Chief Software Engineer';
     this.formData.coverLetter = 'I am a passionate and results-driven professional with extensive experience in software development. My expertise includes modern web technologies, agile methodologies, and a proven track record of delivering high-quality solutions that drive business value.';
+
+    // Initialize selected arrays with default values
+    this.selectedIndustries = [...this.defaultIndustries];
+    this.selectedSkills = [...this.defaultSkills];
+    this.selectedLocations = [...this.defaultLocations];
+
+    console.log('🔄 Initial form data with defaults:', {
+      jobTitle: this.formData.jobTitle,
+      industries: this.selectedIndustries,
+      skills: this.selectedSkills,
+      locations: this.selectedLocations
+    });
 
     // Populate form data from API response if available
     if (this.smartApplicationData?.result) {
@@ -150,41 +168,96 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
       const data = this.smartApplicationData.result;
       
       // Update form data
-      this.formData.jobTitle = data.jobTitle;
-      this.formData.coverLetter = data.coverLetter;
-      this.formData.fromSalary = data.salaryFrom;
-      this.formData.toSalary = data.salaryTo;
+      this.formData.jobTitle = data.jobTitle || 'Chief Software Engineer';
+      
+      // Handle cover letter - use API data if available, otherwise keep default
+      if (data.coverLetter && data.coverLetter.trim()) {
+        this.formData.coverLetter = data.coverLetter;
+        console.log('📡 API Cover Letter:', data.coverLetter);
+      } else {
+        console.log('📡 No API cover letter, using default');
+      }
+      
+      this.formData.fromSalary = data.salaryFrom || 80000;
+      this.formData.toSalary = data.salaryTo || 150000;
       
       // Update time selections
       this.fromTime = this.parseTimeString(data.timingFrom);
       this.toTime = this.parseTimeString(data.timingTo);
       
-      // Update selected industries
-      this.selectedIndustries = data.smartApplicationIndustries.map(industry => industry.name);
+      // Combine API data with defaults for industries
+      if (data.smartApplicationIndustries && data.smartApplicationIndustries.length > 0) {
+        const apiIndustries = data.smartApplicationIndustries.map(industry => industry.name);
+        console.log('📡 API Industries:', apiIndustries);
+        
+        // Start with API industries, then add defaults that aren't already included
+        this.selectedIndustries = [...apiIndustries];
+        this.defaultIndustries.forEach(industry => {
+          if (!this.selectedIndustries.includes(industry)) {
+            this.selectedIndustries.push(industry);
+          }
+        });
+        console.log('✅ Combined Industries:', this.selectedIndustries);
+      }
+      // Otherwise keep the default industries (5 items as shown in image)
       
-      // Update selected skills
-      this.selectedSkills = data.smartApplicationSkills.map(skill => skill.name);
+      // Combine API data with defaults for skills
+      if (data.smartApplicationSkills && data.smartApplicationSkills.length > 0) {
+        const apiSkills = data.smartApplicationSkills.map(skill => skill.name);
+        console.log('📡 API Skills:', apiSkills);
+        
+        // Start with API skills, then add defaults that aren't already included
+        this.selectedSkills = [...apiSkills];
+        this.defaultSkills.forEach(skill => {
+          if (!this.selectedSkills.includes(skill)) {
+            this.selectedSkills.push(skill);
+          }
+        });
+        console.log('✅ Combined Skills:', this.selectedSkills);
+      }
+      // Otherwise keep the default skills (20 items as shown in image)
       
-      // Update selected locations
-      this.selectedLocations = data.smartApplicationLocations.map(location => location.name);
+      // Combine API data with defaults for locations
+      if (data.smartApplicationLocations && data.smartApplicationLocations.length > 0) {
+        const apiLocations = data.smartApplicationLocations.map(location => location.name);
+        console.log('📡 API Locations:', apiLocations);
+        
+        // Start with API locations, then add defaults that aren't already included
+        this.selectedLocations = [...apiLocations];
+        this.defaultLocations.forEach(location => {
+          if (!this.selectedLocations.includes(location)) {
+            this.selectedLocations.push(location);
+          }
+        });
+        console.log('✅ Combined Locations:', this.selectedLocations);
+      }
+      // Otherwise keep the default locations (5 items as shown in image)
       
       // Update job types
       this.formData.jobTypes = {
-        fullTime: data.smartApplicationJobTypes.includes('Full-time'),
-        partTime: data.smartApplicationJobTypes.includes('Part-time'),
-        contract: data.smartApplicationJobTypes.includes('Contract'),
-        internship: data.smartApplicationJobTypes.includes('Internship')
+        fullTime: data.smartApplicationJobTypes?.includes('Full-time') ?? true,
+        partTime: data.smartApplicationJobTypes?.includes('Part-time') ?? false,
+        contract: data.smartApplicationJobTypes?.includes('Contract') ?? false,
+        internship: data.smartApplicationJobTypes?.includes('Internship') ?? false
       };
       
       // Update workplace types
       this.formData.workplaceTypes = {
-        onsite: data.smartApplicationWorkplaceTypes.includes('On-site'),
-        remote: data.smartApplicationWorkplaceTypes.includes('Remote'),
-        hybrid: data.smartApplicationWorkplaceTypes.includes('Hybrid')
+        onsite: data.smartApplicationWorkplaceTypes?.includes('On-site') ?? false,
+        remote: data.smartApplicationWorkplaceTypes?.includes('Remote') ?? true,
+        hybrid: data.smartApplicationWorkplaceTypes?.includes('Hybrid') ?? true
       };
       
       console.log('Form data updated with API response');
     }
+    
+    console.log('✅ Final form data:', {
+      jobTitle: this.formData.jobTitle,
+      coverLetter: this.formData.coverLetter,
+      industries: this.selectedIndustries,
+      skills: this.selectedSkills,
+      locations: this.selectedLocations
+    });
   }
 
   /**
@@ -501,48 +574,42 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
   }
 
   onLaunchNow() {
-    console.log('Launch Now clicked - starting transition');
-    console.log('Job Title to be stored:', this.formData.jobTitle);
-    console.log('Form data to be stored:', {
-      jobTitle: this.formData.jobTitle,
-      selectedIndustries: this.selectedIndustries,
-      selectedSkills: this.selectedSkills,
-      fromTime: this.fromTime,
-      toTime: this.toTime
-    });
+    console.log('🚀 Launch Now clicked - starting transition');
+    console.log('📝 Job Title to be stored:', this.formData.jobTitle);
+    console.log('📝 Selected Industries:', this.selectedIndustries);
+    console.log('📝 Selected Skills:', this.selectedSkills);
+    console.log('📝 From Time:', this.fromTime);
+    console.log('📝 To Time:', this.toTime);
     
     // Store only specific fields: title, skills, timing, industries
     const specificFormData: SmartApplicationFormData = {
       formData: {
         jobTitle: this.formData.jobTitle,
-        coverLetter: '', // Not storing
-        educationLevel: '', // Not storing
-        experienceLevel: '', // Not storing
-        fromSalary: 0, // Not storing
-        toSalary: 0, // Not storing
-        selectedResume: '', // Not storing
-        activateSmart: false, // Not storing
-        jobTypes: { // Not storing
-          fullTime: false,
-          partTime: false,
-          contract: false,
-          internship: false
-        },
-        workplaceTypes: { // Not storing
-          onsite: false,
-          remote: false,
-          hybrid: false
-        }
+        coverLetter: this.formData.coverLetter, // Store cover letter
+        educationLevel: this.formData.educationLevel, // Store education
+        experienceLevel: this.formData.experienceLevel, // Store experience
+        fromSalary: this.formData.fromSalary, // Store salary
+        toSalary: this.formData.toSalary, // Store salary
+        selectedResume: this.formData.selectedResume, // Store resume
+        activateSmart: this.formData.activateSmart, // Store smart activation
+        jobTypes: this.formData.jobTypes, // Store job types
+        workplaceTypes: this.formData.workplaceTypes // Store workplace types
       },
       selectedIndustries: this.selectedIndustries,
       selectedSkills: this.selectedSkills,
-      selectedLocations: [], // Not storing
+      selectedLocations: this.selectedLocations, // Store locations
       fromTime: this.fromTime,
       toTime: this.toTime
     };
     
-    console.log('Storing job title in service:', this.formData.jobTitle);
+    console.log('💾 Storing complete form data in service:', specificFormData);
     this.smartApplicationDataService.storeFormData(specificFormData);
+    
+    // Verify data was stored
+    const storedData = this.smartApplicationDataService.getFormData();
+    console.log('✅ Verification - Data stored in service:', storedData);
+    console.log('✅ Verification - Job Title stored:', storedData?.formData?.jobTitle);
+    
     this.startLoadingTransition();
   }
 

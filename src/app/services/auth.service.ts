@@ -32,17 +32,26 @@ export class AuthService {
    * Login user and store token
    */
   login(credentials: LoginRequest): Observable<LoginResponse> {
+    console.log('🔍 AuthService.login called with credentials:', credentials);
+    
     return this.http.post<LoginResponse>('http://localhost:5000/api/Account/login', credentials, {
       headers: new HttpHeaders({
         'Content-Type': 'application/json'
       })
     }).pipe(
       tap(response => {
-        if (response.token) {
+        console.log('🔍 AuthService.login tap operator called');
+        console.log('🔍 Response in tap:', response);
+        console.log('🔍 Response token:', response.token);
+        
+        if (response && response.token) {
+          console.log('🔍 Storing token in AuthService...');
           this.storeToken(response.token);
           this.storeUserEmail(credentials.email);
           this.isAuthenticatedSubject.next(true);
-          console.log('User logged in successfully');
+          console.log('✅ User logged in successfully in AuthService');
+        } else {
+          console.error('❌ No token in response or response is invalid');
         }
       })
     );
@@ -76,7 +85,15 @@ export class AuthService {
    * Check if user is authenticated
    */
   isAuthenticated(): boolean {
-    return this.hasToken();
+    const hasToken = this.hasToken();
+    console.log('🔍 AuthService.isAuthenticated() called, hasToken:', hasToken);
+    
+    // Update the BehaviorSubject to match current state
+    if (hasToken !== this.isAuthenticatedSubject.value) {
+      this.isAuthenticatedSubject.next(hasToken);
+    }
+    
+    return hasToken;
   }
 
   /**
@@ -84,10 +101,22 @@ export class AuthService {
    */
   getAuthHeaders(): HttpHeaders {
     const token = this.getToken();
-    return new HttpHeaders({
+    console.log('🔍 getAuthHeaders called, token:', token);
+    console.log('🔍 Token exists:', !!token);
+    console.log('🔍 Token length:', token?.length);
+    
+    if (!token) {
+      console.error('❌ No authentication token found');
+      throw new Error('No authentication token found');
+    }
+    
+    const headers = new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${token}`
     });
+    
+    console.log('🔍 Headers created:', headers);
+    return headers;
   }
 
   /**
@@ -95,6 +124,8 @@ export class AuthService {
    */
   private storeToken(token: string): void {
     localStorage.setItem(this.TOKEN_KEY, token);
+    console.log('🔍 Token stored successfully:', !!token);
+    console.log('🔍 Token value:', token);
   }
 
   /**
@@ -108,7 +139,10 @@ export class AuthService {
    * Check if token exists in localStorage
    */
   private hasToken(): boolean {
-    return !!localStorage.getItem(this.TOKEN_KEY);
+    const token = localStorage.getItem(this.TOKEN_KEY);
+    console.log('🔍 AuthService.hasToken() called, token exists:', !!token);
+    return !!token;
   }
 }
+
 

@@ -23,22 +23,30 @@ export class GenerateSmartApplicationComponent implements OnInit, OnDestroy {
   constructor(private smartApplicationDataService: SmartApplicationDataService) {}
 
   ngOnInit(): void {
+    console.log('🚀 Generate Smart Application Component initialized');
+    
     // Get stored form data from service
     this.storedFormData = this.smartApplicationDataService.getFormData();
-    console.log('Generate Smart Application - Stored form data:', this.storedFormData);
-    console.log('Generate Smart Application - Job Title received:', this.storedFormData?.formData?.jobTitle);
+    console.log('📥 Generate Smart Application - Initial stored form data:', this.storedFormData);
+    console.log('📥 Generate Smart Application - Initial Job Title:', this.storedFormData?.formData?.jobTitle);
+    console.log('📥 Generate Smart Application - Initial Industries:', this.storedFormData?.selectedIndustries);
+    console.log('📥 Generate Smart Application - Initial Skills:', this.storedFormData?.selectedSkills);
+    console.log('📥 Generate Smart Application - Initial Times:', this.storedFormData?.fromTime, this.storedFormData?.toTime);
     
     if (this.smartApplicationData) {
-      console.log('Generate Smart Application - API data:', this.smartApplicationData);
+      console.log('📥 Generate Smart Application - API data:', this.smartApplicationData);
     }
     
     // Subscribe to form data changes
     this.smartApplicationDataService.formData$.pipe(
       takeUntil(this.destroy$)
     ).subscribe(data => {
+      console.log('🔄 Generate Smart Application - Form data updated:', data);
       this.storedFormData = data;
-      console.log('Generate Smart Application - Updated form data:', this.storedFormData);
-      console.log('Generate Smart Application - Updated Job Title:', this.storedFormData?.formData?.jobTitle);
+      console.log('✅ Generate Smart Application - Updated stored form data:', this.storedFormData);
+      console.log('✅ Generate Smart Application - Updated Job Title:', this.storedFormData?.formData?.jobTitle);
+      console.log('✅ Generate Smart Application - Updated Industries:', this.storedFormData?.selectedIndustries);
+      console.log('✅ Generate Smart Application - Updated Skills:', this.storedFormData?.selectedSkills);
     });
   }
 
@@ -69,5 +77,18 @@ export class GenerateSmartApplicationComponent implements OnInit, OnDestroy {
 
   onTagClick(tag: string, type: string): void {
     console.log(`${type} tag clicked: ${tag}`);
+  }
+
+  /**
+   * Format time for display
+   */
+  formatTime(time: any): string {
+    if (!time) return '9:00 AM - 6:00 PM';
+    
+    const hour = time.hour || 9;
+    const minute = time.minute || 0;
+    const meridiem = time.meridiem || 'AM';
+    
+    return `${hour}:${minute.toString().padStart(2, '0')} ${meridiem}`;
   }
 }

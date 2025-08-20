@@ -43,6 +43,8 @@ export class RequestComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    console.log('🚀 RequestComponent initialized');
+    
     // Listen to router events to update current page
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
@@ -58,24 +60,13 @@ export class RequestComponent implements OnInit {
     });
   }
 
-  onJobSearch() {
+    onJobSearch() {
     const query = this.jobSearch.trim();
     if (!query) return;
     
     console.log('🔍 Searching for job:', query);
     
-    // Check authentication before making API call
-    if (!this.authService.isAuthenticated()) {
-      console.error('❌ User not authenticated, cannot call API');
-      alert('Please log in first to use this feature.');
-      this.router.navigate(['/sign-in']);
-      return;
-    }
-
-    console.log('✅ User authenticated, making API call');
-    console.log('🔑 Using token:', this.authService.getToken());
-    
-    // Call the Smart Application API
+    // Call the Smart Application API directly without authentication checks
     this.smartApplicationService.generateSmartApplication(query).subscribe({
       next: (response) => {
         console.log('✅ Smart Application API Response:', response);
@@ -84,23 +75,7 @@ export class RequestComponent implements OnInit {
       },
       error: (error) => {
         console.error('❌ Error generating smart application:', error);
-        
-        if (error.status === 400 && error.error?.message === 'User not found.') {
-          console.error('❌ Authentication issue - User not found');
-          alert('Authentication error. Please log in again.');
-          this.authService.logout();
-          this.router.navigate(['/sign-in']);
-        } else if (error.status === 401) {
-          console.error('❌ Unauthorized - Token may be invalid');
-          alert('Session expired. Please log in again.');
-          this.authService.logout();
-          this.router.navigate(['/sign-in']);
-        } else {
-          console.error('❌ Other error:', error);
-          alert('An error occurred. Please try again.');
-        }
-        
-        // Still proceed with the generation process even if API fails
+        // Always proceed with the generation process even if API fails
         this.startGenerationProcess();
       }
     });
