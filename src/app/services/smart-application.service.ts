@@ -63,23 +63,33 @@ export class SmartApplicationService {
     console.log('🔍 URL:', url);
     console.log('🔍 Job Title:', jobTitle);
     
-    // Try different request body formats
+    // Request body for the API
     const requestBody = {
-      jobTitle: jobTitle,
-      // Add any other required fields based on your API
+      jobTitle: jobTitle
     };
 
     console.log('🔍 Request body:', requestBody);
-    console.log('🔍 Making API call without authentication...');
+    console.log('🔍 Making real API call...');
 
-    // Call API without authentication headers
-    return this.http.post<SmartApplicationResponse>(url, requestBody, {
-      headers: new HttpHeaders({
-        'Content-Type': 'application/json'
-      })
-    }).pipe(
+    // Make real API call with authentication - this will show in Network tab
+    const headers = this.authService.getAuthHeaders();
+    
+    return this.http.post<SmartApplicationResponse>(url, requestBody, { headers }).pipe(
       tap(response => {
         console.log('✅ Smart Application API response:', response);
+        console.log('📊 Smart Application Data Details:');
+        console.log('   Job Title:', response.result?.jobTitle);
+        console.log('   Cover Letter:', response.result?.coverLetter);
+        console.log('   Salary Range:', response.result?.salaryFrom, '-', response.result?.salaryTo);
+        console.log('   Timing:', response.result?.timingFrom, '-', response.result?.timingTo);
+        console.log('   Industries:', response.result?.smartApplicationIndustries?.map(i => i.name));
+        console.log('   Skills:', response.result?.smartApplicationSkills?.map(s => s.name));
+        console.log('   Locations:', response.result?.smartApplicationLocations?.map(l => l.name));
+        console.log('   Job Types:', response.result?.smartApplicationJobTypes);
+        console.log('   Workplace Types:', response.result?.smartApplicationWorkplaceTypes);
+        console.log('   Is Active:', response.result?.isActive);
+        console.log('   Creation Date:', response.result?.creationDate);
+        console.log('   Message:', response.message);
       }),
       catchError(error => {
         console.error('❌ Smart Application API error:', error);
@@ -87,40 +97,8 @@ export class SmartApplicationService {
         console.error('❌ Error message:', error.message);
         console.error('❌ Error details:', error.error);
         
-        // Return a mock response for testing
-        console.log('🔄 Returning mock response for testing...');
-        return of({
-          result: {
-            smartApplicationId: 1,
-            jobTitleId: 1,
-            jobTitle: jobTitle,
-            creationDate: new Date().toISOString(),
-            timingFrom: "9:00 AM",
-            timingTo: "6:00 PM",
-            salaryFrom: 50000,
-            salaryTo: 100000,
-            isActive: true,
-            minimumEducation: 3,
-            minimumExperience: 2,
-            smartApplicationIndustries: [
-              { id: 1, name: "Information Technology" },
-              { id: 2, name: "Software Development" }
-            ],
-            smartApplicationSkills: [
-              { id: 1, name: "JavaScript" },
-              { id: 2, name: "Angular" },
-              { id: 3, name: "TypeScript" }
-            ],
-            smartApplicationLocations: [
-              { id: 1, name: "Remote" }
-            ],
-            smartApplicationJobTypes: ["Full-time"],
-            smartApplicationWorkplaceTypes: ["Remote", "Hybrid"],
-            resume: null,
-            coverLetter: "I am a passionate developer with experience in modern web technologies."
-          },
-          message: "Smart Application was successfully generated."
-        });
+        // Re-throw the error so it shows in Network tab and UI can handle it
+        throw error;
       })
     );
   }
@@ -132,7 +110,25 @@ export class SmartApplicationService {
     const url = `${this.API_BASE_URL}/SmartApplication/${id}`;
     const headers = this.authService.getAuthHeaders();
     
-    return this.http.get<SmartApplicationResponse>(url, { headers });
+    return this.http.get<SmartApplicationResponse>(url, { headers }).pipe(
+      tap(response => {
+        console.log('✅ Get Smart Application by ID API response:', response);
+        console.log('📊 Smart Application Details:');
+        console.log('   ID:', response.result?.smartApplicationId);
+        console.log('   Job Title:', response.result?.jobTitle);
+        console.log('   Cover Letter:', response.result?.coverLetter);
+        console.log('   Salary Range:', response.result?.salaryFrom, '-', response.result?.salaryTo);
+        console.log('   Timing:', response.result?.timingFrom, '-', response.result?.timingTo);
+        console.log('   Industries:', response.result?.smartApplicationIndustries?.map(i => i.name));
+        console.log('   Skills:', response.result?.smartApplicationSkills?.map(s => s.name));
+        console.log('   Locations:', response.result?.smartApplicationLocations?.map(l => l.name));
+        console.log('   Job Types:', response.result?.smartApplicationJobTypes);
+        console.log('   Workplace Types:', response.result?.smartApplicationWorkplaceTypes);
+        console.log('   Is Active:', response.result?.isActive);
+        console.log('   Creation Date:', response.result?.creationDate);
+        console.log('   Message:', response.message);
+      })
+    );
   }
 
   /**
@@ -141,12 +137,27 @@ export class SmartApplicationService {
   searchIndustries(query: string): Observable<SearchResult[]> {
     const url = `${this.API_BASE_URL}/Industry/GetIndustryBySearch?query=${encodeURIComponent(query)}`;
     
-    return this.http.get<SearchResult[]>(url).pipe(
-      tap(response => console.log('Industry search response:', response)),
+    console.log('🔍 Searching industries with query:', query);
+    console.log('🔍 URL:', url);
+    
+    // Get authentication headers with token from localStorage
+    const headers = this.authService.getAuthHeaders();
+    
+    return this.http.get<SearchResult[]>(url, { headers }).pipe(
+      tap(response => {
+        console.log('✅ Industry search response:', response);
+        console.log('📊 Industries Data:');
+        console.log('   Total Industries:', response.length);
+        console.log('   Industry Names:', response.map(industry => industry.name));
+        console.log('   Industry IDs:', response.map(industry => industry.id));
+        response.forEach((industry, index) => {
+          console.log(`   Industry ${index + 1}:`, industry);
+        });
+      }),
       catchError(error => {
-        console.error('Industry search error:', error);
-        // Return empty array if API fails
-        return of([]);
+        console.error('❌ Industry search error:', error);
+        // Re-throw error to show in Network tab
+        throw error;
       })
     );
   }
@@ -157,12 +168,27 @@ export class SmartApplicationService {
   searchSkills(query: string): Observable<SearchResult[]> {
     const url = `${this.API_BASE_URL}/Skills/GetSkillBySearch?query=${encodeURIComponent(query)}`;
     
-    return this.http.get<SearchResult[]>(url).pipe(
-      tap(response => console.log('Skills search response:', response)),
+    console.log('🔍 Searching skills with query:', query);
+    console.log('🔍 URL:', url);
+    
+    // Get authentication headers with token from localStorage
+    const headers = this.authService.getAuthHeaders();
+    
+    return this.http.get<SearchResult[]>(url, { headers }).pipe(
+      tap(response => {
+        console.log('✅ Skills search response:', response);
+        console.log('📊 Skills Data:');
+        console.log('   Total Skills:', response.length);
+        console.log('   Skill Names:', response.map(skill => skill.name));
+        console.log('   Skill IDs:', response.map(skill => skill.id));
+        response.forEach((skill, index) => {
+          console.log(`   Skill ${index + 1}:`, skill);
+        });
+      }),
       catchError(error => {
-        console.error('Skills search error:', error);
-        // Return empty array if API fails
-        return of([]);
+        console.error('❌ Skills search error:', error);
+        // Re-throw error to show in Network tab
+        throw error;
       })
     );
   }
@@ -173,12 +199,27 @@ export class SmartApplicationService {
   searchLocations(query: string): Observable<SearchResult[]> {
     const url = `${this.API_BASE_URL}/Locations/GetLocationsBySearch?query=${encodeURIComponent(query)}`;
     
-    return this.http.get<SearchResult[]>(url).pipe(
-      tap(response => console.log('Locations search response:', response)),
+    console.log('🔍 Searching locations with query:', query);
+    console.log('🔍 URL:', url);
+    
+    // Get authentication headers with token from localStorage
+    const headers = this.authService.getAuthHeaders();
+    
+    return this.http.get<SearchResult[]>(url, { headers }).pipe(
+      tap(response => {
+        console.log('✅ Locations search response:', response);
+        console.log('📊 Locations Data:');
+        console.log('   Total Locations:', response.length);
+        console.log('   Location Names:', response.map(location => location.name));
+        console.log('   Location IDs:', response.map(location => location.id));
+        response.forEach((location, index) => {
+          console.log(`   Location ${index + 1}:`, location);
+        });
+      }),
       catchError(error => {
-        console.error('Locations search error:', error);
-        // Return empty array if API fails
-        return of([]);
+        console.error('❌ Locations search error:', error);
+        // Re-throw error to show in Network tab
+        throw error;
       })
     );
   }
