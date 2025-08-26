@@ -34,7 +34,17 @@ export class AuthService {
   login(credentials: LoginRequest): Observable<LoginResponse> {
     console.log('🔍 AuthService.login called with credentials:', credentials);
     
-    return this.http.post<LoginResponse>('http://localhost:5000/api/Account/login', credentials, {
+    // Try different possible request formats
+    const requestBody = {
+      email: credentials.email,
+      password: credentials.password,
+      username: credentials.email, // Some APIs use username instead of email
+      userName: credentials.email  // Alternative casing
+    };
+    
+    console.log('🔍 Request body:', requestBody);
+    
+    return this.http.post<LoginResponse>('http://localhost:5000/api/Account/login', requestBody, {
       headers: new HttpHeaders({
         'Content-Type': 'application/json'
       })

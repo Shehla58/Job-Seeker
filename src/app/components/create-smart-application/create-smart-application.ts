@@ -117,10 +117,10 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
   currentLaunchStepIndex = 0;
   
   loadingSteps = [
-    'Loading Preferences',
-    'Loading Skills',
-    'Loading Status',
-    'Loading Resumes'
+    'Preferences',
+    'Skills',
+    'Status',
+    'Resumes'
   ];
   
   launchSteps = [

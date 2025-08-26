@@ -331,6 +331,7 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
   background: $input-bg;
   border: 1px solid $border-color;
   border-radius: 12px;
+  position: relative;
   
   .avatar {
     width: 40px;
@@ -390,6 +391,46 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
       color: $text-white;
     }
   }
+
+  // Logout dropdown styling
+  .logout-dropdown {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    background: $panel-bg;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    min-width: 140px;
+    z-index: 1000;
+    margin-bottom: 8px;
+    animation: dropdownFadeIn 0.2s ease-out;
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      color: $text-white;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      border-radius: 6px;
+      margin: 4px;
+
+      &:hover {
+        background: $input-bg;
+      }
+
+      .icon {
+        font-size: 14px;
+      }
+
+      span:last-child {
+        font-size: 14px;
+        font-weight: 500;
+      }
+    }
+  }
 }
 
 // Content area - EXACT from image with one-view layout
@@ -433,14 +474,17 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
     text-align: center;
     
     .generation-title {
-      font-size: 42px;
-      font-weight: 800;
+      font-size: 38px; // Same size as transition screens
+      font-weight: 600; // Semi-bold weight to match transition screens
       color: $text-white;
       margin-bottom: 16px;
+      letter-spacing: 0.5px; // Normal letter spacing as shown in transition screens
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3); // Same shadow as transition screens
       
       .accent {
         color: $primary-blue;
-        animation: glowPulse 2s ease-in-out infinite;
+        text-shadow: 0 0 20px rgba(63,156,255,0.4);
+        animation: glowPulse 2s ease-in-out infinite alternate;
       }
     }
   }
@@ -487,12 +531,13 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
   .left {
     padding-left: 20px; // Reduced padding to remove extra space
     h1 {
-      font-size: 42px; // Slightly reduced size
-      font-weight: 800;
+      font-size: 38px; // Same size as transition screens
+      font-weight: 600; // Semi-bold weight to match transition screens
       color: $text-white;
       margin-bottom: 12px; // Reduced margin to remove extra space
       line-height: 1.1;
-      letter-spacing: -0.5px;
+      letter-spacing: 0.5px; // Normal letter spacing as shown in transition screens
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3); // Same shadow as transition screens
     }
     
     p {
@@ -644,4 +689,15 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.5; }
+}
+
+@keyframes dropdownFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }

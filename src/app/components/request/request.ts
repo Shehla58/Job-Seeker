@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
@@ -24,6 +24,7 @@ export class RequestComponent implements OnInit {
   currentPage = 'Let\'s Get Hired';
   generatedJobData: any = null;
   smartApplicationData: SmartApplicationResponse | null = null;
+  showLogoutDropdown = false;
   
   // Generation transition properties
   isGenerating = false;
@@ -145,5 +146,31 @@ export class RequestComponent implements OnInit {
     // Navigate from create-smart-application to generate-smart-application
     this.currentPage = 'Smart Applications';
     console.log('Navigating to Smart Applications');
+  }
+
+  toggleLogoutDropdown(): void {
+    console.log('🚀 Toggle logout dropdown called');
+    this.showLogoutDropdown = !this.showLogoutDropdown;
+    console.log('Dropdown toggled:', this.showLogoutDropdown);
+  }
+
+  // Alternative method name in case of conflicts
+  toggleDropdown(): void {
+    this.toggleLogoutDropdown();
+  }
+
+  logout() {
+    console.log('🚪 Logging out user...');
+    this.authService.logout();
+    this.showLogoutDropdown = false;
+    this.router.navigate(['/signin']);
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: Event) {
+    const target = event.target as HTMLElement;
+    if (!target.closest('.profile-card')) {
+      this.showLogoutDropdown = false;
+    }
   }
 }

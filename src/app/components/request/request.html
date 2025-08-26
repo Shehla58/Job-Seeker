@@ -82,8 +82,7 @@
       </div>
       <div class="profile-card">
         <div class="avatar">
-          <img *ngIf="profileImg" [src]="profileImg" alt="Profile" />
-          <span *ngIf="!profileImg">H</span>
+          <img src="assets/saudi1.png" alt="Profile" />
         </div>
         <div class="info">
           <div class="name">Hafiz Huzaifa Ahmad</div>
@@ -91,7 +90,13 @@
             <span class="dot"></span>Online
           </div>
         </div>
-        <div class="more">⋯</div>
+        <div class="more" (click)="toggleDropdown()" style="cursor: pointer;">⋯</div>
+        <div class="logout-dropdown" *ngIf="showLogoutDropdown">
+          <div class="dropdown-item" (click)="logout()">
+            <span class="icon">🚪</span>
+            <span>Logout</span>
+          </div>
+        </div>
       </div>
     </aside>
 

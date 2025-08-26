@@ -72,11 +72,11 @@ $tag-border: rgba(63, 156, 255, 0.35);
     text-align: center;
     
     .loading-title {
-      font-size: 42px;
-      font-weight: 800;
+      font-size: 38px; // Medium-large to match first image exactly
+      font-weight: 600; // Semi-bold weight to match first image
       color: $text-white;
       margin-bottom: 0;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px; // Normal letter spacing as shown in image
       animation: fadeInOut 1.5s ease-in-out;
       text-shadow: 0 2px 10px rgba(0,0,0,0.3);
       
@@ -106,11 +106,11 @@ $tag-border: rgba(63, 156, 255, 0.35);
     text-align: center;
     
     .launch-title {
-      font-size: 42px;
-      font-weight: 800;
+      font-size: 38px; // Same size as loading screen for consistency
+      font-weight: 600; // Same weight as loading screen
       color: $text-white;
       margin-bottom: 32px;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px; // Normal letter spacing
       animation: fadeInTransition 0.8s ease-in-out;
       text-shadow: 0 2px 10px rgba(0,0,0,0.3);
       
@@ -218,20 +218,23 @@ $tag-border: rgba(63, 156, 255, 0.35);
     }
     
     .success-title {
-      font-size: 42px;
-      font-weight: 800;
+      font-size: 58px; // Very large to match second image exactly
+      font-weight: 900; // Extremely bold weight to match image
       color: $text-white;
-      margin-bottom: 20px;
-      letter-spacing: 1px;
+      margin-bottom: 24px;
+      letter-spacing: 4px; // Expanded letter spacing as shown in image
       animation: fadeInUp 0.8s ease-out 0.5s both;
+      text-shadow: 0 8px 30px rgba(0,0,0,0.7); // Enhanced shadow for dramatic effect
+      line-height: 1.1; // Tighter line height for impact
     }
     
     .success-description {
-      font-size: 18px;
+      font-size: 20px; // Comfortable size to match second image
       color: $text-muted;
       margin-bottom: 40px;
-      line-height: 1.6;
+      line-height: 1.6; // Comfortable line height as shown in image
       animation: fadeInUp 0.8s ease-out 0.7s both;
+      letter-spacing: 0.3px; // Slight letter spacing for readability
     }
     
     .next-btn {
