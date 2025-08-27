@@ -18,21 +18,12 @@ export const routes: Routes = [
     component: SignInComponent
   },
   {
-    path: 'generate-job',
-    component: GenerateJobComponent
-  },
-  {
-    path: '',
-    redirectTo: 'signin',
-    pathMatch: 'full'
-  },
-  {
     path: 'req',
     component: RequestComponent,
     children: [
       {
-        path: 'smart-applications',
-        component: CreateSmartApplicationComponent
+        path: '',
+        component: RequestComponent
       },
       {
         path: 'create-smart-application',
@@ -43,7 +34,7 @@ export const routes: Routes = [
         component: GenerateSmartApplicationComponent
       },
       {
-        path: 'create-job-opening',
+        path: 'generate-job',
         component: GenerateJobComponent
       },
       {
@@ -52,18 +43,9 @@ export const routes: Routes = [
       }
     ]
   },
-  // Standalone routes for direct access
   {
-    path: 'create-smart-application',
-    component: CreateSmartApplicationComponent
-  },
-  {
-    path: 'generate-smart-application',
-    component: GenerateSmartApplicationComponent
-  },
- 
-  {
-    path: 'preview-job',
-    component: PreviewJobOpeningComponent
+    path: '',
+    redirectTo: 'signin',
+    pathMatch: 'full'
   }
 ];

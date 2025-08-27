@@ -61,7 +61,7 @@ export class RequestComponent implements OnInit {
     });
   }
 
-    onJobSearch() {
+  onJobSearch() {
     const query = this.jobSearch.trim();
     if (!query) return;
     
@@ -97,6 +97,7 @@ export class RequestComponent implements OnInit {
         setTimeout(() => {
           this.isGenerating = false;
           this.currentPage = 'Create Smart Application';
+          window.history.pushState({}, '', '/req/create-smart-application');
         }, 2000);
       }
     }, 1800);
@@ -104,12 +105,32 @@ export class RequestComponent implements OnInit {
 
   onMenuClick(page: string) {
     this.currentPage = page;
+    
+    // Update URL using History API without actually navigating
+    switch(page) {
+      case 'Let\'s Get Hired':
+        window.history.pushState({}, '', '/req');
+        break;
+      case 'Create Smart Application':
+        window.history.pushState({}, '', '/req/create-smart-application');
+        break;
+      case 'Smart Applications':
+        window.history.pushState({}, '', '/req/generate-smart-application');
+        break;
+      case 'My Jobs':
+        window.history.pushState({}, '', '/req/generate-job');
+        break;
+      case 'Preview Job':
+        window.history.pushState({}, '', '/req/preview-job');
+        break;
+    }
   }
 
   onBackToHome() {
     this.currentPage = 'Let\'s Get Hired';
     this.jobSearch = '';
     this.smartApplicationData = null;
+    window.history.pushState({}, '', '/req');
   }
 
   onThemeToggle() {
@@ -140,11 +161,13 @@ export class RequestComponent implements OnInit {
   onJobGenerated(jobData: any) {
     this.generatedJobData = jobData;
     this.currentPage = 'Preview Job';
+    window.history.pushState({}, '', '/req/preview-job');
   }
 
   onSmartApplicationNext() {
     // Navigate from create-smart-application to generate-smart-application
     this.currentPage = 'Smart Applications';
+    window.history.pushState({}, '', '/req/generate-smart-application');
     console.log('Navigating to Smart Applications');
   }
 

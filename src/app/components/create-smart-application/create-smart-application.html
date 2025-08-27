@@ -35,10 +35,9 @@
         </div>
       </div>
       
-      <h1 class="success-title">Smart Application Generated Successfully!</h1>
+      <h1 class="success-title">Your Profile Has Been Dispatched!</h1>
       <p class="success-description">
-        Your smart application has been created and is ready for review. 
-        Click next to proceed to the next step.
+        Your smart application have been activated and is now being shared with relevant opportunities. Sit back and let the right job find you!
       </p>
       
       <button class="next-btn" (click)="onNext()">
@@ -72,7 +71,6 @@
           <p class="instruction">Choose industries relevant to your desired job.</p>
           <div class="input-field-enhanced">
             <input type="text" id="industry" placeholder="e.g. Information Technology" [(ngModel)]="industryInputValue" (keyup.enter)="addIndustry($event)" (input)="onIndustryInput($event)" (blur)="onInputBlur()" />
-            <button class="add-tag-btn" (click)="addIndustryFromButton($event)">+</button>
           </div>
           <!-- Industry Suggestions Dropdown -->
           <div class="suggestions-dropdown" *ngIf="showIndustrySuggestions && industrySuggestions.length > 0">
@@ -94,7 +92,6 @@
           <p class="instruction">List skills that you possess.</p>
           <div class="input-field-enhanced">
             <input type="text" id="skills" placeholder="e.g. React" [(ngModel)]="skillsInputValue" (keyup.enter)="addSkill($event)" (input)="onSkillInput($event)" (blur)="onInputBlur()" />
-            <button class="add-tag-btn" (click)="addSkillFromButton($event)">+</button>
           </div>
           <!-- Skills Suggestions Dropdown -->
           <div class="suggestions-dropdown" *ngIf="showSkillSuggestions && skillSuggestions.length > 0">
@@ -141,7 +138,6 @@
           <p class="instruction">Specify desired location or city.</p>
           <div class="input-field-enhanced">
             <input type="text" id="location" placeholder="e.g. Karachi, Pakistan" [(ngModel)]="locationInputValue" (keyup.enter)="addLocation($event)" (input)="onLocationInput($event)" (blur)="onInputBlur()" />
-            <button class="add-tag-btn" (click)="addLocationFromButton($event)">+</button>
           </div>
           <!-- Location Suggestions Dropdown -->
           <div class="suggestions-dropdown" *ngIf="showLocationSuggestions && locationSuggestions.length > 0">

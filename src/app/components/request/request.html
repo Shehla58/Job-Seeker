@@ -128,31 +128,31 @@
         </div>
       </section>
 
-             <!-- Create Smart Application Component -->
-       <app-create-smart-application 
-         *ngIf="currentPage === 'Create Smart Application'" 
-         [jobTitle]="jobSearch"
-         [smartApplicationData]="smartApplicationData"
-         (backToHome)="onBackToHome()"
-         (nextClicked)="onSmartApplicationNext()">
-       </app-create-smart-application>
-       
-               <!-- Generate Smart Application Component -->
-        <app-generate-smart-application 
-          *ngIf="currentPage === 'Smart Applications'"
-          [smartApplicationData]="smartApplicationData">
-        </app-generate-smart-application>
-        
-        <!-- Generate Job Component -->
-        <app-generatejob 
-          *ngIf="currentPage === 'My Jobs'"
-          (jobGenerated)="onJobGenerated($event)">
-        </app-generatejob>
-        
-        <!-- Preview Job Component -->
-        <app-preview-job-opening 
-          *ngIf="currentPage === 'Preview Job'">
-        </app-preview-job-opening>
+      <!-- Create Smart Application Component -->
+      <app-create-smart-application 
+        *ngIf="!isGenerating && currentPage === 'Create Smart Application'" 
+        [jobTitle]="jobSearch"
+        [smartApplicationData]="smartApplicationData"
+        (backToHome)="onBackToHome()"
+        (nextClicked)="onSmartApplicationNext()">
+      </app-create-smart-application>
+      
+      <!-- Generate Smart Application Component -->
+      <app-generate-smart-application 
+        *ngIf="!isGenerating && currentPage === 'Smart Applications'"
+        [smartApplicationData]="smartApplicationData">
+      </app-generate-smart-application>
+      
+      <!-- Generate Job Component -->
+      <app-generatejob 
+        *ngIf="!isGenerating && currentPage === 'My Jobs'"
+        (jobGenerated)="onJobGenerated($event)">
+      </app-generatejob>
+      
+      <!-- Preview Job Component -->
+      <app-preview-job-opening 
+        *ngIf="!isGenerating && currentPage === 'Preview Job'">
+      </app-preview-job-opening>
     </main>
   </div>
 </div>

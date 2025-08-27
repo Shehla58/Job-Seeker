@@ -145,6 +145,10 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
+    console.log('🚀 CreateSmartApplicationComponent initialized');
+    console.log('📊 SmartApplicationData:', this.smartApplicationData);
+    console.log('🔧 Setting up debouncing...');
+    
     // Initialize with default values or use the input jobTitle
     this.formData.jobTitle = this.jobTitle || 'Chief Software Engineer';
     this.formData.coverLetter = 'I am a passionate and results-driven professional with extensive experience in software development. My expertise includes modern web technologies, agile methodologies, and a proven track record of delivering high-quality solutions that drive business value.';
@@ -258,6 +262,10 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
       skills: this.selectedSkills,
       locations: this.selectedLocations
     });
+    
+    // Setup debouncing for search fields
+    this.setupDebouncing();
+    console.log('✅ Debouncing setup completed');
   }
 
   /**
@@ -281,11 +289,12 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
   }
 
   private setupDebouncing() {
+    console.log('🔧 Setting up debouncing for search fields...');
     // Industry search with API
     this.industryInput$.pipe(
-      debounceTime(500), // Wait 500ms after user stops typing
+      debounceTime(300), // Wait 300ms after user stops typing
       switchMap(query => {
-        if (query.trim().length >= 2) {
+        if (query.trim().length >= 1) {
           console.log('🔍 Searching industries for:', query);
           return this.smartApplicationService.searchIndustries(query);
         } else {
@@ -297,9 +306,11 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
       takeUntil(this.destroy$)
     ).subscribe({
       next: (results) => {
+        console.log('🎯 Industry search subscription received results:', results);
         this.industrySuggestions = results;
         this.showIndustrySuggestions = results.length > 0;
         console.log('✅ Industry search results:', results);
+        console.log('🔍 Show industry suggestions:', this.showIndustrySuggestions);
       },
       error: (error) => {
         console.error('❌ Industry search error:', error);
@@ -310,9 +321,9 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
 
     // Skills search with API
     this.skillInput$.pipe(
-      debounceTime(500), // Wait 500ms after user stops typing
+      debounceTime(300), // Wait 300ms after user stops typing
       switchMap(query => {
-        if (query.trim().length >= 2) {
+        if (query.trim().length >= 1) {
           console.log('🔍 Searching skills for:', query);
           return this.smartApplicationService.searchSkills(query);
         } else {
@@ -324,9 +335,11 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
       takeUntil(this.destroy$)
     ).subscribe({
       next: (results) => {
+        console.log('🎯 Skills search subscription received results:', results);
         this.skillSuggestions = results;
         this.showSkillSuggestions = results.length > 0;
         console.log('✅ Skills search results:', results);
+        console.log('🔍 Show skills suggestions:', this.showSkillSuggestions);
       },
       error: (error) => {
         console.error('❌ Skills search error:', error);
@@ -337,9 +350,9 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
 
     // Locations search with API
     this.locationInput$.pipe(
-      debounceTime(500), // Wait 500ms after user stops typing
+      debounceTime(300), // Wait 300ms after user stops typing
       switchMap(query => {
-        if (query.trim().length >= 2) {
+        if (query.trim().length >= 1) {
           console.log('🔍 Searching locations for:', query);
           return this.smartApplicationService.searchLocations(query);
         } else {
@@ -351,9 +364,11 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
       takeUntil(this.destroy$)
     ).subscribe({
       next: (results) => {
+        console.log('🎯 Locations search subscription received results:', results);
         this.locationSuggestions = results;
         this.showLocationSuggestions = results.length > 0;
         console.log('✅ Locations search results:', results);
+        console.log('🔍 Show location suggestions:', this.showLocationSuggestions);
       },
       error: (error) => {
         console.error('❌ Locations search error:', error);
@@ -366,21 +381,24 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
   // Suggestion click handlers
   onIndustrySuggestionClick(suggestion: SearchResult) {
     console.log('🎯 Industry suggestion clicked:', suggestion);
-    console.log('📊 Before adding - selectedIndustries:', this.selectedIndustries);
     console.log('📝 Current industry input value:', this.industryInputValue);
     
-    // Update input field FIRST using ngModel property
+    // Update input field with full suggestion text
     this.industryInputValue = suggestion.name;
     console.log('✅ Industry input field updated with:', suggestion.name);
-    console.log('🔍 Input field value after update:', this.industryInputValue);
     
-    // Add to selected industries
-    this.addIndustryFromValue(suggestion.name);
-    console.log('📊 After adding - selectedIndustries:', this.selectedIndustries);
-    
-    // Hide suggestions
+    // Hide suggestions but DON'T add to selected industries yet
     this.showIndustrySuggestions = false;
     this.industrySuggestions = [];
+    
+    // Focus back to input field so user can press Enter
+    setTimeout(() => {
+      const inputElement = document.getElementById('industry') as HTMLInputElement;
+      if (inputElement) {
+        inputElement.focus();
+        inputElement.select(); // Select all text so user can easily replace
+      }
+    }, 100);
     
     // Force change detection immediately
     this.cdr.detectChanges();
@@ -389,21 +407,24 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
 
   onSkillSuggestionClick(suggestion: SearchResult) {
     console.log('🎯 Skill suggestion clicked:', suggestion);
-    console.log('📊 Before adding - selectedSkills:', this.selectedSkills);
     console.log('📝 Current skills input value:', this.skillsInputValue);
     
-    // Update input field FIRST using ngModel property
+    // Update input field with full suggestion text
     this.skillsInputValue = suggestion.name;
     console.log('✅ Skills input field updated with:', suggestion.name);
-    console.log('🔍 Input field value after update:', this.skillsInputValue);
     
-    // Add to selected skills
-    this.addSkillFromValue(suggestion.name);
-    console.log('📊 After adding - selectedSkills:', this.selectedSkills);
-    
-    // Hide suggestions
+    // Hide suggestions but DON'T add to selected skills yet
     this.showSkillSuggestions = false;
     this.skillSuggestions = [];
+    
+    // Focus back to input field so user can press Enter
+    setTimeout(() => {
+      const inputElement = document.getElementById('skills') as HTMLInputElement;
+      if (inputElement) {
+        inputElement.focus();
+        inputElement.select(); // Select all text so user can easily replace
+      }
+    }, 100);
     
     // Force change detection immediately
     this.cdr.detectChanges();
@@ -412,21 +433,24 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
 
   onLocationSuggestionClick(suggestion: SearchResult) {
     console.log('🎯 Location suggestion clicked:', suggestion);
-    console.log('📊 Before adding - selectedLocations:', this.selectedLocations);
     console.log('📝 Current location input value:', this.locationInputValue);
     
-    // Update input field FIRST using ngModel property
+    // Update input field with full suggestion text
     this.locationInputValue = suggestion.name;
     console.log('✅ Location input field updated with:', suggestion.name);
-    console.log('🔍 Input field value after update:', this.locationInputValue);
     
-    // Add to selected locations
-    this.addLocationFromValue(suggestion.name);
-    console.log('📊 After adding - selectedLocations:', this.selectedLocations);
-    
-    // Hide suggestions
+    // Hide suggestions but DON'T add to selected locations yet
     this.showLocationSuggestions = false;
     this.locationSuggestions = [];
+    
+    // Focus back to input field so user can press Enter
+    setTimeout(() => {
+      const inputElement = document.getElementById('location') as HTMLInputElement;
+      if (inputElement) {
+        inputElement.focus();
+        inputElement.select(); // Select all text so user can easily replace
+      }
+    }, 100);
     
     // Force change detection immediately
     this.cdr.detectChanges();
@@ -439,7 +463,7 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
       this.showIndustrySuggestions = false;
       this.showSkillSuggestions = false;
       this.showLocationSuggestions = false;
-    }, 200);
+    }, 150);
   }
 
   // Tag management methods
@@ -448,41 +472,44 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
     if (value) {
       this.addIndustryFromValue(value);
       this.industryInputValue = '';
+      // Hide suggestions after adding
+      this.showIndustrySuggestions = false;
+      this.industrySuggestions = [];
+      console.log('✅ Industry added via Enter key:', value);
     }
   }
 
   onIndustryInput(event: Event) {
     const target = event.target as HTMLInputElement;
     if (target) {
+      console.log('🎯 Industry input event triggered:', target.value);
       this.industryInputValue = target.value;
       this.industryInput$.next(target.value);
+      console.log('📤 Industry input value pushed to subject:', target.value);
     }
   }
 
   onSkillInput(event: Event) {
     const target = event.target as HTMLInputElement;
     if (target) {
+      console.log('🎯 Skills input event triggered:', target.value);
       this.skillsInputValue = target.value;
       this.skillInput$.next(target.value);
+      console.log('📤 Skills input value pushed to subject:', target.value);
     }
   }
 
   onLocationInput(event: Event) {
     const target = event.target as HTMLInputElement;
     if (target) {
+      console.log('🎯 Location input event triggered:', target.value);
       this.locationInputValue = target.value;
       this.locationInput$.next(target.value);
+      console.log('📤 Location input value pushed to subject:', target.value);
     }
   }
 
-  addIndustryFromButton(event: any) {
-    const value = this.industryInputValue.trim();
-    if (value) {
-      this.addIndustryFromValue(value);
-      this.industryInputValue = '';
-      console.log('Industry added via + button:', value);
-    }
-  }
+
 
   addIndustryFromValue(value: string) {
     if (!this.selectedIndustries.includes(value)) {
@@ -503,17 +530,14 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
     if (value) {
       this.addSkillFromValue(value);
       this.skillsInputValue = '';
+      // Hide suggestions after adding
+      this.showSkillSuggestions = false;
+      this.skillSuggestions = [];
+      console.log('✅ Skill added via Enter key:', value);
     }
   }
 
-  addSkillFromButton(event: any) {
-    const value = this.skillsInputValue.trim();
-    if (value) {
-      this.addSkillFromValue(value);
-      this.skillsInputValue = '';
-      console.log('Skill added via + button:', value);
-    }
-  }
+
 
   addSkillFromValue(value: string) {
     if (!this.selectedSkills.includes(value)) {
@@ -534,17 +558,14 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
     if (value) {
       this.addLocationFromValue(value);
       this.locationInputValue = '';
+      // Hide suggestions after adding
+      this.showLocationSuggestions = false;
+      this.locationSuggestions = [];
+      console.log('✅ Location added via Enter key:', value);
     }
   }
 
-  addLocationFromButton(event: any) {
-    const value = this.locationInputValue.trim();
-    if (value) {
-      this.addLocationFromValue(value);
-      this.locationInputValue = '';
-      console.log('Location added via + button:', value);
-    }
-  }
+
 
   addLocationFromValue(value: string) {
     if (!this.selectedLocations.includes(value)) {

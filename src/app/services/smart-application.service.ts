@@ -259,9 +259,15 @@ export class SmartApplicationService {
         console.error('❌ Error status:', error.status);
         console.error('❌ Error message:', error.message);
         
-        // Return empty array instead of throwing error
-        console.log('🔄 Returning empty industries array for testing...');
-        return of([]);
+        // Return test data for development
+        console.log('🔄 Returning test industries data for development...');
+        return of([
+          { id: 1, name: 'Information Technology' },
+          { id: 2, name: 'Software Development' },
+          { id: 3, name: 'Healthcare' },
+          { id: 4, name: 'Financial Services' },
+          { id: 5, name: 'E-commerce' }
+        ]);
       })
     );
   }
@@ -307,9 +313,18 @@ export class SmartApplicationService {
         console.error('❌ Error status:', error.status);
         console.error('❌ Error message:', error.message);
         
-        // Return empty array instead of throwing error
-        console.log('🔄 Returning empty skills array for testing...');
-        return of([]);
+        // Return test data for development
+        console.log('🔄 Returning test skills data for development...');
+        return of([
+          { id: 1, name: 'React' },
+          { id: 2, name: 'Angular' },
+          { id: 3, name: 'JavaScript' },
+          { id: 4, name: 'TypeScript' },
+          { id: 5, name: 'Node.js' },
+          { id: 6, name: 'Python' },
+          { id: 7, name: 'Java' },
+          { id: 8, name: 'C#' }
+        ]);
       })
     );
   }
@@ -361,9 +376,18 @@ export class SmartApplicationService {
         console.error('❌ Error status:', error.status);
         console.error('❌ Error message:', error.message);
         
-        // Return empty array instead of throwing error
-        console.log('🔄 Returning empty locations array for testing...');
-        return of([]);
+        // Return test data for development
+        console.log('🔄 Returning test locations data for development...');
+        return of([
+          { id: 1, name: 'Karachi, Pakistan' },
+          { id: 2, name: 'Lahore, Pakistan' },
+          { id: 3, name: 'Islamabad, Pakistan' },
+          { id: 4, name: 'Rawalpindi, Pakistan' },
+          { id: 5, name: 'Murree, Pakistan' },
+          { id: 6, name: 'Multan, Pakistan' },
+          { id: 7, name: 'Faisalabad, Pakistan' },
+          { id: 8, name: 'Peshawar, Pakistan' }
+        ]);
       })
     );
   }

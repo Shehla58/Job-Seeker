@@ -474,17 +474,14 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
     text-align: center;
     
     .generation-title {
-      font-size: 38px; // Same size as transition screens
-      font-weight: 600; // Semi-bold weight to match transition screens
+      font-size: 42px;
+      font-weight: 800;
       color: $text-white;
       margin-bottom: 16px;
-      letter-spacing: 0.5px; // Normal letter spacing as shown in transition screens
-      text-shadow: 0 2px 10px rgba(0,0,0,0.3); // Same shadow as transition screens
       
       .accent {
         color: $primary-blue;
-        text-shadow: 0 0 20px rgba(63,156,255,0.4);
-        animation: glowPulse 2s ease-in-out infinite alternate;
+        animation: glowPulse 2s ease-in-out infinite;
       }
     }
   }
@@ -531,13 +528,12 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
   .left {
     padding-left: 20px; // Reduced padding to remove extra space
     h1 {
-      font-size: 38px; // Same size as transition screens
-      font-weight: 600; // Semi-bold weight to match transition screens
+      font-size: 42px; // Slightly reduced size
+      font-weight: 800;
       color: $text-white;
       margin-bottom: 12px; // Reduced margin to remove extra space
       line-height: 1.1;
-      letter-spacing: 0.5px; // Normal letter spacing as shown in transition screens
-      text-shadow: 0 2px 10px rgba(0,0,0,0.3); // Same shadow as transition screens
+      letter-spacing: -0.5px;
     }
     
     p {
