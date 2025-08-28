@@ -28,17 +28,17 @@ body {
 }
 
 // Main content
-.main-content { flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; min-height: 0; }
+.main-content { flex: 1; padding: 0; display: flex; flex-direction: column; gap: 0; overflow: hidden; min-height: 0; }
 
 // Progress section
 .progress-section {
-  position: relative; padding: 8px 0 10px; text-align: center;
+  position: relative; padding: 16px 20px 20px; text-align: center;
   &::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(63,156,255,.35); box-shadow: 0 0 10px rgba(63,156,255,.25); }
-  .progress-text { font-size: 14px; color: $text-muted; font-weight: 500; }
-  .progress-bar { width: 180px; height: 4px; margin: 6px auto 0; border-radius: 999px; background: linear-gradient(90deg, rgba(63,156,255,.35), rgba(63,156,255,.65)); box-shadow: 0 0 12px rgba(63,156,255,.35); }
+  .progress-text { font-size: 13px; color: $text-muted; font-weight: 500; }
+  .progress-bar { width: 200px; height: 4px; margin: 8px auto 0; border-radius: 999px; background: linear-gradient(90deg, rgba(63,156,255,.35), rgba(63,156,255,.65)); box-shadow: 0 0 12px rgba(63,156,255,.35); }
   .create-app-btn {
     background: $primary-blue; color: $text-white; border: none; border-radius: 8px;
-    padding: 8px 14px; font-size: 14px; font-weight: 700; cursor: pointer;
+    padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
     display: flex; align-items: center; gap: 8px; transition: all .2s ease;
     &:hover { background: color.adjust($primary-blue, $lightness: -8%); transform: translateY(-1px); }
     .plus-icon { font-size: 16px; font-weight: 700; }
@@ -47,46 +47,44 @@ body {
 }
 
 // Panels container
-.panels-container { display: flex; gap: 16px; flex: 1; overflow: hidden; }
+.panels-container { display: flex; gap: 0; flex: 1; overflow: hidden; }
 
 // Left panel
 .left-panel {
-  width: 280px; background: $panel-bg; border-radius: 12px;
-  border: 1.5px solid $border-color; display: flex; flex-direction: column;
-  overflow: hidden; box-shadow: 0 0 0 1px rgba(35,38,74,0.6), 0 10px 30px rgba(0,0,0,0.25) inset;
+  width: 280px; background: $panel-bg; border-radius: 0;
+  border: none; border-right: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column;
+  overflow: hidden; box-shadow: none;
 
-  .panel-header { padding: 14px 16px 10px; border-bottom: 1px solid $border-color;
+  .panel-header { padding: 16px 20px 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
     h3 { 
-      font-size: 38px; // Same size as transition screens
-      font-weight: 600; // Semi-bold weight to match transition screens
-      color: $text-white; 
-      letter-spacing: 0.5px; // Normal letter spacing as shown in transition screens
-      text-shadow: 0 2px 10px rgba(0,0,0,0.3); // Same shadow as transition screens
+      font-size: 18px;
+      font-weight: 600;
+      color: $text-white;
     }
   }
 
   .applications-list {
-    flex: 1; padding: 12px; overflow: hidden;
+    flex: 1; padding: 16px; overflow: hidden;
 
     .application-card {
-      background: $input-bg; border-radius: 8px; padding: 12px; margin-bottom: 8px;
+      background: rgba(255,255,255,0.03); border-radius: 6px; padding: 12px; margin-bottom: 8px;
       cursor: pointer; transition: all .2s ease; border: 1px solid transparent;
-      &:hover { background: color.adjust($input-bg, $lightness: 5%); }
+      &:hover { background: rgba(255,255,255,0.06); }
       &.selected {
         background: rgba($primary-blue, .16); border-color: $primary-blue;
         .card-content { .job-title { color: $text-white; } .date { color: rgba(255,255,255,.8); } }
         .selection-indicator .checkmark { color: $text-white; }
       }
-      .card-content { .job-title { font-size: 15px; font-weight: 700; color: $text-white; margin-bottom: 4px; } .date { font-size: 12px; color: $text-muted; } }
-      .selection-indicator { display: flex; justify-content: flex-end; margin-top: 8px; .checkmark { color: $primary-blue; font-size: 14px; font-weight: 700; } }
+      .card-content { .job-title { font-size: 14px; font-weight: 600; color: $text-white; margin-bottom: 6px; } .date { font-size: 12px; color: $text-muted; } }
+              .selection-indicator { display: flex; justify-content: flex-end; margin-top: 10px; .checkmark { color: $primary-blue; font-size: 14px; font-weight: 600; } }
     }
   }
 }
 
 // Right panel
 .right-panel {
-  flex: 1; background: $panel-bg; border-radius: 12px; border: 1.5px solid $border-color;
-  padding: 20px; overflow-y: auto; box-shadow: 0 0 0 1px rgba(35,38,74,0.6), 0 10px 30px rgba(0,0,0,0.25) inset;
+  flex: 1; background: transparent; border-radius: 0; border: none;
+  padding: 20px; overflow-y: auto; box-shadow: none;
   
   &::-webkit-scrollbar {
     width: 6px;
@@ -103,13 +101,11 @@ body {
 
   .details-header {
     display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 20px; border-bottom: 1px solid rgba(35,38,74,0.4); padding-bottom: 12px;
+    margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 16px;
     .job-title { 
-      font-size: 38px; // Same size as transition screens
-      font-weight: 600; // Semi-bold weight to match transition screens
-      color: $text-white; 
-      letter-spacing: 0.5px; // Normal letter spacing as shown in transition screens
-      text-shadow: 0 2px 10px rgba(0,0,0,0.3); // Same shadow as transition screens
+      font-size: 20px;
+      font-weight: 600;
+      color: $text-white;
     }
 
     .header-actions { display: flex; align-items: center; gap: 12px;
@@ -131,63 +127,60 @@ body {
     }
   }
 
-  .description-section { margin-bottom: 20px; margin-top: 2px;
-    .personal-statement { font-size: 14px; line-height: 1.6; color: $text-white; margin-bottom: 8px; opacity: .9; }
+  .description-section { margin-bottom: 20px; margin-top: 4px;
+    .personal-statement { font-size: 13px; line-height: 1.6; color: $text-white; margin-bottom: 10px; opacity: .9; }
   }
 
-  // Resume attachment
+    // Resume attachment
   .attachment-section {
     margin-bottom: 20px;
     .attachment-item {
-      display: flex; align-items: center; gap: 14px; padding: 12px 14px;
-      background: linear-gradient(135deg, rgba(63,156,255,.10), rgba(23,33,52,.85));
-      border-radius: 10px; border: 1px solid rgba(63,156,255,.25);
-      box-shadow: inset 0 0 0 1px rgba(35,38,74,.45), 0 6px 18px rgba(0,0,0,.35);
+      display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 
       .attachment-icon {
-        width: 36px; height: 36px; border-radius: 8px; background: rgba(63,156,255,.2);
-        display: grid; place-items: center; color: $primary-blue; font-size: 18px;
-        border: 1px solid rgba(63,156,255,.35);
+        width: 28px; height: 28px; border-radius: 6px; background: rgba(63,156,255,0.1);
+        display: grid; place-items: center; color: $primary-blue; font-size: 14px;
+        border: 1px solid rgba(63,156,255,0.2);
       }
-      .attachment-info { flex: 1; display: flex; align-items: center; gap: 12px;
-        .attachment-name { font-size: 14px; font-weight: 700; color: $text-white; }
-        .attachment-date {
-          margin-left: auto; font-size: 12px; font-weight: 600; color: $primary-blue;
-          padding: 5px 10px; border-radius: 14px; border: 1px solid rgba(63,156,255,.35);
-          background: rgba(63,156,255,.08);
+              .attachment-info { flex: 1; display: flex; align-items: center; gap: 12px;
+          .attachment-name { font-size: 13px; font-weight: 600; color: $text-white; }
+          .attachment-date {
+            margin-left: auto; font-size: 11px; font-weight: 500; color: $primary-blue;
+            padding: 4px 8px; border-radius: 12px; border: 1px solid rgba(63,156,255,0.2);
+            background: rgba(63,156,255,0.05);
+          }
         }
-      }
-      .view-btn {
-        background: transparent; color: $text-white; border-radius: 16px; border: 1px solid rgba(255,255,255,.28);
-        padding: 6px 14px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .18s ease;
+              .view-btn {
+          background: rgba(255,255,255,0.05); color: $text-white; border-radius: 16px; border: 1px solid rgba(255,255,255,.15);
+          padding: 6px 12px; font-size: 11px; font-weight: 600; cursor: pointer; transition: all .18s ease;
         &:hover { border-color: $primary-blue; background: rgba(63,156,255,.08); transform: translateY(-1px); }
       }
     }
   }
 
-  // Two-column info table (Timings, Industry, Skills)
+  // Info table (content only, no labels)
   .info-table {
-    display: grid; grid-template-columns: 1fr; gap: 16px;
+    display: flex; flex-direction: column; gap: 16px;
     .info-row {
-      display: grid; grid-template-columns: 120px 1fr; align-items: start; gap: 20px;
-      min-height: auto; border-top: 1px solid rgba(35,38,74,.45);
+      min-height: auto; border-top: none;
       &:first-child { border-top: none; }
-      .info-label { 
+      .info-value { 
         color: $text-white; 
-        font-size: 38px; // Same size as transition screens
-        font-weight: 600; // Semi-bold weight to match transition screens
-        letter-spacing: 0.5px; // Normal letter spacing as shown in transition screens
-        text-shadow: 0 2px 10px rgba(0,0,0,0.3); // Same shadow as transition screens
+        font-size: 13px; 
+        font-weight: 500; 
+        padding: 4px 0;
       }
-      .info-value { color: $text-white; font-size: 14px; font-weight: 600; }
     }
-    .tags-container { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px;
-      .tag {
-        background: rgba($primary-blue,.12); color: $text-white;
-        border: 1px solid rgba($primary-blue,.35); border-radius: 6px;
-        padding: 6px 12px; font-size: 12px; font-weight: 600; transition: all .18s ease; cursor: pointer;
+                .tags-container { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+        .tag {
+          background: rgba(63,156,255,0.08); color: $text-white;
+          border: 1px solid rgba(63,156,255,0.25); border-radius: 4px;
+          padding: 6px 10px; font-size: 11px; font-weight: 500; transition: all .18s ease; cursor: pointer;
         margin-bottom: 4px;
-        &:hover { background: $primary-blue; border-color: $primary-blue; transform: translateY(-1px); }
+        &:hover { background: rgba(63,156,255,0.15); border-color: rgba(63,156,255,0.4); transform: translateY(0); }
       }
     }
   }

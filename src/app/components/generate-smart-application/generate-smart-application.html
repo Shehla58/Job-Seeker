@@ -79,20 +79,17 @@
           </div>
         </div>
 
-        <!-- Details (two-column info table) -->
+        <!-- Details (content only, no labels) -->
         <div class="info-table">
           <div class="info-row">
-            <div class="info-label">Job Title</div>
             <div class="info-value">{{ storedFormData?.formData?.jobTitle || 'Chief Software Engineer' }}</div>
           </div>
           <div class="info-row">
-            <div class="info-label">Timings</div>
             <div class="info-value">
               {{ formatTime(storedFormData?.fromTime) }} - {{ formatTime(storedFormData?.toTime) }}
             </div>
           </div>
           <div class="info-row">
-            <div class="info-label">Industry</div>
             <div class="info-value">
               <div class="tags-container">
                 <span class="tag" *ngFor="let industry of storedFormData?.selectedIndustries || ['Software Development', 'Information Technology', 'E-commerce', 'Telecommunications', 'Financial Services']">{{ industry }}</span>
@@ -100,7 +97,6 @@
             </div>
           </div>
           <div class="info-row">
-            <div class="info-label">Skills</div>
             <div class="info-value">
               <div class="tags-container">
                 <span class="tag" *ngFor="let skill of storedFormData?.selectedSkills || ['DevOps', 'Software Architecture', 'Microservices', 'Cloud Computing', 'Database Management', 'Code Review', 'Project Management', 'Technical Documentation', 'Risk Management', 'Strategic Planning', 'Communication', 'Problem-Solving', 'Software Development Life Cycle (SDLC)']">{{ skill }}</span>
