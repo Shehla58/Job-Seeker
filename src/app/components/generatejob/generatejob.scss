@@ -97,23 +97,26 @@ $input-bg: #171c2a;
 
   // Main content - EXACT from image
   .main-content {
-    max-width: 500px;
+    max-width: 480px;
     margin: 0 auto;
     text-align: center;
-    padding-top: 60px;
+    padding-top: 40px;
+    position: relative;
   }
 
     // Star icons - EXACT from image
   .star-icons {
     display: flex;
-    justify-content: center;
-    gap: 16px;
-    margin-bottom: 24px;
+    justify-content: flex-end;
+    gap: 8px;
+    position: absolute;
+    top: 0;
+    right: 0;
 
     .star-icon {
-      font-size: 24px;
+      font-size: 18px;
       color: #3f9cff;
-      filter: drop-shadow(0 0 12px rgba(63, 156, 255, 0.8));
+      filter: drop-shadow(0 0 6px rgba(63, 156, 255, 0.5));
       animation: starTwinkle 2s ease-in-out infinite;
 
       &:nth-child(2) {
@@ -124,10 +127,10 @@ $input-bg: #171c2a;
 
   // Title - EXACT from image
   .title {
-    font-size: 34px;
+    font-size: 32px;
     font-weight: 600;
     color: $text-white;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     letter-spacing: -0.3px;
     line-height: 1.2;
 
@@ -139,11 +142,11 @@ $input-bg: #171c2a;
 
     // Description - EXACT from image
   .description {
-    font-size: 15px;
+    font-size: 14px;
     color: $text-muted;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
     line-height: 1.4;
-    max-width: 420px;
+    max-width: 400px;
     margin-left: auto;
     margin-right: auto;
   }
@@ -151,17 +154,17 @@ $input-bg: #171c2a;
     // Input container - EXACT from image
   .input-container {
     position: relative;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
     background: #171c2a;
     border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     overflow: hidden;
     transition: all 0.3s ease;
 
     &:hover {
-      border-color: rgba(63, 156, 255, 0.3);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      border-color: rgba(63, 156, 255, 0.15);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
     }
 
     .job-description-input {
@@ -192,19 +195,19 @@ $input-bg: #171c2a;
     // Generate button - EXACT from image
     .generate-btn {
       position: absolute;
-      bottom: 14px;
-      right: 14px;
+      bottom: 12px;
+      right: 12px;
       background: #3f9cff;
       color: $text-white;
       border: none;
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 10px 16px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.3s ease;
-      min-width: 95px;
-      box-shadow: 0 2px 8px rgba(63, 156, 255, 0.3);
+      min-width: 90px;
+      box-shadow: 0 2px 6px rgba(63, 156, 255, 0.2);
       overflow: hidden;
 
       &::before {
@@ -244,10 +247,10 @@ $input-bg: #171c2a;
   .create-manually-btn {
     background: transparent;
     color: $text-muted;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 7px;
-    padding: 11px 22px;
-    font-size: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 12px;
     font-weight: 500;
     cursor: pointer;
     transition: all 0.3s ease;

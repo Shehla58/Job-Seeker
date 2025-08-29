@@ -63,7 +63,13 @@ export class RequestComponent implements OnInit {
 
   onJobSearch() {
     const query = this.jobSearch.trim();
-    if (!query) return;
+    console.log('🔍 onJobSearch called with query:', query);
+    console.log('🔘 Search button clicked');
+    console.log('🔍 Current jobSearch value:', this.jobSearch);
+    if (!query) {
+      console.log('❌ Query is empty, returning');
+      return;
+    }
     
     console.log('🔍 Searching for job:', query);
     
@@ -80,6 +86,16 @@ export class RequestComponent implements OnInit {
         this.startGenerationProcess();
       }
     });
+  }
+
+  onSearchInput() {
+    console.log('🔍 Search input changed:', this.jobSearch);
+  }
+
+  testSearch() {
+    console.log('🧪 Test search method called');
+    this.jobSearch = 'Software Engineer';
+    this.onJobSearch();
   }
 
   startGenerationProcess() {
@@ -169,6 +185,13 @@ export class RequestComponent implements OnInit {
     this.currentPage = 'Smart Applications';
     window.history.pushState({}, '', '/req/generate-smart-application');
     console.log('Navigating to Smart Applications');
+  }
+
+  onSetPreferencesManually() {
+    // Navigate to create-smart-application for manual data entry
+    console.log('🚀 Set preferences manually clicked - navigating to create-smart-application');
+    this.currentPage = 'Create Smart Application';
+    window.history.pushState({}, '', '/req/create-smart-application');
   }
 
   toggleLogoutDropdown(): void {

@@ -15,16 +15,32 @@ $input-bg: #171c2a;
 // Baseline: fixed canvas
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :host, body { font-family: 'Montserrat', sans-serif; color: $text-white; }
-body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%); overflow: hidden; overscroll-behavior: none; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+html, body { 
+  height: 100%; 
+  width: 100%; 
+  overflow: hidden; 
+  overscroll-behavior: none; 
+}
+body { 
+  background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%); 
+  -webkit-font-smoothing: antialiased; 
+  -moz-osx-font-smoothing: grayscale; 
+  min-height: 100vh;
+  min-width: 100vw;
+}
 
 // Smart applications container - EXACT from image with transition background
 .smart-applications-container { 
-  height: 100vh; 
-  width: 100vw; 
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100vh;
+  width: 100vw;
   display: flex; 
   flex-direction: column; 
   background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%); 
-  position: relative; 
   overflow: hidden;
 }
 
@@ -177,8 +193,10 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
 .layout {
   display: grid;
   grid-template-columns: 280px 1fr;
-  height: 100vh;
+  height: calc(100vh - 60px);
   margin-top: 60px;
+  position: relative;
+  width: 100%;
 }
 
 // Sidebar - EXACT from image with proper spacing
@@ -186,12 +204,13 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
   height: calc(100vh - 60px);
   background: $panel-bg;
   border-right: 1px solid $border-color;
-  padding: 24px 20px;
+  padding: 16px 16px;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 20px;
   overflow-y: auto;
   z-index: 1001;
+  position: relative;
   
   &::-webkit-scrollbar {
     width: 4px;
@@ -256,7 +275,7 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
     color: $text-muted;
     text-transform: uppercase;
     letter-spacing: 1px;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     padding: 0 4px;
     
     .collapse {
@@ -270,14 +289,14 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
 .menu {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   padding: 0;
   
   .menu-item {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
+    gap: 10px;
+    padding: 10px 12px;
     border-radius: 8px;
     color: $text-muted;
     text-decoration: none;
@@ -326,8 +345,8 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
   margin-top: auto;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 16px;
+  gap: 10px;
+  padding: 12px;
   background: $input-bg;
   border: 1px solid $border-color;
   border-radius: 12px;
@@ -397,7 +416,8 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
   padding: 20px; // Reduced padding to fit more content
   overflow-y: auto;
   background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%);
-  height: calc(100vh - 60px); // Full height minus navbar
+  min-height: calc(100vh - 60px); // Full height minus navbar
+  height: 100%;
   display: flex;
   flex-direction: column;
   
@@ -433,10 +453,11 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
     text-align: center;
     
     .generation-title {
-      font-size: 42px;
-      font-weight: 800;
+      font-size: 32px;
+      font-weight: 600;
       color: $text-white;
       margin-bottom: 16px;
+      letter-spacing: -0.3px;
       
       .accent {
         color: $primary-blue;
@@ -514,6 +535,8 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
     margin-bottom: 12px; // Further reduced margin
     transition: border-color .2s ease;
     max-width: 460px; // Reduced max width
+    position: relative;
+    z-index: 10;
     
     &:focus-within {
       border-color: $primary-blue;
@@ -527,6 +550,9 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
       padding: 14px 18px; // Further reduced padding
       color: $text-white;
       font-size: 15px; // Reduced font size
+      position: relative;
+      z-index: 11;
+      pointer-events: auto;
       
       &::placeholder {
         color: $text-muted;
@@ -549,10 +575,17 @@ body { background: radial-gradient(ellipse at 40% 40%, #23264a 0%, $dark-bg 80%)
       display: grid;
       place-items: center;
       transition: all .2s ease;
+      position: relative;
+      z-index: 11;
+      pointer-events: auto;
       
       &:hover {
         transform: scale(1.05);
         box-shadow: 0 4px 16px color.adjust($primary-blue, $alpha: -0.5);
+      }
+      
+      &:active {
+        transform: scale(0.95);
       }
     }
   }
