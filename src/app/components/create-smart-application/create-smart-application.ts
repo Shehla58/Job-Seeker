@@ -509,6 +509,85 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy {
     }
   }
 
+  // Input focus handler with auto-enter logic
+  onInputFocus(fieldType: string) {
+    console.log('🎯 Input focused:', fieldType);
+    
+    // Auto-enter the field type into the input when clicked
+    switch (fieldType) {
+      case 'industry':
+        if (!this.industryInputValue.trim()) {
+          this.industryInputValue = 'Industry';
+          // Select the text so user can easily replace it
+          setTimeout(() => {
+            const inputElement = document.getElementById('industry') as HTMLInputElement;
+            if (inputElement) {
+              inputElement.select();
+            }
+          }, 100);
+        }
+        break;
+      case 'skills':
+        if (!this.skillsInputValue.trim()) {
+          this.skillsInputValue = 'Skills';
+          // Select the text so user can easily replace it
+          setTimeout(() => {
+            const inputElement = document.getElementById('skills') as HTMLInputElement;
+            if (inputElement) {
+              inputElement.select();
+            }
+          }, 100);
+        }
+        break;
+      case 'location':
+        if (!this.locationInputValue.trim()) {
+          this.locationInputValue = 'Location';
+          // Select the text so user can easily replace it
+          setTimeout(() => {
+            const inputElement = document.getElementById('location') as HTMLInputElement;
+            if (inputElement) {
+              inputElement.select();
+            }
+          }, 100);
+        }
+        break;
+    }
+    
+    this.cdr.detectChanges();
+  }
+
+  // Clear input functionality
+  clearInput(fieldType: string) {
+    console.log('🎯 Clearing input:', fieldType);
+    
+    switch (fieldType) {
+      case 'industry':
+        this.industryInputValue = '';
+        this.industrySuggestions = [];
+        this.showIndustrySuggestions = false;
+        break;
+      case 'skills':
+        this.skillsInputValue = '';
+        this.skillSuggestions = [];
+        this.showSkillSuggestions = false;
+        break;
+      case 'location':
+        this.locationInputValue = '';
+        this.locationSuggestions = [];
+        this.showLocationSuggestions = false;
+        break;
+    }
+    
+    // Focus back to the input field
+    setTimeout(() => {
+      const inputElement = document.getElementById(fieldType) as HTMLInputElement;
+      if (inputElement) {
+        inputElement.focus();
+      }
+    }, 100);
+    
+    this.cdr.detectChanges();
+  }
 
 
   addIndustryFromValue(value: string) {

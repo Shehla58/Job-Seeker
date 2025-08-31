@@ -55,6 +55,7 @@
       <div class="header">
         <h1>Smart Application — Your Shortcut to the Right Job</h1>
         <p>Set your preferences and we'll match you with the right jobs automatically.</p>
+        <div class="header-line"></div>
       </div>
 
       <div class="application-form">
@@ -70,12 +71,20 @@
           <label for="industry">Industry</label>
           <p class="instruction">Choose industries relevant to your desired job.</p>
           <div class="input-field-enhanced">
-            <input type="text" id="industry" placeholder="e.g. Information Technology" [(ngModel)]="industryInputValue" (keyup.enter)="addIndustry($event)" (input)="onIndustryInput($event)" (blur)="onInputBlur()" />
-          </div>
-          <!-- Industry Suggestions Dropdown -->
-          <div class="suggestions-dropdown" *ngIf="showIndustrySuggestions && industrySuggestions.length > 0">
-            <div class="suggestion-item" *ngFor="let suggestion of industrySuggestions" (click)="onIndustrySuggestionClick(suggestion)">
-              {{ suggestion.name }}
+            <input 
+              type="text" 
+              id="industry" 
+              placeholder="e.g. Information Technology" 
+              [(ngModel)]="industryInputValue" 
+              (keyup.enter)="addIndustry($event)" 
+              (input)="onIndustryInput($event)" 
+              (focus)="onInputFocus('industry')"
+              [class.has-content]="industryInputValue.trim().length > 0"
+            />
+            <div class="input-actions" *ngIf="industryInputValue.trim().length > 0">
+              <button class="clear-btn" (click)="clearInput('industry')" type="button">
+                <span>×</span>
+              </button>
             </div>
           </div>
           <div class="selected-tags">
@@ -91,12 +100,20 @@
           <label for="skills">Skills</label>
           <p class="instruction">List skills that you possess.</p>
           <div class="input-field-enhanced">
-            <input type="text" id="skills" placeholder="e.g. React" [(ngModel)]="skillsInputValue" (keyup.enter)="addSkill($event)" (input)="onSkillInput($event)" (blur)="onInputBlur()" />
-          </div>
-          <!-- Skills Suggestions Dropdown -->
-          <div class="suggestions-dropdown" *ngIf="showSkillSuggestions && skillSuggestions.length > 0">
-            <div class="suggestion-item" *ngFor="let suggestion of skillSuggestions" (click)="onSkillSuggestionClick(suggestion)">
-              {{ suggestion.name }}
+            <input 
+              type="text" 
+              id="skills" 
+              placeholder="e.g. React" 
+              [(ngModel)]="skillsInputValue" 
+              (keyup.enter)="addSkill($event)" 
+              (input)="onSkillInput($event)" 
+              (focus)="onInputFocus('skills')"
+              [class.has-content]="skillsInputValue.trim().length > 0"
+            />
+            <div class="input-actions" *ngIf="skillsInputValue.trim().length > 0">
+              <button class="clear-btn" (click)="clearInput('skills')" type="button">
+                <span>×</span>
+              </button>
             </div>
           </div>
           <div class="selected-tags">
@@ -107,42 +124,25 @@
           </div>
         </div> 
 
-        <!-- Education -->
-        <div class="form-section">
-          <label for="education-level">Education Level</label>
-          <p class="instruction">Select your educational level.</p>
-          <select id="education-level" [(ngModel)]="formData.educationLevel">
-            <option>Bachelor's Degree</option>
-            <option>Master's Degree</option>
-            <option>PhD</option>
-            <option>High School</option>
-          </select>
-        </div> 
-
-        <!-- Experience -->
-        <div class="form-section">
-          <label for="experience-level">Experience Level</label>
-          <p class="instruction">Select your professional experience.</p>
-          <select id="experience-level" [(ngModel)]="formData.experienceLevel">
-            <option>1+ years</option>
-            <option>2+ years</option>
-            <option>3+ years</option>
-            <option>4+ years</option>
-            <option>5+ years</option>
-          </select>
-        </div> 
-
         <!-- Location -->
         <div class="form-section">
           <label for="location">Location</label>
           <p class="instruction">Specify desired location or city.</p>
           <div class="input-field-enhanced">
-            <input type="text" id="location" placeholder="e.g. Karachi, Pakistan" [(ngModel)]="locationInputValue" (keyup.enter)="addLocation($event)" (input)="onLocationInput($event)" (blur)="onInputBlur()" />
-          </div>
-          <!-- Location Suggestions Dropdown -->
-          <div class="suggestions-dropdown" *ngIf="showLocationSuggestions && locationSuggestions.length > 0">
-            <div class="suggestion-item" *ngFor="let suggestion of locationSuggestions" (click)="onLocationSuggestionClick(suggestion)">
-              {{ suggestion.name }}
+            <input 
+              type="text" 
+              id="location" 
+              placeholder="e.g. Karachi, Pakistan" 
+              [(ngModel)]="locationInputValue" 
+              (keyup.enter)="addLocation($event)" 
+              (input)="onLocationInput($event)" 
+              (focus)="onInputFocus('location')"
+              [class.has-content]="locationInputValue.trim().length > 0"
+            />
+            <div class="input-actions" *ngIf="locationInputValue.trim().length > 0">
+              <button class="clear-btn" (click)="clearInput('location')" type="button">
+                <span>×</span>
+              </button>
             </div>
           </div>
           <div class="selected-tags">

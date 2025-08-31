@@ -23,15 +23,68 @@ $input-bg: #171c2a;
   width: 100%;
   position: relative;
   overflow-x: hidden;
+  overflow-y: hidden; /* Remove vertical scrollbar */
+  
+  /* Hide scrollbar for webkit browsers */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Hide scrollbar for Firefox */
+  scrollbar-width: none;
+  
+  /* Hide scrollbar for IE/Edge */
+  -ms-overflow-style: none;
 
   .content-wrapper {
-    padding: 16px 20px 20px;
-    min-height: 100vh;
-    position: relative;
+    position: fixed;
+    top: 50%;
+    left: 45%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 450px;
+    padding: 0;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    margin-top: 0;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 5;
+    
+    /* Account for sidebar - adjust for perfect centering */
+    margin-left: 175px; /* Half of sidebar width (350px / 2) */
+    
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      gap: 2px; /* Reduced spacing - no extra space */
+    }
+  }
+
+  // Top Navbar - EXACT from image (positioned to work with sidebar)
+  .top-navbar {
+    position: fixed;
+    top: 0;
+    left: 350px; /* More to right side for true central position */
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    background: transparent;
+    z-index: 10;
+  }
+
+  .navbar-left {
+    display: flex;
+    align-items: center;
+  }
+
+  .navbar-right {
+    display: flex;
+    align-items: center;
   }
 
   // Breadcrumbs - EXACT from image
@@ -39,7 +92,6 @@ $input-bg: #171c2a;
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 20px;
     font-size: 14px;
     color: $text-muted;
     font-weight: 500;
@@ -54,9 +106,6 @@ $input-bg: #171c2a;
 
   // Dark mode toggle - EXACT from video
   .dark-mode-toggle {
-    position: absolute;
-    top: 20px;
-    right: 24px;
     width: 40px;
     height: 40px;
     background: $panel-bg;
@@ -97,32 +146,42 @@ $input-bg: #171c2a;
 
   // Main content - EXACT from image
   .main-content {
-    max-width: 480px;
+    max-width: 450px;
     margin: 0 auto;
     text-align: center;
-    padding: 30px 20px 25px 20px;
+    padding: 90px 25px 35px 25px;
     position: relative;
-    margin-top: 80px;
+    margin-top: 60px;
   }
 
     // Star icons - EXACT from image (BIG and centered as requested)
   .star-icons {
     display: flex;
     justify-content: center;
-    gap: 12px;
+    gap: 18px;
     position: absolute;
-    top: 10px;
+    top: 50px;
     left: 50%;
     transform: translateX(-50%);
 
     .star-icon {
-      font-size: 40px;
+      font-size: 45px;
       color: #3f9cff !important;
       filter: drop-shadow(0 0 15px rgba(63, 156, 255, 1));
       animation: starTwinkle 2s ease-in-out infinite;
       text-shadow: 0 0 25px rgba(63, 156, 255, 0.9);
       -webkit-text-fill-color: #3f9cff;
       -webkit-text-stroke: 1px rgba(63, 156, 255, 0.4);
+
+      &:first-child {
+        margin-right: -12px;
+        margin-top: -8px;
+      }
+
+      &:last-child {
+        margin-left: -12px;
+        margin-top: 8px;
+      }
 
       &:nth-child(2) {
         animation-delay: 1s;
@@ -135,10 +194,14 @@ $input-bg: #171c2a;
     font-size: 32px;
     font-weight: 600;
     color: $text-white;
-    margin-bottom: 12px;
-    margin-top: 18px;
+    margin-bottom: 15px;
+    margin-top: 35px;
     letter-spacing: -0.3px;
     line-height: 1.2;
+    white-space: nowrap;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
 
     .accent {
       color: #3f9cff;
@@ -150,27 +213,35 @@ $input-bg: #171c2a;
   .description {
     font-size: 16px;
     color: $text-muted;
-    margin-bottom: 20px;
-    line-height: 1.5;
-    max-width: 480px;
+    margin-bottom: 25px;
+    line-height: 1.0;
+    max-width: 400px;
     margin-left: auto;
     margin-right: auto;
+    // white-space: nowrap;
   }
 
     // Input container - EXACT from image
   .input-container {
     position: relative;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     background: #171c2a;
     border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(63, 156, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(63, 156, 255, 0.05);
     overflow: hidden;
     transition: all 0.3s ease;
+    width: 100%;
+    max-width: 400px;
 
     &:hover {
-      border-color: rgba(63, 156, 255, 0.15);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+      border-color: rgba(63, 156, 255, 0.2);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(63, 156, 255, 0.1);
+    }
+
+    &:focus-within {
+      border-color: rgba(63, 156, 255, 0.3);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(63, 156, 255, 0.15);
     }
 
     .job-description-input {
@@ -191,6 +262,7 @@ $input-bg: #171c2a;
       &::placeholder {
         color: $text-muted;
         font-style: normal;
+        opacity: 0.7;
       }
 
       &:focus {
@@ -251,29 +323,27 @@ $input-bg: #171c2a;
 
   // Create manually button - EXACT from image
   .create-manually-btn {
-    background: transparent;
-    color: #9ca3af;
-    border: 1px solid rgba(156, 163, 175, 0.3);
+    background: #3f9cff;
+    color: $text-white;
+    border: none;
     border-radius: 6px;
     padding: 10px 20px;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
     margin: 0 auto;
     display: block;
     margin-top: 12px;
+    box-shadow: 0 2px 6px rgba(63, 156, 255, 0.2);
 
     &:hover {
-      background: rgba(156, 163, 175, 0.1);
-      color: #d1d5db;
-      border-color: rgba(156, 163, 175, 0.5);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(63, 156, 255, 0.4);
     }
 
     &:active {
-      transform: translateY(0);
+      transform: translateY(-1px);
     }
   }
 

@@ -13,22 +13,27 @@
     </div>
   </div>
   
+  <!-- Top Navbar - Separate from content wrapper -->
+  <div class="top-navbar" *ngIf="!isGeneratingTransition">
+    <div class="navbar-left">
+      <div class="breadcrumbs">
+        <span>Company</span>
+        <span class="separator">/</span>
+        <span>Job Openings</span>
+        <span class="separator">/</span>
+        <span>Generate Job Opening</span>
+      </div>
+    </div>
+    <div class="navbar-right">
+      <div class="dark-mode-toggle" (click)="toggleDarkMode()">
+        <span class="corner-glow"></span>
+        <span class="corner-moon">🌙</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Wrapper - Centered -->
   <div class="content-wrapper" *ngIf="!isGeneratingTransition">
-    <!-- Breadcrumb Navigation -->
-    <div class="breadcrumbs">
-      <span>Company</span>
-      <span class="separator">/</span>
-      <span>Job Openings</span>
-      <span class="separator">/</span>
-      <span>Generate Job Opening</span>
-    </div>
-
-    <!-- Dark Mode Toggle -->
-    <div class="dark-mode-toggle" (click)="toggleDarkMode()">
-      <span class="corner-glow"></span>
-      <span class="corner-moon">🌙</span>
-    </div>
-
     <!-- Main Content -->
     <div class="main-content">
       <!-- Star Icons -->
