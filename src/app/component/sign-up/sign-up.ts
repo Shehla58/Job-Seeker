@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { UserService } from '../../services/user.service';
 
 @Component({
   selector: 'app-sign-up',
@@ -23,7 +24,7 @@ export class SignUpComponent {
   errorMessage = '';
   successMessage = '';
 
-  constructor(private router: Router, private http: HttpClient) {}
+  constructor(private router: Router, private http: HttpClient, private userService: UserService) {}
 
   onSubmit(form: any) {
     if (form?.invalid || this.model.password !== this.model.confirmPassword) {
@@ -54,6 +55,9 @@ export class SignUpComponent {
         console.log('Registration successful:', response);
         this.isLoading = false;
         this.successMessage = 'Registration successful! Redirecting...';
+        
+        // Store username in service
+        this.userService.setUsername(this.model.fullName);
         // Navigate after a short delay to show success message
         setTimeout(() => {
           this.router.navigate(['/req']);

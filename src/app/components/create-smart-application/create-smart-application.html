@@ -63,7 +63,7 @@
         <div class="form-section">
           <label for="job-title">Job Title</label>
           <p class="instruction">Enter or select the desired job title.</p>
-          <input type="text" id="job-title" [(ngModel)]="formData.jobTitle" />
+          <input type="text" id="job-title" [(ngModel)]="formData.jobTitle" (input)="onJobTitleChange()" />
         </div> 
 
         <!-- Industry -->
@@ -79,6 +79,7 @@
               (keyup.enter)="addIndustry($event)" 
               (input)="onIndustryInput($event)" 
               (focus)="onInputFocus('industry')"
+              (blur)="onInputBlur()"
               [class.has-content]="industryInputValue.trim().length > 0"
             />
             <div class="input-actions" *ngIf="industryInputValue.trim().length > 0">
@@ -87,6 +88,19 @@
               </button>
             </div>
           </div>
+          
+          <!-- Industry Suggestions Dropdown -->
+          <div class="suggestions-dropdown" 
+               *ngIf="showIndustrySuggestions && industrySuggestions.length > 0"
+               (mouseenter)="onSuggestionsMouseEnter()"
+               (mouseleave)="onSuggestionsMouseLeave()">
+            <div class="suggestion-item" 
+                 *ngFor="let suggestion of industrySuggestions" 
+                 (click)="onIndustrySuggestionClick(suggestion)">
+              {{ suggestion.industryName || suggestion.name }}
+            </div>
+          </div>
+          
           <div class="selected-tags">
             <div class="tag" *ngFor="let industry of selectedIndustries">
               {{ industry }}
@@ -108,6 +122,7 @@
               (keyup.enter)="addSkill($event)" 
               (input)="onSkillInput($event)" 
               (focus)="onInputFocus('skills')"
+              (blur)="onInputBlur()"
               [class.has-content]="skillsInputValue.trim().length > 0"
             />
             <div class="input-actions" *ngIf="skillsInputValue.trim().length > 0">
@@ -116,6 +131,19 @@
               </button>
             </div>
           </div>
+          
+          <!-- Skills Suggestions Dropdown -->
+          <div class="suggestions-dropdown" 
+               *ngIf="showSkillSuggestions && skillSuggestions.length > 0"
+               (mouseenter)="onSuggestionsMouseEnter()"
+               (mouseleave)="onSuggestionsMouseLeave()">
+            <div class="suggestion-item" 
+                 *ngFor="let suggestion of skillSuggestions" 
+                 (click)="onSkillSuggestionClick(suggestion)">
+              {{ suggestion.skillName || suggestion.name }}
+            </div>
+          </div>
+          
           <div class="selected-tags">
             <div class="tag" *ngFor="let skill of selectedSkills">
               {{ skill }}
@@ -137,6 +165,7 @@
               (keyup.enter)="addLocation($event)" 
               (input)="onLocationInput($event)" 
               (focus)="onInputFocus('location')"
+              (blur)="onInputBlur()"
               [class.has-content]="locationInputValue.trim().length > 0"
             />
             <div class="input-actions" *ngIf="locationInputValue.trim().length > 0">
@@ -145,6 +174,19 @@
               </button>
             </div>
           </div>
+          
+          <!-- Location Suggestions Dropdown -->
+          <div class="suggestions-dropdown" 
+               *ngIf="showLocationSuggestions && locationSuggestions.length > 0"
+               (mouseenter)="onSuggestionsMouseEnter()"
+               (mouseleave)="onSuggestionsMouseLeave()">
+            <div class="suggestion-item" 
+                 *ngFor="let suggestion of locationSuggestions" 
+                 (click)="onLocationSuggestionClick(suggestion)">
+              {{ suggestion.city && suggestion.country ? (suggestion.city + ', ' + suggestion.country) : suggestion.name }}
+            </div>
+          </div>
+          
           <div class="selected-tags">
             <div class="tag" *ngFor="let location of selectedLocations">
               {{ location }}

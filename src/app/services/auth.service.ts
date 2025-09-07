@@ -139,6 +139,15 @@ export class AuthService {
   }
 
   /**
+   * Manually set token for testing (public method)
+   */
+  public setToken(token: string): void {
+    this.storeToken(token);
+    this.isAuthenticatedSubject.next(true);
+    console.log('✅ Token set manually for testing');
+  }
+
+  /**
    * Store user email
    */
   private storeUserEmail(email: string): void {
