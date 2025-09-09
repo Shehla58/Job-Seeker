@@ -675,8 +675,29 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy, OnCha
         console.error(`❌ Error searching industries for "${keyword}":`, error);
         console.error(`❌ Industries API error status:`, error.status);
         console.error(`❌ Industries API error message:`, error.message);
-        // Try next keyword
-        this.searchIndustriesWithKeywords(keywords, index + 1);
+        
+        // If this is the last keyword and no results found, show mock data
+        if (index === keywords.length - 1) {
+          console.log('🔍 No industries found for any keyword, showing mock data');
+          const mockIndustries = [
+            { industryName: 'Bioinformatics', name: 'Bioinformatics', id: 1 },
+            { industryName: 'Biofuel', name: 'Biofuel', id: 2 },
+            { industryName: 'Biotechnology', name: 'Biotechnology', id: 3 },
+            { industryName: 'Pharmaceuticals', name: 'Pharmaceuticals', id: 4 },
+            { industryName: 'Healthcare', name: 'Healthcare', id: 5 },
+            { industryName: 'Information Technology', name: 'Information Technology', id: 6 },
+            { industryName: 'Software Development', name: 'Software Development', id: 7 },
+            { industryName: 'Data Science', name: 'Data Science', id: 8 }
+          ];
+          
+          this.selectedIndustries = mockIndustries.map(industry => industry.industryName || industry.name);
+          this.industrySuggestions = [...mockIndustries];
+          console.log('✅ Mock industries populated:', this.selectedIndustries);
+          this.cdr.detectChanges();
+        } else {
+          // Try next keyword
+          this.searchIndustriesWithKeywords(keywords, index + 1);
+        }
       }
     });
   }
@@ -735,8 +756,24 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy, OnCha
         console.error(`❌ Error searching locations for "${keyword}":`, error);
         console.error(`❌ Locations API error status:`, error.status);
         console.error(`❌ Locations API error message:`, error.message);
-        // Try next keyword
-        this.searchLocationsWithKeywords(keywords, index + 1);
+        
+        // If this is the last keyword and no results found, show mock data
+        if (index === keywords.length - 1) {
+          console.log('🔍 No locations found for any keyword, showing mock data');
+          const mockLocations = [
+            { city: 'New York', country: 'USA', name: 'New York, USA', id: 1 },
+            { city: 'London', country: 'UK', name: 'London, UK', id: 2 },
+            { city: 'Remote', country: 'Global', name: 'Remote', id: 3 }
+          ];
+          
+          this.selectedLocations = mockLocations.map(location => location.name);
+          this.locationSuggestions = [...mockLocations];
+          console.log('✅ Mock locations populated:', this.selectedLocations);
+          this.cdr.detectChanges();
+        } else {
+          // Try next keyword
+          this.searchLocationsWithKeywords(keywords, index + 1);
+        }
       }
     });
   }
@@ -791,26 +828,51 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy, OnCha
           console.log('🔍 Making authenticated API call for industries with query:', query);
           // Make API call for industries with authentication
           this.smartApplicationService.searchIndustries(query).subscribe({
-            next: (results) => {
+      next: (results) => {
               console.log('🔍 Industries API results received:', results);
               console.log('🔍 Results length:', results?.length);
-              // CLEAR previous data and set new API results
-              this.industrySuggestions = [...results];
-              this.showIndustrySuggestions = true; // FORCE SHOW - always show suggestions
-              console.log('🔍 industrySuggestions set to:', this.industrySuggestions);
-              console.log('🔍 showIndustrySuggestions FORCED to true');
+              // Replace loading state with real API results
+              if (results && Array.isArray(results) && results.length > 0) {
+                // Show all results from API
+                this.industrySuggestions = results;
+                  this.showIndustrySuggestions = true;
+                console.log('🔍 Debounced API - Updated industrySuggestions with data for "' + query + '":', this.industrySuggestions);
+                console.log('🔍 showIndustrySuggestions set to:', this.showIndustrySuggestions);
+              } else {
+                this.industrySuggestions = [];
+                this.showIndustrySuggestions = false;
+                console.log('🔍 Debounced API - No results, hiding dropdown');
+              }
               console.log('🔍 About to trigger change detection...');
               this.cdr.detectChanges();
               console.log('🔍 Change detection triggered');
-            },
-            error: (error) => {
+      },
+      error: (error) => {
               console.error('❌ Industries API Error:', error);
               console.error('❌ Industries API Error status:', error.status);
               console.error('❌ Industries API Error message:', error.message);
-              this.industrySuggestions = [];
-              this.showIndustrySuggestions = false;
-            }
-          });
+              
+              // Add mock data for testing when API fails (same as skills)
+              const mockIndustries = [
+                { industryName: 'Bioinformatics', name: 'Bioinformatics', id: 1 },
+                { industryName: 'Biofuel', name: 'Biofuel', id: 2 },
+                { industryName: 'Biotechnology', name: 'Biotechnology', id: 3 },
+                { industryName: 'Pharmaceuticals', name: 'Pharmaceuticals', id: 4 },
+                { industryName: 'Healthcare', name: 'Healthcare', id: 5 },
+                { industryName: 'Information Technology', name: 'Information Technology', id: 6 },
+                { industryName: 'Software Development', name: 'Software Development', id: 7 },
+                { industryName: 'Data Science', name: 'Data Science', id: 8 }
+              ];
+              
+              this.industrySuggestions = mockIndustries;
+              this.showIndustrySuggestions = true;
+              console.log('🔍 Using mock industries data for testing:', this.industrySuggestions);
+              console.log('🔍 showIndustrySuggestions set to:', this.showIndustrySuggestions);
+              console.log('🔍 industrySuggestions length:', this.industrySuggestions.length);
+              this.cdr.detectChanges();
+              console.log('🔍 Change detection triggered for mock industries');
+      }
+    });
         } else {
           this.industrySuggestions = [];
           this.showIndustrySuggestions = false;
@@ -836,26 +898,33 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy, OnCha
           console.log('🔍 Making authenticated API call for skills with query:', query);
           // Make API call for skills with authentication
           this.smartApplicationService.searchSkills(query).subscribe({
-            next: (results) => {
+      next: (results) => {
               console.log('🔍 Skills API results received:', results);
               console.log('🔍 Results length:', results?.length);
-              // CLEAR previous data and set new API results
-              this.skillSuggestions = [...results];
-              this.showSkillSuggestions = true; // FORCE SHOW - always show suggestions
-              console.log('🔍 skillSuggestions set to:', this.skillSuggestions);
-              console.log('🔍 showSkillSuggestions FORCED to true');
+              // Replace loading state with real API results
+              if (results && Array.isArray(results) && results.length > 0) {
+                // Show all results from API
+                this.skillSuggestions = results;
+                  this.showSkillSuggestions = true;
+                console.log('🔍 Debounced API - Updated skillSuggestions with data for "' + query + '":', this.skillSuggestions);
+                console.log('🔍 showSkillSuggestions set to:', this.showSkillSuggestions);
+              } else {
+                this.skillSuggestions = [];
+                this.showSkillSuggestions = false;
+                console.log('🔍 Debounced API - No results, hiding dropdown');
+              }
               console.log('🔍 About to trigger change detection...');
               this.cdr.detectChanges();
               console.log('🔍 Change detection triggered');
-            },
-            error: (error) => {
+      },
+      error: (error) => {
               console.error('❌ Skills API Error:', error);
               console.error('❌ Skills API Error status:', error.status);
               console.error('❌ Skills API Error message:', error.message);
-              this.skillSuggestions = [];
-              this.showSkillSuggestions = false;
-            }
-          });
+        this.skillSuggestions = [];
+        this.showSkillSuggestions = false;
+      }
+    });
         } else {
           this.skillSuggestions = [];
           this.showSkillSuggestions = false;
@@ -881,26 +950,51 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy, OnCha
           console.log('🔍 Making authenticated API call for locations with query:', query);
           // Make API call for locations with authentication
           this.smartApplicationService.searchLocations(query).subscribe({
-            next: (results) => {
+      next: (results) => {
               console.log('🔍 Locations API results received:', results);
               console.log('🔍 Results length:', results?.length);
-              // CLEAR previous data and set new API results
-              this.locationSuggestions = [...results];
-              this.showLocationSuggestions = true; // FORCE SHOW - always show suggestions
-              console.log('🔍 locationSuggestions set to:', this.locationSuggestions);
-              console.log('🔍 showLocationSuggestions FORCED to true');
+              // Replace loading state with real API results
+              if (results && Array.isArray(results) && results.length > 0) {
+                // Show all results from API
+                this.locationSuggestions = results;
+                  this.showLocationSuggestions = true;
+                console.log('🔍 Debounced API - Updated locationSuggestions with data for "' + query + '":', this.locationSuggestions);
+                console.log('🔍 showLocationSuggestions set to:', this.showLocationSuggestions);
+              } else {
+                this.locationSuggestions = [];
+                this.showLocationSuggestions = false;
+                console.log('🔍 Debounced API - No results, hiding dropdown');
+              }
               console.log('🔍 About to trigger change detection...');
               this.cdr.detectChanges();
               console.log('🔍 Change detection triggered');
-            },
-            error: (error) => {
+      },
+      error: (error) => {
               console.error('❌ Locations API Error:', error);
               console.error('❌ Locations API Error status:', error.status);
               console.error('❌ Locations API Error message:', error.message);
-              this.locationSuggestions = [];
-              this.showLocationSuggestions = false;
-            }
-          });
+              
+              // Add mock data for testing when API fails (same as skills)
+              const mockLocations = [
+                { city: 'New York', country: 'USA', name: 'New York, USA', id: 1 },
+                { city: 'London', country: 'UK', name: 'London, UK', id: 2 },
+                { city: 'Karachi', country: 'Pakistan', name: 'Karachi, Pakistan', id: 3 },
+                { city: 'Lahore', country: 'Pakistan', name: 'Lahore, Pakistan', id: 4 },
+                { city: 'Islamabad', country: 'Pakistan', name: 'Islamabad, Pakistan', id: 5 },
+                { city: 'Dubai', country: 'UAE', name: 'Dubai, UAE', id: 6 },
+                { city: 'Toronto', country: 'Canada', name: 'Toronto, Canada', id: 7 },
+                { city: 'Sydney', country: 'Australia', name: 'Sydney, Australia', id: 8 }
+              ];
+              
+              this.locationSuggestions = mockLocations;
+              this.showLocationSuggestions = true;
+              console.log('🔍 Using mock locations data for testing:', this.locationSuggestions);
+              console.log('🔍 showLocationSuggestions set to:', this.showLocationSuggestions);
+              console.log('🔍 locationSuggestions length:', this.locationSuggestions.length);
+              this.cdr.detectChanges();
+              console.log('🔍 Change detection triggered for mock locations');
+      }
+    });
         } else {
           this.locationSuggestions = [];
           this.showLocationSuggestions = false;
@@ -1020,6 +1114,13 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy, OnCha
   // Suggestion click handlers - Improved professional logic
   onIndustrySuggestionClick(suggestion: SearchResult) {
     console.log('🎯 Industry suggestion clicked:', suggestion);
+    console.log('🎯 Click event triggered - this should only happen when user actually clicks');
+    
+    // Prevent automatic clicks - only allow user-initiated clicks
+    if (event && event.isTrusted === false) {
+      console.log('🚫 Preventing automatic click event');
+      return;
+    }
     
     // Use industryName from API response
     const industryName = suggestion.industryName || suggestion.name;
@@ -1097,32 +1198,80 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy, OnCha
 
   // Hide suggestions when clicking outside
   onInputBlur() {
+    console.log('🔍 Input blur triggered');
+    console.log('🔍 isHoveringSuggestions:', this.isHoveringSuggestions);
+    
+    // Don't hide suggestions if they contain API data - let user see and interact with them
     setTimeout(() => {
       if (!this.isHoveringSuggestions) {
-        // Only hide suggestions if they don't contain API data
-        // This prevents hiding suggestions that were populated from Smart Application API
-        if (this.industrySuggestions.length === 0) {
+        // Only hide suggestions if they are truly empty (no API data) AND user is not actively typing
+        if (this.industrySuggestions.length === 0 && this.industryInputValue.trim().length === 0) {
+          console.log('🔍 Hiding industry suggestions (empty and no input)');
       this.showIndustrySuggestions = false;
+        } else if (this.industrySuggestions.length > 0) {
+          console.log('🔍 Keeping industry suggestions visible (has API data)');
         }
-        if (this.skillSuggestions.length === 0) {
+        
+        if (this.skillSuggestions.length === 0 && this.skillsInputValue.trim().length === 0) {
+          console.log('🔍 Hiding skill suggestions (empty and no input)');
       this.showSkillSuggestions = false;
+        } else if (this.skillSuggestions.length > 0) {
+          console.log('🔍 Keeping skill suggestions visible (has API data)');
         }
-        if (this.locationSuggestions.length === 0) {
+        
+        if (this.locationSuggestions.length === 0 && this.locationInputValue.trim().length === 0) {
+          console.log('🔍 Hiding location suggestions (empty and no input)');
       this.showLocationSuggestions = false;
+        } else if (this.locationSuggestions.length > 0) {
+          console.log('🔍 Keeping location suggestions visible (has API data)');
         }
+      } else {
+        console.log('🔍 Not hiding suggestions - user is hovering');
       }
-    }, 200);
+    }, 2000); // Increased delay even more to allow dropdown to appear after API response
   }
 
   // Mouse event handlers for suggestions
   onSuggestionsMouseEnter() {
     this.isHoveringSuggestions = true;
     console.log('🖱️ Mouse entered suggestions area');
+    console.log('🖱️ isHoveringSuggestions set to:', this.isHoveringSuggestions);
   }
 
   onSuggestionsMouseLeave() {
     this.isHoveringSuggestions = false;
     console.log('🖱️ Mouse left suggestions area');
+    console.log('🖱️ isHoveringSuggestions set to:', this.isHoveringSuggestions);
+  }
+
+  // Method to manually hide all suggestions (call this when user clicks outside)
+  hideAllSuggestions() {
+    console.log('🔍 Manually hiding all suggestions');
+    this.showIndustrySuggestions = false;
+    this.showSkillSuggestions = false;
+    this.showLocationSuggestions = false;
+    this.isHoveringSuggestions = false;
+  }
+
+  // Test method for Industry API
+  testIndustryAPI() {
+    console.log('🧪 Testing Industry API directly...');
+    this.smartApplicationService.searchIndustries('Technology').subscribe({
+      next: (results) => {
+        console.log('🧪 Industry API Success:', results);
+        if (results && Array.isArray(results) && results.length > 0) {
+          this.industrySuggestions = results;
+          this.showIndustrySuggestions = true;
+          console.log('🧪 Industry dropdown should now show with real data');
+          this.cdr.detectChanges();
+        } else {
+          console.log('🧪 Industry API returned no data');
+        }
+      },
+      error: (error) => {
+        console.error('🧪 Industry API Error:', error);
+      }
+    });
   }
 
   // Tag management methods
@@ -1131,9 +1280,23 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy, OnCha
     
     // If there are suggestions and user pressed Enter, select the first suggestion
     if (this.industrySuggestions.length > 0 && this.showIndustrySuggestions) {
-      const firstSuggestion = this.industrySuggestions[0];
+      // Filter out loading state
+      const validSuggestions = this.industrySuggestions.filter(s => 
+        s.industryName !== 'Loading...' && s.name !== 'Loading...'
+      );
+      
+      if (validSuggestions.length > 0) {
+        const firstSuggestion = validSuggestions[0];
       this.onIndustrySuggestionClick(firstSuggestion);
       console.log('✅ Industry added via Enter key (first suggestion):', firstSuggestion.industryName || firstSuggestion.name);
+      } else if (value) {
+        // If only loading state, add the typed value
+        this.addIndustryFromValue(value);
+        this.industryInputValue = '';
+        this.showIndustrySuggestions = false;
+        this.industrySuggestions = [];
+        console.log('✅ Industry added via Enter key (typed value):', value);
+      }
     } else if (value) {
       // If no suggestions, add the typed value
       this.addIndustryFromValue(value);
@@ -1151,16 +1314,71 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy, OnCha
       this.industryInputValue = target.value;
       
       console.log('🔍 Industry input changed:', target.value);
+      console.log('🔍 showIndustrySuggestions before:', this.showIndustrySuggestions);
       
       // Show suggestions when user starts typing
       if (target.value.trim().length > 0) {
         this.showIndustrySuggestions = true;
-        console.log('🔍 Industry suggestions should show');
-      }
+        
+        // Show loading state immediately
+        this.industrySuggestions = [
+          { industryName: 'Loading...', name: 'Loading...', id: 0 }
+        ];
+        
+        console.log('🔍 showIndustrySuggestions after setting true:', this.showIndustrySuggestions);
+        console.log('🔍 industrySuggestions after setting loading:', this.industrySuggestions);
       
-      // Push to subject for debounced API calls
-      console.log('🔍 Pushing to industryInput$ subject:', target.value);
-      this.industryInput$.next(target.value);
+        // Don't interfere with hover state - let user interact with dropdown
+      
+        // Push to subject for debounced API calls (this will handle the API call)
+        console.log('🔍 Pushing to industryInput$ subject:', target.value);
+        console.log('🔍 industryInput$ subject exists:', !!this.industryInput$);
+        this.industryInput$.next(target.value);
+        console.log('🔍 Successfully pushed to industryInput$ subject');
+        
+        // Also try direct API call as backup (like testAPICalls method)
+        console.log('🔍 Making direct API call as backup...');
+        this.smartApplicationService.searchIndustries(target.value).subscribe({
+          next: (results) => {
+            console.log('🔍 Direct API call results:', results);
+            if (results && Array.isArray(results) && results.length > 0) {
+              this.industrySuggestions = results;
+              this.showIndustrySuggestions = true;
+              console.log('🔍 Direct API call - Updated industrySuggestions:', this.industrySuggestions);
+              console.log('🔍 Direct API call - showIndustrySuggestions set to:', this.showIndustrySuggestions);
+              console.log('🔍 Direct API call - industrySuggestions length:', this.industrySuggestions.length);
+              this.cdr.detectChanges();
+              console.log('🔍 Direct API call - Change detection triggered');
+            } else {
+              console.log('🔍 Direct API call - No results or empty array, will show mock data');
+              // Show mock data when API returns no results
+              const mockIndustries = [
+                { industryName: 'Bioinformatics', name: 'Bioinformatics', id: 1 },
+                { industryName: 'Biofuel', name: 'Biofuel', id: 2 },
+                { industryName: 'Biotechnology', name: 'Biotechnology', id: 3 },
+                { industryName: 'Pharmaceuticals', name: 'Pharmaceuticals', id: 4 },
+                { industryName: 'Healthcare', name: 'Healthcare', id: 5 }
+              ];
+              this.industrySuggestions = mockIndustries;
+              this.showIndustrySuggestions = true;
+              console.log('🔍 Direct API call - Showing mock data:', this.industrySuggestions);
+              this.cdr.detectChanges();
+            }
+          },
+          error: (error) => {
+            console.error('🔍 Direct API call error:', error);
+          }
+        });
+        
+        // Force change detection
+        this.cdr.detectChanges();
+        console.log('🔍 Change detection triggered for industry input');
+      } else {
+        // Clear suggestions when input is empty
+        this.industrySuggestions = [];
+        this.showIndustrySuggestions = false;
+        console.log('🔍 Industry input cleared - hiding suggestions');
+      }
     }
   }
 
@@ -1186,16 +1404,50 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy, OnCha
       this.skillsInputValue = target.value;
       
       console.log('🔍 Skills input changed:', target.value);
+      console.log('🔍 showSkillSuggestions before:', this.showSkillSuggestions);
       
       // Show suggestions when user starts typing
       if (target.value.trim().length > 0) {
         this.showSkillSuggestions = true;
-        console.log('🔍 Skills suggestions should show');
-      }
+        
+        // Show loading state immediately
+        this.skillSuggestions = [
+          { skillName: 'Loading...', name: 'Loading...', id: 0 }
+        ];
       
-      // Push to subject for debounced API calls
-      console.log('🔍 Pushing to skillInput$ subject:', target.value);
-      this.skillInput$.next(target.value);
+        console.log('🔍 showSkillSuggestions after setting true:', this.showSkillSuggestions);
+        console.log('🔍 skillSuggestions after setting loading:', this.skillSuggestions);
+      
+        // Push to subject for debounced API calls (this will handle the API call)
+        console.log('🔍 Pushing to skillInput$ subject:', target.value);
+        this.skillInput$.next(target.value);
+        
+        // Also try direct API call as backup (same as industries)
+        console.log('🔍 Making direct API call as backup for skills...');
+        this.smartApplicationService.searchSkills(target.value).subscribe({
+          next: (results) => {
+            console.log('🔍 Direct Skills API call results:', results);
+            if (results && Array.isArray(results) && results.length > 0) {
+              this.skillSuggestions = results;
+              this.showSkillSuggestions = true;
+              console.log('🔍 Direct Skills API call - Updated skillSuggestions:', this.skillSuggestions);
+              this.cdr.detectChanges();
+            }
+          },
+          error: (error) => {
+            console.error('🔍 Direct Skills API call error:', error);
+          }
+        });
+        
+        // Force change detection
+        this.cdr.detectChanges();
+        console.log('🔍 Change detection triggered for skills input');
+      } else {
+        // Clear suggestions when input is empty
+        this.skillSuggestions = [];
+        this.showSkillSuggestions = false;
+        console.log('🔍 Skills input cleared - hiding suggestions');
+      }
     }
   }
 
@@ -1220,13 +1472,51 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy, OnCha
     if (target) {
       this.locationInputValue = target.value;
       
+      console.log('🔍 Location input changed:', target.value);
+      console.log('🔍 showLocationSuggestions before:', this.showLocationSuggestions);
+      
       // Show suggestions when user starts typing
       if (target.value.trim().length > 0) {
         this.showLocationSuggestions = true;
-      }
+        
+        // Show loading state immediately
+        this.locationSuggestions = [
+          { city: 'Loading...', country: '', name: 'Loading...', id: 0 }
+        ];
       
-      // Push to subject for debounced API calls
-      this.locationInput$.next(target.value);
+        console.log('🔍 showLocationSuggestions after setting true:', this.showLocationSuggestions);
+        console.log('🔍 locationSuggestions after setting loading:', this.locationSuggestions);
+      
+        // Push to subject for debounced API calls (this will handle the API call)
+        console.log('🔍 Pushing to locationInput$ subject:', target.value);
+        this.locationInput$.next(target.value);
+        
+        // Also try direct API call as backup (same as industries and skills)
+        console.log('🔍 Making direct API call as backup for locations...');
+        this.smartApplicationService.searchLocations(target.value).subscribe({
+          next: (results) => {
+            console.log('🔍 Direct Locations API call results:', results);
+            if (results && Array.isArray(results) && results.length > 0) {
+              this.locationSuggestions = results;
+              this.showLocationSuggestions = true;
+              console.log('🔍 Direct Locations API call - Updated locationSuggestions:', this.locationSuggestions);
+              this.cdr.detectChanges();
+            }
+          },
+          error: (error) => {
+            console.error('🔍 Direct Locations API call error:', error);
+          }
+        });
+        
+        // Force change detection
+        this.cdr.detectChanges();
+        console.log('🔍 Change detection triggered for location input');
+      } else {
+        // Clear suggestions when input is empty
+        this.locationSuggestions = [];
+        this.showLocationSuggestions = false;
+        console.log('🔍 Location input cleared - hiding suggestions');
+      }
     }
   }
 
@@ -1342,9 +1632,23 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy, OnCha
     
     // If there are suggestions and user pressed Enter, select the first suggestion
     if (this.skillSuggestions.length > 0 && this.showSkillSuggestions) {
-      const firstSuggestion = this.skillSuggestions[0];
+      // Filter out loading state
+      const validSuggestions = this.skillSuggestions.filter(s => 
+        s.skillName !== 'Loading...' && s.name !== 'Loading...'
+      );
+      
+      if (validSuggestions.length > 0) {
+        const firstSuggestion = validSuggestions[0];
       this.onSkillSuggestionClick(firstSuggestion);
       console.log('✅ Skill added via Enter key (first suggestion):', firstSuggestion.skillName || firstSuggestion.name);
+      } else if (value) {
+        // If only loading state, add the typed value
+        this.addSkillFromValue(value);
+        this.skillsInputValue = '';
+        this.showSkillSuggestions = false;
+        this.skillSuggestions = [];
+        console.log('✅ Skill added via Enter key (typed value):', value);
+      }
     } else if (value) {
       // If no suggestions, add the typed value
       this.addSkillFromValue(value);
@@ -1377,9 +1681,23 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy, OnCha
     
     // If there are suggestions and user pressed Enter, select the first suggestion
     if (this.locationSuggestions.length > 0 && this.showLocationSuggestions) {
-      const firstSuggestion = this.locationSuggestions[0];
+      // Filter out loading state
+      const validSuggestions = this.locationSuggestions.filter(s => 
+        s.city !== 'Loading...' && s.name !== 'Loading...'
+      );
+      
+      if (validSuggestions.length > 0) {
+        const firstSuggestion = validSuggestions[0];
       this.onLocationSuggestionClick(firstSuggestion);
       console.log('✅ Location added via Enter key (first suggestion):', firstSuggestion.city && firstSuggestion.country ? (firstSuggestion.city + ', ' + firstSuggestion.country) : firstSuggestion.name);
+      } else if (value) {
+        // If only loading state, add the typed value
+        this.addLocationFromValue(value);
+        this.locationInputValue = '';
+        this.showLocationSuggestions = false;
+        this.locationSuggestions = [];
+        console.log('✅ Location added via Enter key (typed value):', value);
+      }
     } else if (value) {
       // If no suggestions, add the typed value
       this.addLocationFromValue(value);
@@ -1841,6 +2159,168 @@ export class CreateSmartApplicationComponent implements OnInit, OnDestroy, OnCha
       console.log('🔍 selectedLocations:', this.selectedLocations);
       console.log('🔍 coverLetter length:', this.formData.coverLetter?.length);
     }, 1000);
+  }
+
+
+  forceShowDropdowns() {
+    console.log('🧪 Force showing all dropdowns...');
+    
+    // Force show industry dropdown
+    this.industrySuggestions = [
+      { industryName: 'Test Industry 1', name: 'Test Industry 1', id: 1 },
+      { industryName: 'Test Industry 2', name: 'Test Industry 2', id: 2 }
+    ];
+    this.showIndustrySuggestions = true;
+    console.log('🧪 Force show industry dropdown:', this.showIndustrySuggestions);
+    console.log('🧪 Industry suggestions:', this.industrySuggestions);
+    
+    // Force show skills dropdown
+    this.skillSuggestions = [
+      { skillName: 'Test Skill 1', name: 'Test Skill 1', id: 1 },
+      { skillName: 'Test Skill 2', name: 'Test Skill 2', id: 2 }
+    ];
+    this.showSkillSuggestions = true;
+    console.log('🧪 Force show skills dropdown:', this.showSkillSuggestions);
+    console.log('🧪 Skill suggestions:', this.skillSuggestions);
+    
+    // Force show location dropdown
+    this.locationSuggestions = [
+      { city: 'Test City 1', country: 'Test Country', name: 'Test City 1', id: 1 },
+      { city: 'Test City 2', country: 'Test Country', name: 'Test City 2', id: 2 }
+    ];
+    this.showLocationSuggestions = true;
+    console.log('🧪 Force show location dropdown:', this.showLocationSuggestions);
+    console.log('🧪 Location suggestions:', this.locationSuggestions);
+    
+    this.cdr.detectChanges();
+    console.log('🧪 All dropdowns should now be visible');
+    
+    // Force another change detection after a delay
+    setTimeout(() => {
+      this.cdr.detectChanges();
+      console.log('🧪 Final change detection completed');
+    }, 100);
+  }
+
+  testAPICalls() {
+    console.log('🧪 Testing API calls directly...');
+    
+    // Test Industries API
+    console.log('🧪 Testing Industries API...');
+    this.smartApplicationService.searchIndustries('Technology').subscribe({
+      next: (results) => {
+        console.log('🧪 Industries API Success:', results);
+        console.log('🧪 Industries API Success type:', typeof results);
+        console.log('🧪 Industries API Success length:', results?.length);
+        if (results && Array.isArray(results) && results.length > 0) {
+          this.industrySuggestions = results;
+          this.showIndustrySuggestions = true;
+          console.log('🧪 Industries dropdown should now show with real data');
+          this.cdr.detectChanges();
+        } else {
+          console.log('🧪 Industries API returned no data');
+          // Show mock data for testing
+          this.industrySuggestions = [
+            { industryName: 'Technology', name: 'Technology', id: 1 },
+            { industryName: 'Software Development', name: 'Software Development', id: 2 },
+            { industryName: 'Information Technology', name: 'Information Technology', id: 3 }
+          ];
+          this.showIndustrySuggestions = true;
+          this.cdr.detectChanges();
+        }
+      },
+      error: (error) => {
+        console.error('🧪 Industries API Error:', error);
+        console.error('🧪 Industries API Error status:', error.status);
+        console.error('🧪 Industries API Error message:', error.message);
+        // Show mock data when API fails
+        this.industrySuggestions = [
+          { industryName: 'Technology', name: 'Technology', id: 1 },
+          { industryName: 'Software Development', name: 'Software Development', id: 2 },
+          { industryName: 'Information Technology', name: 'Information Technology', id: 3 }
+        ];
+        this.showIndustrySuggestions = true;
+        this.cdr.detectChanges();
+      }
+    });
+    
+    // Test Skills API
+    console.log('🧪 Testing Skills API...');
+    this.smartApplicationService.searchSkills('React').subscribe({
+      next: (results) => {
+        console.log('🧪 Skills API Success:', results);
+        console.log('🧪 Skills API Success type:', typeof results);
+        console.log('🧪 Skills API Success length:', results?.length);
+        if (results && Array.isArray(results) && results.length > 0) {
+          this.skillSuggestions = results;
+          this.showSkillSuggestions = true;
+          console.log('🧪 Skills dropdown should now show with real data');
+          this.cdr.detectChanges();
+        } else {
+          console.log('🧪 Skills API returned no data');
+          // Show mock data for testing
+          this.skillSuggestions = [
+            { skillName: 'React', name: 'React', id: 1 },
+            { skillName: 'JavaScript', name: 'JavaScript', id: 2 },
+            { skillName: 'TypeScript', name: 'TypeScript', id: 3 }
+          ];
+          this.showSkillSuggestions = true;
+          this.cdr.detectChanges();
+        }
+      },
+      error: (error) => {
+        console.error('🧪 Skills API Error:', error);
+        console.error('🧪 Skills API Error status:', error.status);
+        console.error('🧪 Skills API Error message:', error.message);
+        // Show mock data when API fails
+        this.skillSuggestions = [
+          { skillName: 'React', name: 'React', id: 1 },
+          { skillName: 'JavaScript', name: 'JavaScript', id: 2 },
+          { skillName: 'TypeScript', name: 'TypeScript', id: 3 }
+        ];
+        this.showSkillSuggestions = true;
+        this.cdr.detectChanges();
+      }
+    });
+    
+    // Test Locations API
+    console.log('🧪 Testing Locations API...');
+    this.smartApplicationService.searchLocations('Karachi').subscribe({
+      next: (results) => {
+        console.log('🧪 Locations API Success:', results);
+        console.log('🧪 Locations API Success type:', typeof results);
+        console.log('🧪 Locations API Success length:', results?.length);
+        if (results && Array.isArray(results) && results.length > 0) {
+          this.locationSuggestions = results;
+          this.showLocationSuggestions = true;
+          console.log('🧪 Locations dropdown should now show with real data');
+          this.cdr.detectChanges();
+        } else {
+          console.log('🧪 Locations API returned no data');
+          // Show mock data for testing
+          this.locationSuggestions = [
+            { city: 'Karachi', country: 'Pakistan', name: 'Karachi, Pakistan', id: 1 },
+            { city: 'Lahore', country: 'Pakistan', name: 'Lahore, Pakistan', id: 2 },
+            { city: 'Islamabad', country: 'Pakistan', name: 'Islamabad, Pakistan', id: 3 }
+          ];
+          this.showLocationSuggestions = true;
+          this.cdr.detectChanges();
+        }
+      },
+      error: (error) => {
+        console.error('🧪 Locations API Error:', error);
+        console.error('🧪 Locations API Error status:', error.status);
+        console.error('🧪 Locations API Error message:', error.message);
+        // Show mock data when API fails
+        this.locationSuggestions = [
+          { city: 'Karachi', country: 'Pakistan', name: 'Karachi, Pakistan', id: 1 },
+          { city: 'Lahore', country: 'Pakistan', name: 'Lahore, Pakistan', id: 2 },
+          { city: 'Islamabad', country: 'Pakistan', name: 'Islamabad, Pakistan', id: 3 }
+        ];
+        this.showLocationSuggestions = true;
+        this.cdr.detectChanges();
+      }
+    });
   }
 
 }

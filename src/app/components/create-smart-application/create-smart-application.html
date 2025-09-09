@@ -70,7 +70,8 @@
         <div class="form-section">
           <label for="industry">Industry</label>
           <p class="instruction">Choose industries relevant to your desired job.</p>
-          <div class="input-field-enhanced">
+          <button type="button" (click)="testIndustryAPI()" style="background: #22c55e; color: white; padding: 5px 10px; border: none; border-radius: 4px; margin-bottom: 10px;">Test Industry API</button>
+          <div class="input-field-enhanced" style="position: relative;">
             <input 
               type="text" 
               id="industry" 
@@ -81,23 +82,32 @@
               (focus)="onInputFocus('industry')"
               (blur)="onInputBlur()"
               [class.has-content]="industryInputValue.trim().length > 0"
+              autocomplete="off"
+              spellcheck="false"
+              name="industry-search-unique"
             />
             <div class="input-actions" *ngIf="industryInputValue.trim().length > 0">
               <button class="clear-btn" (click)="clearInput('industry')" type="button">
                 <span>×</span>
               </button>
             </div>
-          </div>
-          
-          <!-- Industry Suggestions Dropdown -->
-          <div class="suggestions-dropdown" 
-               *ngIf="showIndustrySuggestions && industrySuggestions.length > 0"
-               (mouseenter)="onSuggestionsMouseEnter()"
-               (mouseleave)="onSuggestionsMouseLeave()">
-            <div class="suggestion-item" 
-                 *ngFor="let suggestion of industrySuggestions" 
-                 (click)="onIndustrySuggestionClick(suggestion)">
-              {{ suggestion.industryName || suggestion.name }}
+            <!-- Industry Suggestions Dropdown -->
+            <div class="suggestions-dropdown" 
+                 *ngIf="showIndustrySuggestions"
+                 (mouseenter)="onSuggestionsMouseEnter()"
+                 (mouseleave)="onSuggestionsMouseLeave()"
+                 style="background: red !important; border: 3px solid yellow !important; z-index: 99999 !important; position: absolute !important; top: 100% !important; left: 0 !important; right: 0 !important; width: 100% !important; max-height: 200px !important; overflow-y: auto !important;">
+              <div class="suggestion-item" 
+                   *ngFor="let suggestion of industrySuggestions" 
+                   (click)="onIndustrySuggestionClick(suggestion)"
+                   style="background: blue !important; color: white !important; padding: 10px !important; border: 1px solid white !important;">
+                {{ suggestion.industryName || suggestion.name }}
+              </div>
+            </div>
+            
+            <!-- Debug: Show dropdown state -->
+            <div style="position: absolute; top: -30px; left: 0; background: green; color: white; padding: 5px; font-size: 12px; z-index: 99999;">
+              Debug: show={{showIndustrySuggestions}}, count={{industrySuggestions.length}}
             </div>
           </div>
           
@@ -113,7 +123,7 @@
         <div class="form-section">
           <label for="skills">Skills</label>
           <p class="instruction">List skills that you possess.</p>
-          <div class="input-field-enhanced">
+          <div class="input-field-enhanced" style="position: relative;">
             <input 
               type="text" 
               id="skills" 
@@ -124,23 +134,32 @@
               (focus)="onInputFocus('skills')"
               (blur)="onInputBlur()"
               [class.has-content]="skillsInputValue.trim().length > 0"
+              autocomplete="off"
+              spellcheck="false"
+              name="skills-search-unique"
             />
             <div class="input-actions" *ngIf="skillsInputValue.trim().length > 0">
               <button class="clear-btn" (click)="clearInput('skills')" type="button">
                 <span>×</span>
               </button>
             </div>
-          </div>
-          
-          <!-- Skills Suggestions Dropdown -->
-          <div class="suggestions-dropdown" 
-               *ngIf="showSkillSuggestions && skillSuggestions.length > 0"
-               (mouseenter)="onSuggestionsMouseEnter()"
-               (mouseleave)="onSuggestionsMouseLeave()">
-            <div class="suggestion-item" 
-                 *ngFor="let suggestion of skillSuggestions" 
-                 (click)="onSkillSuggestionClick(suggestion)">
-              {{ suggestion.skillName || suggestion.name }}
+            <!-- Skills Suggestions Dropdown (moved inside container for proper positioning) -->
+            <div class="suggestions-dropdown" 
+                 *ngIf="showSkillSuggestions"
+                 (mouseenter)="onSuggestionsMouseEnter()"
+                 (mouseleave)="onSuggestionsMouseLeave()"
+                 style="background: red !important; border: 3px solid yellow !important; z-index: 99999 !important; position: absolute !important; top: 100% !important; left: 0 !important; right: 0 !important; width: 100% !important; max-height: 200px !important; overflow-y: auto !important;">
+              <div class="suggestion-item" 
+                   *ngFor="let suggestion of skillSuggestions" 
+                   (click)="onSkillSuggestionClick(suggestion)"
+                   style="background: blue !important; color: white !important; padding: 10px !important; border: 1px solid white !important;">
+                {{ suggestion.skillName || suggestion.name }}
+              </div>
+            </div>
+            
+            <!-- Debug: Show dropdown state -->
+            <div style="position: absolute; top: -30px; left: 0; background: green; color: white; padding: 5px; font-size: 12px; z-index: 99999;">
+              Debug: show={{showSkillSuggestions}}, count={{skillSuggestions.length}}
             </div>
           </div>
           
@@ -156,7 +175,7 @@
         <div class="form-section">
           <label for="location">Location</label>
           <p class="instruction">Specify desired location or city.</p>
-          <div class="input-field-enhanced">
+          <div class="input-field-enhanced" style="position: relative;">
             <input 
               type="text" 
               id="location" 
@@ -167,23 +186,32 @@
               (focus)="onInputFocus('location')"
               (blur)="onInputBlur()"
               [class.has-content]="locationInputValue.trim().length > 0"
+              autocomplete="off"
+              spellcheck="false"
+              name="location-search-unique"
             />
             <div class="input-actions" *ngIf="locationInputValue.trim().length > 0">
               <button class="clear-btn" (click)="clearInput('location')" type="button">
                 <span>×</span>
               </button>
             </div>
-          </div>
-          
-          <!-- Location Suggestions Dropdown -->
-          <div class="suggestions-dropdown" 
-               *ngIf="showLocationSuggestions && locationSuggestions.length > 0"
-               (mouseenter)="onSuggestionsMouseEnter()"
-               (mouseleave)="onSuggestionsMouseLeave()">
-            <div class="suggestion-item" 
-                 *ngFor="let suggestion of locationSuggestions" 
-                 (click)="onLocationSuggestionClick(suggestion)">
-              {{ suggestion.city && suggestion.country ? (suggestion.city + ', ' + suggestion.country) : suggestion.name }}
+            <!-- Location Suggestions Dropdown (moved inside container for proper positioning) -->
+            <div class="suggestions-dropdown" 
+                 *ngIf="showLocationSuggestions"
+                 (mouseenter)="onSuggestionsMouseEnter()"
+                 (mouseleave)="onSuggestionsMouseLeave()"
+                 style="background: red !important; border: 3px solid yellow !important; z-index: 99999 !important; position: absolute !important; top: 100% !important; left: 0 !important; right: 0 !important; width: 100% !important; max-height: 200px !important; overflow-y: auto !important;">
+              <div class="suggestion-item" 
+                   *ngFor="let suggestion of locationSuggestions" 
+                   (click)="onLocationSuggestionClick(suggestion)"
+                   style="background: blue !important; color: white !important; padding: 10px !important; border: 1px solid white !important;">
+                {{ suggestion.city && suggestion.country ? (suggestion.city + ', ' + suggestion.country) : suggestion.name }}
+              </div>
+            </div>
+            
+            <!-- Debug: Show dropdown state -->
+            <div style="position: absolute; top: -30px; left: 0; background: green; color: white; padding: 5px; font-size: 12px; z-index: 99999;">
+              Debug: show={{showLocationSuggestions}}, count={{locationSuggestions.length}}
             </div>
           </div>
           

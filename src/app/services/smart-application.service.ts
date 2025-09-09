@@ -166,14 +166,16 @@ export class SmartApplicationService {
   searchIndustries(query: string): Observable<SearchResult[]> {
     console.log('🔍 searchIndustries called with query:', query);
     
-    // Try different possible endpoint variations
+    // Try different possible endpoint variations - using same pattern as working Skills API
     const possibleUrls = [
-      `${this.API_BASE_URL}/Industry/GetIndustryBySearch?query=${encodeURIComponent(query)}`,
       `${this.API_BASE_URL}/Industries/GetIndustryBySearch?query=${encodeURIComponent(query)}`,
-      `${this.API_BASE_URL}/Industry/Search?query=${encodeURIComponent(query)}`,
+      `${this.API_BASE_URL}/Industry/GetIndustryBySearch?query=${encodeURIComponent(query)}`,
       `${this.API_BASE_URL}/Industries/Search?query=${encodeURIComponent(query)}`,
+      `${this.API_BASE_URL}/Industry/Search?query=${encodeURIComponent(query)}`,
+      `${this.API_BASE_URL}/Industries?query=${encodeURIComponent(query)}`,
       `${this.API_BASE_URL}/Industry?query=${encodeURIComponent(query)}`,
-      `${this.API_BASE_URL}/Industries?query=${encodeURIComponent(query)}`
+      `${this.API_BASE_URL}/api/Industries/GetIndustryBySearch?query=${encodeURIComponent(query)}`,
+      `${this.API_BASE_URL}/api/Industry/GetIndustryBySearch?query=${encodeURIComponent(query)}`
     ];
     
     console.log('🔍 searchIndustries - possibleUrls:', possibleUrls);
@@ -281,16 +283,16 @@ export class SmartApplicationService {
   searchLocations(query: string): Observable<SearchResult[]> {
     console.log('🔍 searchLocations called with query:', query);
     
-    // Try different possible endpoint variations
+    // Try different possible endpoint variations - using same pattern as working Skills API
     const possibleUrls = [
-      `${this.API_BASE_URL}/Location/Search?query=${encodeURIComponent(query)}`,
-      `${this.API_BASE_URL}/Locations/Search?query=${encodeURIComponent(query)}`,
-      `${this.API_BASE_URL}/Location/GetLocationBySearch?query=${encodeURIComponent(query)}`,
       `${this.API_BASE_URL}/Locations/GetLocationBySearch?query=${encodeURIComponent(query)}`,
-      `${this.API_BASE_URL}/Location/GetLocationsBySearch?query=${encodeURIComponent(query)}`,
-      `${this.API_BASE_URL}/Locations/GetLocationsBySearch?query=${encodeURIComponent(query)}`,
+      `${this.API_BASE_URL}/Location/GetLocationBySearch?query=${encodeURIComponent(query)}`,
+      `${this.API_BASE_URL}/Locations/Search?query=${encodeURIComponent(query)}`,
+      `${this.API_BASE_URL}/Location/Search?query=${encodeURIComponent(query)}`,
+      `${this.API_BASE_URL}/Locations?query=${encodeURIComponent(query)}`,
       `${this.API_BASE_URL}/Location?query=${encodeURIComponent(query)}`,
-      `${this.API_BASE_URL}/Locations?query=${encodeURIComponent(query)}`
+      `${this.API_BASE_URL}/api/Locations/GetLocationBySearch?query=${encodeURIComponent(query)}`,
+      `${this.API_BASE_URL}/api/Location/GetLocationBySearch?query=${encodeURIComponent(query)}`
     ];
     
     console.log('🔍 searchLocations - possibleUrls:', possibleUrls);

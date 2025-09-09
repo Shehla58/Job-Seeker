@@ -59,8 +59,8 @@ $tag-border: rgba(63, 156, 255, 0.35);
     text-align: center;
     
     .loading-title {
-      font-size: 38px; // Medium-large to match first image exactly
-      font-weight: 600; // Semi-bold weight to match first image
+      font-size: 30px; // Medium-large to match first image exactly
+      font-weight: 500; // Semi-bold weight to match first image
       color: $text-white;
       margin-bottom: 0;
       letter-spacing: 0.5px; // Normal letter spacing as shown in image
@@ -77,7 +77,7 @@ $tag-border: rgba(63, 156, 255, 0.35);
   }
 }
 
-// Launch screen - EXACT from video
+// Launch screen 
 .launch-screen {
   position: fixed;
   top: 0;
@@ -94,8 +94,8 @@ $tag-border: rgba(63, 156, 255, 0.35);
     text-align: center;
     
     .launch-title {
-      font-size: 38px; // Same size as loading screen for consistency
-      font-weight: 600; // Same weight as loading screen
+      font-size: 30px; // Same size as loading screen for consistency
+      font-weight: 500; // Same weight as loading screen
       color: $text-white;
       margin-bottom: 32px;
       letter-spacing: 0.5px; // Normal letter spacing
@@ -114,12 +114,13 @@ $tag-border: rgba(63, 156, 255, 0.35);
       margin-bottom: 32px;
       
       .progress-bar {
-        width: 400px;
+        width: 100%;
+        max-width: 600px;
         height: 8px;
         background: $input-bg;
         border-radius: 4px;
         overflow: hidden;
-        margin-bottom: 16px;
+        margin: 0 auto 16px;
         
         .progress-fill {
           height: 100%;
@@ -207,15 +208,15 @@ $tag-border: rgba(63, 156, 255, 0.35);
     }
     
     .success-title {
-      font-size: 32px; // Smaller size to match the image exactly
-      font-weight: 600; // Medium-bold weight to match the image
+      font-size: 30px; // Smaller size to match the image exactly
+      font-weight: 400; // Medium-bold weight to match the image
       color: $text-white;
       margin-bottom: 16px;
       letter-spacing: 0.5px; // Tighter letter spacing as shown in image
       animation: staggeredTransition 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
       transition: all 0.3s ease;
       text-shadow: 0 2px 10px rgba(0,0,0,0.3); // Subtle shadow to match image
-      line-height: 1.1; // Tighter line height
+      // line-height: 1.1; // Tighter line height
     }
     
     .success-description {
@@ -849,13 +850,14 @@ textarea {
   left: 0;
   right: 0;
   background: rgba(30, 41, 59, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 2px solid #3f9cff;
   border-radius: 6px;
-  max-height: 160px;
+  max-height: 200px;
   overflow-y: auto;
-  z-index: 9999;
+  z-index: 99999;
   margin-top: 2px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  width: 100%;
 }
 
 .suggestion-item {
